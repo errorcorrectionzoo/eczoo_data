@@ -56,7 +56,8 @@ protection: |
   Higher-dimensional lattices yield quantizers with lower normalized second moments than the 1D integer lattice \cite{manual:{P. L. Zador, “Development and evaluation of procedures for quantizing multivariate distributions”, PhD thesis, Stanford University, 1963},doi:10.1109/TIT.1982.1056490}.
 
   The \textit{shortest vector problem} (SVP) asks for the shortest nonzero vector in a given lattice and is related to cryptographic protocols.
-  Solving SVP up to an error independent of lattice dimension is NP-complete \cite{manual:{P. van Emde Boas, “Another NP-complete problem and the complexity of computing short vectors in a lattice”, Technical Report, Department of Mathematics, University of Amsterdam (1981)},doi:10.1137/S0097539700373039}.
+  SVP in the \(\ell_\infty\) norm is \(NP\)-hard \cite[Thm. 2]{manual:{P. van Emde Boas, “Another NP-complete partition problem and the complexity of computing short vectors in a lattice”, Technical Report 81-04, Department of Mathematics, University of Amsterdam (1981) \href{https://staff.fnwi.uva.nl/p.vanemdeboas/vectors/mi8104c.html}{URL}}}.
+  For \(1\leq p<\infty\), approximating SVP in the \(\ell_p\) norm within any constant factor below \(2^{1/p}\) (\(\sqrt{2}\) for the Euclidean norm) is \(NP\)-hard under randomized reductions \cite{doi:10.1137/S0097539700373039} and deterministic reductions \cite[Thm. 1.8]{arxiv:2603.27398}.
   The Lenstra-Lenstra-Lovasz (LLL) algorithm solves SVP in polynomial time, but up to an error exponential in the dimension \cite{doi:10.1007/BF01457454}; see the book \cite{doi:10.1007/978-0-387-77993-5}.
 
 # Lattices are also characterized by the \textit{minimal norm} \(\mu\), which is the minimal norm of a nonzero vector in the lattice.
@@ -95,6 +96,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-03'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert
