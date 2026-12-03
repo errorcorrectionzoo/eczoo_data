@@ -18,8 +18,11 @@ protection: |
 
 features:
   encoders:
-    - 'Lindbladian-based dissipative encoding and autonomous QEC \cite{arxiv:2201.02570,arxiv:2210.13406,arxiv:2210.13359,arxiv:2407.18087}.'
+    - 'Lindbladian-based dissipative encoding \cite{arxiv:2201.02570,arxiv:2210.13359,arxiv:2210.13406,arxiv:2407.18087}. Squeezed two-photon dissipation suppresses bit flips exponentially \cite{arxiv:2210.13359} but preserves photon-number parity, so it cannot correct \hyperref[topic:ad]{photon-loss}-induced logical phase flips \cite{arxiv:2210.13406,arxiv:2407.18087,arxiv:2510.00497}.'
+    - 'Autonomous QEC that partially corrects \hyperref[topic:ad]{photon-loss}-induced logical phase flips by multiplying the squeezed two-photon jump operator by a logical Pauli \(Z\) \cite{arxiv:2210.13406}. Its proposed approximation by the squeezed annihilation operator makes the squeezed vacuum a dark state, so under single-photon loss the steady state lies outside the code space \cite{arxiv:2607.08363}.'
     - 'Autonomous QEC that partially corrects \hyperref[topic:ad]{photon-loss}-induced logical phase flips by alternating qubit-controlled displacements with ancilla resets \cite{arxiv:2510.00497}.'
+  decoders:
+    - 'Semi-autonomous QEC that periodically applies a syndrome measurement followed by an unconditional recovery channel optimized by semidefinite programming \cite{arxiv:2201.02570}.'
   general_gates:
     - 'Logical \(Z(\theta)\) and \(ZZ(\theta)\) rotations by small momentum displacements and beamsplitter steps, respectively, interleaved with the autonomous QEC cycles \cite{arxiv:2510.00497}.'
 
@@ -42,6 +45,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-03'
     - user_id: VictorVAlbert
       date: '2026-11-18'
     - user_id: VictorVAlbert
