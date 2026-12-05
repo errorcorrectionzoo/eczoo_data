@@ -25,10 +25,8 @@ description: |
 
   Logical dimension is determined by the genus of the underlying surface (for closed surfaces) and the types of boundaries (for open surfaces).
   There are six basic boundary types: three color boundaries corresponding to the three face colors \cite{arxiv:1311.0879} and three Pauli boundaries corresponding to the three Pauli labels \cite{arxiv:1806.02820}.
-  Corner defects are vertices at which the boundary type changes \cite[Def. 2.4]{arxiv:2611.23420}.
-  Let \(n_C\), \(n_P\), and \(n_{PC}\) count corners between two color boundaries, between two Pauli boundaries, and between a Pauli and a color boundary, respectively.
-  A connected code on a surface of Euler characteristic \(\chi\) encodes \(k=n_C+n_P+n_{PC}/2-2\chi+\delta\) logical qubits \cite[Thm. 3.1]{arxiv:2611.23420}.
-  Here, \(\delta\in\{0,1,2,4\}\) is the number of independent relations among the face stabilizers, and it depends only on which boundary types occur \cite[Prop. A.1]{arxiv:2611.23420}.
+  \textit{Corner defects} are vertices at which the boundary type changes, and \(n_C\), \(n_P\), and \(n_{PC}\) count those between two color, two Pauli, and a Pauli and a color boundary, respectively \cite[Def. 2.4]{arxiv:2611.23420}.
+  A connected code on a surface of Euler characteristic \(\chi\) encodes \(k=n_C+n_P+n_{PC}/2-2\chi+\delta\) logical qubits, where \(\delta\in\{0,1,2,4\}\) counts relations among the face stabilizers and depends only on which boundary types occur \cite[Thm. 3.1]{arxiv:2611.23420}.
 
   String operators are defined on paths along edges of the qubit lattice.
   These paths can have branching points. Each path has two string operators, one corresponding to the \(X\) basis and one corresponding to the \(Z\) basis.
@@ -56,11 +54,10 @@ description: |
 features:
   rate: |
     For general 2D manifolds, \(kd^2 \leq c(\log k)^2 n\) for some constant \(c\) in what can be thought of as an extension of the \hyperref[topic:bpt-bound]{BPT bound} to codes on hyperbolic geometries \cite{arxiv:1301.6588}, meaning that color codes with finite rate can only achieve an asymptotic minimum distance that is logarithmic in \(n\).
-    Connected distance-three codes with only color boundaries on surfaces of non-negative Euler characteristic have rate at most \(1/3\) \cite[Thm. 4.1]{arxiv:2611.23420}.
-    Connected distance-four codes with nonempty, exclusively color boundaries on such surfaces have rate at most \(1/4\) \cite[Thm. 4.4]{arxiv:2611.23420}.
-    Both bounds are attained by explicit \([[3k,k,3]]\) and \([[4k,k,4]]\) families \cite[Thms. 4.1 and 4.4]{arxiv:2611.23420}.
-    Codes on surfaces of negative Euler characteristic can exceed them, e.g., a planar \([[23,9,3]]\) code with two holes \cite[Appx. F]{arxiv:2611.23420}.
-    The same bounds hold for codes with only Pauli boundaries \cite[Thms. 4.2 and 4.5]{arxiv:2611.23420}.
+    Connected codes with exclusively color or exclusively Pauli boundaries on surfaces of Euler characteristic \(\chi\geq 0\) have rate at most \(1/3\) at distance three \cite[Thms. 4.1 and 4.2]{arxiv:2611.23420}.
+    With nonempty boundaries, such codes have rate at most \(1/4\) at distance four \cite[Thms. 4.4 and 4.5]{arxiv:2611.23420}.
+    For color boundaries, \([[3k,k,3]]\) and \([[4k,k,4]]\) families attain both bounds, starting with an \([[18,6,3]]\) code and the \hyperref[code:stab_16_4_4]{\([[16,4,4]]\) code} \cite[Eqs. (27) and (42)]{arxiv:2611.23420}.
+    Color-boundary codes on surfaces with \(\chi<0\) can exceed both rates \cite[Appx. F]{arxiv:2611.23420}.
 
   transversal_gates:
     - 'CNOT gate because the code is CSS.'
