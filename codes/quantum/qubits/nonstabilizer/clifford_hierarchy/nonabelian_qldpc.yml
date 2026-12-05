@@ -15,15 +15,22 @@ alternative_names:
   - 'Gauged QLDPC code'
 
 description: |
-  Clifford stabilizer code with sparse checks obtained from two CSS QLDPC codes by gauging a transversal Clifford gate between them, such as a \(CZ\) or \(\mathrm{SWAP}\) gate \cite{arxiv:2601.06736,arxiv:2602.12228}.
+  Clifford stabilizer code with sparse checks obtained by gauging an order-two transversal Clifford gate of one or more QLDPC codes \cite{arxiv:2601.06736,arxiv:2602.12228,arxiv:2610.03920}.
   Gauging adds a block of gauge qubits whose dressed \(X\)-type checks multiply to the gauged gate, and dresses the input codes' checks with Clifford gates controlled by the gauge qubits \cite[Sec. III.C.4]{arxiv:2601.06736}\cite[Sec. III.D]{arxiv:2602.12228}.
 
+  The gauged gate can be a \(CZ\) or CNOT gate between two CSS codes \cite{arxiv:2601.06736,arxiv:2602.12228}\cite[Sec. V.B.3]{arxiv:2610.03920} or an \(XS\) or fold-transversal gate within one code \cite[Secs. V.A, V.B.2, and V.D]{arxiv:2610.03920}.
   The codes realize a QLDPC analogue of non-Abelian topological order \cite[Sec. V]{arxiv:2601.06736}\cite[Sec. V.B]{arxiv:2602.12228}.
   In \textit{homological gauging}, the two input codes and the gauge block are defined on one chain complex with a cup product \cite[Sec. III.C]{arxiv:2602.12228}.
   When a \(CZ\) gate is gauged, all \(Z\)-type checks are kept.
   Each \(X\)-type check gains \(CZ\) gates on those qubit pairs from the other two blocks whose cells have a nonzero triple cup product with its cell \cite[Sec. III.C.1]{arxiv:2601.06736}.
-  \textit{Graph gauging} instead places the gauge qubits on the edges of a suitable ancilla graph \cite[Sec. III.D]{arxiv:2602.12228}.
-  It can gauge any transversal gate of order two, such as \(\mathrm{SWAP}\) between two copies of a code \cite[Sec. III.D]{arxiv:2602.12228}.
+  \textit{Graph gauging} instead places the gauge qubits on the edges of an ancilla graph whose vertices are disjoint groups of input qubits, each carrying one local factor of the gauged gate \cite[Sec. III.D]{arxiv:2602.12228}\cite[Secs. II.A and II.B]{arxiv:2610.03920}.
+  It can gauge any transversal gate of order two, such as \(\mathrm{SWAP}\) between two copies of a code \cite[Sec. III.D]{arxiv:2602.12228}\cite[Thm. II.10]{arxiv:2610.03920}.
+
+protection: |
+  Gauging a transversal Clifford gate of a distance-\(d\) QLDPC code yields distance at least \(d/\nu\) \cite[Thm. III.11]{arxiv:2610.03920}.
+  Here, \(\nu\) is the largest number of input qubits assigned to one graph vertex.
+  The bound holds for a connected, bounded-degree ancilla graph with a sparse cycle basis, short paths between vertices whose qubits share a check, and generalized Cheeger constant at least one \cite[Def. II.8]{arxiv:2610.03920}.
+  The gauged code can have \(O(n\log n)\) qubits for an \(n\)-qubit input code (using \hyperref[topic:asymptotics]{asymptotic notation}) \cite[Thm. I.1 and Rem. II.1]{arxiv:2610.03920}.
 
 features:
   transversal_gates:
@@ -36,6 +43,9 @@ features:
     - 'Gauging a transversal Clifford gate and then ungauging measures that logical gate on the input codes \cite[Sec. IV.A]{arxiv:2601.06736}\cite[Sec. VI.A]{arxiv:2602.12228}.
       Measuring a logical \(CZ\) gate on \(|\overline{++}\rangle\) with outcome \(+1\) prepares the magic state \((|\overline{00}\rangle+|\overline{01}\rangle+|\overline{10}\rangle)/\sqrt{3}\) \cite[Sec. IV.A.3]{arxiv:2601.06736}.'
 
+  fault_tolerance:
+    - 'The gauging measurement of an order-two transversal Clifford gate of a distance-\(d\) qubit QLDPC code runs \(d\) syndrome-extraction rounds before, during, and after gauging \cite[Def. IV.2]{arxiv:2610.03920}.
+      It has spacetime fault distance at least \(d/\gamma\) against data-qubit and measurement faults, for a constant \(\gamma\) \cite[Thm. IV.37]{arxiv:2610.03920}.'
 
 relations:
   parents:
@@ -47,22 +57,34 @@ relations:
     - code_id: qldpc
       detail: |
         Gauging a transversal Clifford gate between two CSS qubit QLDPC codes yields a non-Abelian QLDPC code when the codes admit a suitable cup product or when the ancilla graph is chosen to keep the checks sparse \cite[Secs. III.C and III.D]{arxiv:2602.12228}.
-        Ungauging afterwards measures the logical gate on the input codes, and measuring a logical \(CZ\) gate can prepare magic states \cite{arxiv:2601.06736,arxiv:2602.12228}.
+        Such a graph exists for every order-two transversal Clifford gate of one or more qubit QLDPC codes \cite[Lemma II.9]{arxiv:2610.03920}.
+        Ungauging afterwards measures the logical gate on the input codes \cite{arxiv:2601.06736,arxiv:2602.12228}.
+        Repeated gauging measurements of the transversal CNOT between two blocks of a CSS QLDPC code with \(k\) logical qubits, with logical Pauli measurements and Clifford corrections, prepare \(k\) copies of \((|0+\rangle+|0-\rangle+|1+\rangle)/\sqrt{3}\) \cite[Sec. VI.A]{arxiv:2610.03920}.
+        Two copies convert to a Toffoli state with probability \(4/9\) \cite{arxiv:quant-ph/9905027,arxiv:2305.13581}\cite[Sec. VI.A]{arxiv:2610.03920}.
     - code_id: hypergraph_product
       detail: |
         \textit{Twisted HGP codes} are constant-rate non-Abelian QLDPC codes obtained by gauging addressable transversal \(CZ\) gates between HGP codes built from a good classical LDPC code \cite[Sec. III.E and Lemmas 7 and 13]{arxiv:2601.06736}.
         Gauging and then ungauging these gates prepares \(\Theta(\sqrt{n})\) disjoint logical \(CZ\) magic states (using \hyperref[topic:asymptotics]{asymptotic notation}) \cite[Thm. 1 and Sec. IV.C]{arxiv:2601.06736}.
+        Gauging a fold-transversal gate of a square HGP code also yields a non-Abelian QLDPC code \cite[Sec. V.D]{arxiv:2610.03920}.
     - code_id: qcga
-      detail: 'Two copies of a BB code admit a transversal \(CZ\) gate, and gauging it with an ancilla graph yields a non-Abelian BB code \cite[Sec. IV.C]{arxiv:2602.12228}.'
+      detail: |
+        Two copies of a BB code admit transversal \(CZ\) and CNOT gates, and gauging either gate with an ancilla graph yields a non-Abelian BB code \cite[Sec. IV.C]{arxiv:2602.12228}\cite[Sec. V.B.3]{arxiv:2610.03920}.
+        Gauging the transversal \(XS\)-type gate of the self-dual CSS code obtained from a BB code by \hyperref[topic:symplectic-doubling]{concatenated symplectic doubling} also yields a non-Abelian QLDPC code \cite[Secs. V.B.1 and V.B.2]{arxiv:2610.03920}.
     - code_id: tqd_abelian
       detail: |
         When a cup-product \(CZ\) gate is gauged homologically, the dressed checks mirror a spatial slice of the Type-III \(\mathbb{Z}_2^3\) Abelian TQD action \cite[Sec. III.C.3]{arxiv:2602.12228}.
         For two toric codes, the result has the topological order of the Type-III \(\mathbb{Z}_2^3\) Abelian TQD \cite[Sec. III.C.3]{arxiv:2602.12228}\cite{arxiv:hep-th/9511195}.
+    - code_id: 2d_color
+      detail: |
+        Gauging the transversal \(XS\)-type gate of a 2D color code yields a non-Abelian QLDPC code \cite[Sec. V.A]{arxiv:2610.03920}.
+        The result is a topological code with the same properties as the \hyperref[code:quantum_double_dihedral]{quantum double of \(D_4\)} \cite[Sec. V.B.2]{arxiv:2610.03920}.
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-04'
     - user_id: VictorVAlbert
       date: '2026-11-18'
