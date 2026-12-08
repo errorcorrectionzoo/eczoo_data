@@ -62,6 +62,11 @@ description: |
   There are efficient ways to compute stabilizer inner products and other functions \cite{arxiv:1711.07848}.
   For any logical state of a distance-\(d\) stabilizer code, the squared overlap with any \(n\)-qubit product state is at most \(2^{1-d}\) \cite[Thm. 2]{arxiv:2405.01332}.
 
+  An \(n\)-qubit stabilizer state can be identified, except with probability at most \(2^{-n}\), from \(5n+2\) copies in \(O(n^3)\) time (using \hyperref[topic:asymptotics]{asymptotic notation}) by \textit{Bell sampling} \cite[Thm. 1 and Alg. 1]{arxiv:1707.04012} (see Ref. \cite[Sec. III.E.2]{arxiv:1510.03742} for graph states).
+  Bell sampling measures corresponding qubits of two copies in the Bell basis, and the sum of two outcomes is a uniformly random stabilizer in the \hyperref[topic:binary-symplectic-representation]{symplectic representation} \cite{arxiv:1707.04012}.
+  \textit{Bell difference sampling}, i.e., adding the outcomes of two Bell samplings, yields a stabilizer-state test using a number of copies of \hyperref[topic:asymptotics]{order} \(O(1/\epsilon^2)\), independent of \(n\) \cite[Def. 3.1 and Cor. 3.4]{arxiv:1712.08628}.
+  The test accepts every stabilizer state and rejects, with probability at least \(2/3\), states whose squared overlap with every stabilizer state is at most \(1-\epsilon^2\) \cite[Cor. 3.4]{arxiv:1712.08628}.
+
   Instead of being represented by a basis of codewords, stabilizer codes can be concisely defined and represented by a presentation of the generators of the stabilizer group.  
   A set of generators is not unique, and various stabilizer codes admit generators with certain locality properties.
 
