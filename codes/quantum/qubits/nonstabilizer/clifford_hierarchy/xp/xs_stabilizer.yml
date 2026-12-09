@@ -11,9 +11,10 @@ name: 'XS stabilizer code'
 introduced: '\cite{arxiv:1404.5327}'
 
 description: |
-  A type of stabilizer code where stabilizer generators are elements of the group \( \{\alpha I, X, \sqrt{Z}\}^{\otimes n} \), with \( S = \sqrt{Z} = \text{diag} (1, i)\). The codespace is a joint \(+1\) eigenspace of a set of stabilizer generators, which need not commute to define a valid codespace.
+  A type of stabilizer code where stabilizer generators are elements of the group \( \langle\alpha I, X, S\rangle^{\otimes n} \), with \(\alpha=e^{i\pi/4}\) and \( S = \sqrt{Z} = \text{diag} (1, i)\). The codespace is a joint \(+1\) eigenspace of a set of stabilizer generators, which need not commute to define a valid codespace.
 
   The phases in the qubit-basis expansion of an XS stabilizer state are polynomials of degree three or below \cite{arxiv:1404.5327}.
+  For example, the six-qubit XS stabilizer state with amplitudes \((-1)^{x_1 x_2 x_3}\) is not equivalent to any qubit stabilizer state under local unitaries \cite[Secs. 2.2 and 10.2]{arxiv:1404.5327}.
   The squared magnitude of the expectation value of any XS operator in an XS stabilizer state is zero or a power of \(1/2\) \cite[Lem. III.20]{arxiv:2612.00431}.
 
   An \(n\)-qubit XS stabilizer state can be learned up to a global phase from \(O(n^3\log(n/\delta))\) copies in \(O(n^4\log(n/\delta))\) classical time (using \hyperref[topic:asymptotics]{asymptotic notation}), where \(\delta\) is the failure probability \cite[Cor. III.23]{arxiv:2612.00431}.
@@ -23,7 +24,7 @@ description: |
 relations:
   parents:
     - code_id: xp_stabilizer
-      detail: 'The XP stabilizer formalism reduces to the XS formalism at \(N=4\).'
+      detail: 'XS stabilizer codes are the XP stabilizer codes of precision \(N=4\), for which \(\omega=e^{i\pi/4}\) and \(P=S\) \cite[Sec. 2.3]{arxiv:2203.00103}.'
     - code_id: clifford_hierarchy
       detail: 'XS stabilizer generators are products of Pauli \(X\) strings and diagonal gates built from \(S\), which lie at the second level of the \hyperref[topic:clifford-hierarchy]{Clifford hierarchy}.'
   cousins:
@@ -35,6 +36,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-09'
     - user_id: VictorVAlbert
       date: '2026-12-08'
     - user_id: VictorVAlbert

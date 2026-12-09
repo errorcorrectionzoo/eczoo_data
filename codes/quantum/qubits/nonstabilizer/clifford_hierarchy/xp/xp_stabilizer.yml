@@ -15,8 +15,11 @@ alternative_names:
 
 description: |
   The XP Stabilizer formalism is a generalization of the XS and Pauli stabilizer formalisms, with stabilizer generators taken from the group \( \langle\omega I, X, P\rangle^{\otimes n} \).
-  Here, \(N\) is called the \textit{precision}, \( \omega \) is a \( 2N \)th root of unity, and \( P = \text{diag} ( 1, \omega^2) \).
+  Here, the integer \(N\geq 2\) is called the \textit{precision}, \( \omega = e^{i\pi/N} \) is a \( 2N \)th root of unity, and \( P = \text{diag} ( 1, \omega^2) \).
   The codespace is a \(+1\) eigenspace of a set of XP stabilizer generators, which need not commute to define a valid codespace.
+
+  Precisions \(N=2\) and \(N=4\) yield the Pauli and XS stabilizer formalisms, respectively, and \(N\) need not be a power of two \cite[Sec. 2.3]{arxiv:2203.00103}.
+  Since \(\omega\) and \(P\) at precision \(N\) are the squares of those at precision \(2N\), every precision-\(N\) code is also a precision-\(2N\) code \cite[Sec. 3.1]{arxiv:2203.00103}.
 
   XP stabilizer states admit weighted-hypergraph representations on their affine computational-basis supports \cite{arxiv:2203.00103,preset:Webster23}.
   Conversely, weighted hypergraph states can be represented as XP stabilizer states, generally after embedding into a larger Hilbert space \cite{arxiv:2203.00103}.
@@ -36,7 +39,7 @@ relations:
       detail: 'XP stabilizer generators are products of \(X\)-type Pauli strings and diagonal phase operators, so they are monomial matrices that generate finite groups \cite{arxiv:2203.00103,arxiv:1108.0531}. Orbit representatives of XP codes and the coset structure of XP codewords realize the monomial stabilizer orbit basis \cite{arxiv:2203.00103}.'
   cousins:
     - code_id: clifford_hierarchy
-      detail: 'XP stabilizer codes at precision \(N=2^t\) are Clifford-hierarchy stabilizer codes, but the XP formalism also allows non-dyadic precision \cite{arxiv:2203.00103}.'
+      detail: 'XP stabilizer codes of precision \(N=2^t\) are Clifford-hierarchy stabilizer codes because their stabilizers lie at level \(t\) of the \hyperref[topic:clifford-hierarchy]{Clifford hierarchy}. For other precisions \cite[Sec. 2.3]{arxiv:2203.00103}, the generator \(P=\text{diag}(1,e^{2\pi i/N})\) lies outside the hierarchy, whose diagonal gates have dyadic phases \cite{arxiv:1608.06596}.'
     - code_id: qubit_css
       detail: 'Each XP-regular code can be mapped to a CSS code with the same diagonal logical operators and similar non-diagonal logical operators \cite{arxiv:2203.00103}.'
     - code_id: cws
@@ -55,6 +58,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-09'
     - user_id: VictorVAlbert
       date: '2026-11-12'
     - user_id: VictorVAlbert
