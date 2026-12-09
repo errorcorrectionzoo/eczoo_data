@@ -27,6 +27,10 @@ protection: |
   Permutation invariant qubit codes of distance \(d\) can protect against \(d-1\) deletion errors \cite{arxiv:2001.08405,arxiv:2004.00814}, i.e., erasures of subsystems at unknown locations.
   There are also simplified conditions on insertion errors \cite{arxiv:2602.08780}.
 
+  For single-qubit (\(K=2\)) PI qubit codes correcting arbitrary weight-\(t\) errors (distance \(d=2t+1\)), the exact minimum physical block length for \(t=3\) is \(n_{\min}^{\mathrm{PI}}(3) = 37\), matching the conjectured \(3t^2+3t+1\) scaling \cite{arxiv:2603.10981,doi:10.5281/zenodo.25003938,doi:10.5281/zenodo.25005424}.
+  Exact rational Banach/Krawczyk existence proofs further establish \(n_{\min}^{\mathrm{PI}}(t) \leq 3t^2+3t+1\) for \(t = 4, 5, 6, 7\), corresponding to block lengths \(n = 61, 91, 127, 169\) \cite{doi:10.5281/zenodo.25005424,doi:10.5281/zenodo.25005409}.
+  Discrete harmonic-oscillator sum-of-squares certificates yield uniform all-\(d\) lower bounds \(11\,d(d+1) < 20\,n\) for \(K=2\), \(100\,d(d+1) < 123\,n\) for \(K=3\), and \(20\,d(d+1) < 19\,n\) for \(K=4\) \cite{doi:10.5281/zenodo.25003938,doi:10.5281/zenodo.25005424,doi:10.5281/zenodo.25005409}.
+
 features:
   encoders:
     - 'With quantum harmonic oscillators (superconducting charge qubits in an ultrastrong coupling regime) in \(O(N)\) as in \cite{doi:10.1103/PhysRevA.99.012335}. Can be done in \(O(N^2)\) steps using quantum circuits \cite{arxiv:0907.1764,arxiv:1904.07358}, or using geometric phase gates in \(O(N)\) \cite{arxiv:1908.01120}.'
@@ -53,6 +57,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: ChuchengXiang
+      date: '2026-12-09'
     - user_id: VictorVAlbert
       date: '2026-11-18'
     - user_id: VictorVAlbert
