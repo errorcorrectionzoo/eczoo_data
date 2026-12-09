@@ -18,7 +18,13 @@ protection: |
 
 features:
   encoders:
-    - 'Lindbladian-based dissipative encoding and autonomous QEC \cite{arxiv:2201.02570,arxiv:2210.13406,arxiv:2210.13359,arxiv:2407.18087}.'
+    - 'Lindbladian-based dissipative encoding \cite{arxiv:2201.02570,arxiv:2210.13359,arxiv:2407.18087}. Squeezed two-photon dissipation reduces the bit-flip rate below that of the cat code \cite[Sec. IV.B.1]{arxiv:2210.13359} but preserves photon-number parity, so it cannot correct \hyperref[topic:ad]{photon-loss}-induced logical phase flips \cite{arxiv:2210.13406,arxiv:2510.00497}\cite[Sec. VII]{arxiv:2407.18087}.'
+  decoders:
+    - 'Semi-autonomous QEC with periodic syndrome measurement and an SDP-optimized unconditional recovery \cite[Sec. IV.A]{arxiv:2201.02570}.'
+    - 'Autonomous QEC that partially corrects \hyperref[topic:ad]{photon-loss}-induced logical phase flips by multiplying the squeezed two-photon jump operator by logical \(Z\) \cite{arxiv:2210.13406}. Its proposed realizations, which replace \(Z\) by combinations of squeezed ladder operators, either degrade bit-flip suppression or add the squeezed vacuum to the steady states \cite[Sec. VI.A]{arxiv:2607.08363}.'
+    - 'Autonomous QEC that partially corrects \hyperref[topic:ad]{photon-loss}-induced logical phase flips by alternating qubit-controlled displacements with ancilla resets \cite{arxiv:2510.00497}. Sequences built from the squared translation stabilizer \cite{arxiv:2510.00497} also stabilize the squeezed vacuum, unlike those built from the unsquared one \cite[Sec. VI.B]{arxiv:2607.08363}.'
+  general_gates:
+    - 'Logical \(Z(\theta)\) and \(ZZ(\theta)\) rotations by small momentum displacements and beamsplitter steps, respectively, interleaved with the autonomous QEC cycles \cite{arxiv:2510.00497}.'
 
 realizations:
   - 'Quantum optics: the Laurat group \cite{arxiv:1707.06244}.'
@@ -39,6 +45,10 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-03'
+    - user_id: VictorVAlbert
+      date: '2026-11-18'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert
