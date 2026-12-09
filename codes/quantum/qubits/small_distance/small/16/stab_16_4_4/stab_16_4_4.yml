@@ -85,13 +85,19 @@ features:
     - 'The transversal phase gate on the inner \([[8,4,2]]\) \hyperref[topic:symplectic-doubling]{symplectic double} code is implemented on the concatenated code by logical global phase gates on each \([[4,2,2]]\) block \cite{arxiv:2510.18753}. This can be implemented fault-tolerantly but requires two-qubit gates \cite{arxiv:2510.18753}\cite[Appx. D.7]{arxiv:2502.14835}.'
     - 'An automorphism gate that swaps logical qubits between different \([[4,2,2]]\) blocks requires additional \([[4,2,2]]\) ancilla blocks to implement fault-tolerantly \cite{arxiv:2510.18753}\cite[Appx. D.8]{arxiv:2502.14835}.'
 
+  threshold:
+    - 'Ion-chain circuit-level noise \cite{arxiv:2503.22071}: \hyperref[topic:pseudo-threshold]{pseudo-threshold} of \(0.26\%\) two-qubit gate error under Steane-style error correction with a lookup-table decoder \cite[Table 2]{arxiv:2611.23420}.'
+
 realizations:
   - 'Neutral atom arrays: state initialization of the \([[16,4,4]]\) twisted color code on a device by Infleqtion \cite{arxiv:2509.13247}.'
 
 relations:
   parents:
     - code_id: 488_color
-      detail: 'The \([[16,4,4]]\) code is the 4.8.8 color code on the smallest torus, whose two pairs of opposite boundaries are glued straight and with a half-period shift, respectively.'
+      detail: |
+        The \([[16,4,4]]\) code is the 4.8.8 color code on the smallest torus, whose two pairs of opposite boundaries are glued straight and with a half-period shift, respectively.
+        It is also the 4.8.8 color code on an annulus with four squares, two octagons, and only color boundaries \cite[Eq. (42)]{arxiv:2611.23420}.
+        It is the smallest member of a \([[4k,k,4]]\) family attaining the optimal rate \(1/4\) of connected distance-four 2D color codes with nonempty, exclusively color boundaries on surfaces of Euler characteristic \(\chi\geq 0\) \cite[Thm. 4.4]{arxiv:2611.23420}.
     - code_id: self_dual_css
     - code_id: qcga
       detail: 'The \([[16,4,4]]\) code is the weight-eight self-dual bivariate bicycle (BB) code with \(A=1+x+y+y^{-1}\) and \(B=\overline{A}\) on the twisted torus with lattice vectors \((0,4)\) and \((2,2)\) \cite[Table I]{arxiv:2510.05211}.'
@@ -110,6 +116,8 @@ relations:
 # Begin Entry Meta Information
 _meta:
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-04'
     - user_id: VictorVAlbert
       date: '2026-10-24'
     - user_id: VictorVAlbert
