@@ -57,6 +57,7 @@ PAIRS = [
     ("qudits_into_qudits", "subsystem_qudits_into_qudits"),
     ("galois_into_galois", "subsystem_galois_into_galois"),
     ("group_quantum", "subsystem_group_quantum"),
+    ("qecc", "oecc"),  # property families must not mix the two sides (AGENTS.md rule 9)
 ]
 
 

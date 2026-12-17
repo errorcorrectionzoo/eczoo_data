@@ -174,6 +174,18 @@ because the relation checkers flag the redundant edge. These parents feed the
 small-code lists (`list_small.yml`, `list_small_qubit_stabilizer.yml`,
 `list_small_quantum.yml`), so an explicit code without one drops out of them.
 
+**16. A normal-form entry parents only codes built in that form.** Containment
+is judged up to local equivalence. A family into which every member of another
+family can be brought by qubit permutations and local Clifford gates is that
+family in normal form: `cpc` and `cluster_state` for `qubit_stabilizer`, and
+`cws` for USt codes (`non_stabilizer`). A normal-form entry is a child of the
+family it normalizes, and its parent detail states the universality. It is a
+parent only of codes built in that form (e.g., `ring_cpc` under `cpc`). Every
+other subfamily attaches to the family entry, with a cousin to the normal-form
+entry where the form adds something. E.g. `qubit_css` takes `qubit_stabilizer`
+as its parent and keeps `cpc` as a cousin. Otherwise a normal-form entry would
+have to parent every subfamily of the family it normalizes.
+
 ## Relation semantics
 
 - Relations are declared on the CHILD, in its `relations.parents` list; the

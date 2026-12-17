@@ -8,7 +8,7 @@ code_id: classical_into_quantum
 name: 'Classical-quantum (c-q) code'
 
 description: |
-  Code designed specifically for transmission of classical information through non-classical channels, e.g., quantum channels, hybrid classical-quantum channels, or channels with classical inputs and quantum outputs. 
+  Code designed for transmission of classical information through non-classical channels, e.g., quantum channels, hybrid classical-quantum channels, or channels with classical inputs and quantum outputs. Every classical code can be used as such a code by embedding its codewords as basis states of a Hilbert space. 
   Such codes include maps from a classical alphabet into a quantum Hilbert space.
 
 features:
@@ -45,6 +45,9 @@ features:
 
 relations:
   parents:
+    - code_id: quantum_into_quantum
+      detail: 'C-q codes are quantum codes that transmit only classical information, encoding classical symbols into quantum states.'
+  cousins:
     - code_id: oaecc
       detail: 'An OAQECC that retains its block structure for storing classical information but stores no quantum information and has no gauge degrees of freedom (e.g., gauge qubits) is a c-q code.'
 
@@ -53,6 +56,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-11-18'
     - user_id: VictorVAlbert

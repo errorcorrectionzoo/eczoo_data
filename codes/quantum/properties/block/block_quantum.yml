@@ -8,13 +8,15 @@ code_id: block_quantum
 name: 'Block quantum code'
 
 description: |
-  An encoding of quantum information into a subspace of a \textit{multi-partite} (a.k.a. \textit{many-body}) quantum system, a physical space consisting of a tensor product of \(n > 1\) identical factors.
+  An encoding of quantum information into a subspace (or, for subsystem codes, a subsystem) of a physical space consisting of a tensor product of \(n \geq 1\) identical factors.
+  For \(n > 1\), the physical space is a \textit{multi-partite} (a.k.a. \textit{many-body}) quantum system, while codes with \(n=1\) are \hyperref[code:single_subsystem]{monolithic codes}.
   Each factor is referred to as a \textit{subsystem}, \textit{register}, \textit{site}, \textit{party}, or \textit{body}, depending on context.
   The subsystems include qubits, modular qudits, Galois qudits, oscillators, groups, or categories.
   For finite dimensional codes, the dimension of the underlying subsystem is denoted by \(q\) and is sometimes called the \textit{local dimension}.
 
   While codewords \(c\) of block codes are elements of \(\Sigma^n\) for some alphabet \(\Sigma\), quantum states of block quantum codes are \(L^2\)-normalizable functions on \(\Sigma^n\).
   Put differently, the configuration space of the canonical (a.k.a. computational) basis states \(|c\rangle\) of an \(n\)-body quantum system is the classical \(n\)-coordinate alphabet \(\Sigma^n \ni c\).
+  The number of factors can also be infinite, as for \hyperref[code:quantum_convolutional]{quantum convolutional codes}.
 
 protection: |
   A block quantum code over a finite alphabet \(\Sigma\) with \textit{distance} \(d\) detects errors acting on up to \(d-1\) subsystems, corrects erasure errors on up to \(d-1\) subsystems, or corrects errors acting on up to \(\lfloor (d-1)/2 \rfloor\) subsystems.
@@ -74,16 +76,16 @@ notes:
 
 relations:
   parents:
-    - code_id: qecc
-  cousins:
-    - code_id: single_subsystem
-      detail: 'Block quantum codes for \(n=1\) are monolithic codes.'
+    - code_id: oaecc
+      detail: 'Block quantum codes are subspace or subsystem OAQECCs whose physical space is a tensor product of \(n \geq 1\) identical factors.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-11-12'
     - user_id: VictorVAlbert

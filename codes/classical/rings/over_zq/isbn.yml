@@ -24,10 +24,10 @@ protection: |
 
 relations:
   parents:
-    - code_id: q-ary_digits_into_q-ary_digits
-      detail: 'The last digit of an ISBN-10 string is a check digit computed modulo 11 \cite{preset:Hill}.'
+    - code_id: q-ary_over_zq
+      detail: 'ISBN-10 and ISBN-13 strings are codewords over \(\mathbb{Z}_{11}\) and \(\mathbb{Z}_{10}\), respectively, defined by weighted check digits modulo \(11\) and \(10\).'
     - code_id: checksum
-      detail: 'The last digit of an ISBN-10 string is a check digit computed modulo 11 \cite{preset:Hill}.'
+      detail: 'The last digit of an ISBN-10 (ISBN-13) string is a check digit computed modulo \(11\) (\(10\)) \cite{preset:Hill}\cite[Sec. 5 and Appx. 1]{manual:{International ISBN Agency, \emph{ISBN Users’ Manual}, 7th ed. (London, 2017) \href{https://www.isbn-international.org/content/isbn-users-manual/29}{URL}}}.'
     - code_id: small_distance
   cousins:
     - code_id: upc
@@ -38,6 +38,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-11-11'
     - user_id: VictorVAlbert
