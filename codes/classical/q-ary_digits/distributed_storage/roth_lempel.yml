@@ -11,7 +11,7 @@ name: 'Roth-Lempel code'
 introduced: '\cite{doi:10.1109/18.30988}'
 
 description: |
-  Member of a \(q\)-ary linear code family that includes many examples of MDS codes that are not GRS codes.
+  Member of a family of \(q\)-ary linear MDS codes, many of which are not GRS codes.
 
   The generator matrix of a Roth-Lempel code is
     \begin{align}
@@ -25,7 +25,7 @@ description: |
     \end{array}\right)~,
   \end{align}
   where \(\{\alpha_j\}\) is a set of elements of \(\mathbb{F}_q\).
-  The code is MDS if no subset of \(k-1\) elements sums to zero.
+  The construction yields an MDS code, and hence a Roth-Lempel code, exactly when no \(k-1\) of the elements \(\alpha_j\) sum to zero.
 
 features:
   decoders:
@@ -37,7 +37,7 @@ relations:
       detail: 'Roth-Lempel codes are examples of MDS codes that are not GRS codes.'
   cousins:
     - code_id: extended_reed_solomon
-      detail: 'Roth-Lempel codes are doubly extended RS codes.'
+      detail: 'Roth-Lempel codes extend an RS code by the coefficients of \(x^{k-1}\) and \(x^{k-2}\) of the message polynomial, so only the first added coordinate is an evaluation at infinity \cite{doi:10.1109/18.30988}.'
 # unclear how to make the evaluation codes since cannot map to zero and infinity
 
 
@@ -45,6 +45,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-11-18'
     - user_id: VictorVAlbert

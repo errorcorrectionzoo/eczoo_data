@@ -10,14 +10,16 @@ logical: reals
 name: 'Polytope code'
 
 description: |
-  Spherical code whose codewords are the vertices of a polytope, i.e., a geometrical figure bounded by lines, planes, and hyperplanes in either real \cite{preset:coxeter} or complex \cite{preset:coxeterComplex} space.
+  Spherical code whose codewords are the vertices of a notable polytope, i.e., a geometrical figure bounded by lines, planes, and hyperplanes in either real \cite{preset:coxeter} or complex \cite{preset:coxeterComplex} space, typically a regular, uniform, or regular complex polytope or the dual of one. Since any finite spherical code consists of the vertices of its convex hull, this family is reserved for codes whose polytope is of independent geometric interest.
   A polytope in two (three, four) dimensions is called a polygon (polyhedron, polychoron).
 
 
 relations:
   parents:
+    - code_id: spherical
+  cousins:
     - code_id: slepian_group
-      detail: 'Vertices of polytope codes typically form an orbit of the polytope''s symmetry group.'
+      detail: 'Polytope codes whose polytope is vertex-transitive, such as regular polytopes, form an orbit of the symmetry group of the polytope and are thus Slepian group-orbit codes.'
 
 
 notes:
@@ -28,6 +30,8 @@ notes:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

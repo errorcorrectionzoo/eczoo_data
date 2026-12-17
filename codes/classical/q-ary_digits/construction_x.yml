@@ -1,0 +1,45 @@
+#######################################################
+## This is a code entry in the error correction zoo. ##
+##       https://github.com/errorcorrectionzoo       ##
+#######################################################
+
+code_id: construction_x
+physical: q-ary_digits
+logical: q-ary_digits
+
+name: 'Construction X code'
+introduced: '\cite{doi:10.1109/TIT.1972.1054833}'
+
+description: |
+  Code obtained by appending tails to the codewords of a code that is a union of disjoint translates of a subcode with larger distance \cite[Ch. 18, Sec. 7.1]{preset:MacSlo}.
+  Codewords in the same translate receive the same tail, and different translates receive distinct codewords of an auxiliary code as tails.
+  The code keeps the size of the union while its distance rises toward that of the subcode \cite[Ch. 18, Thm. 9]{preset:MacSlo}.
+
+  Let \(C_2\) be an \((n_1,M_2,d_2)\) code that is the union of \(b\) disjoint translates \(x_i+C_1\) of an \((n_1,M_1,d_1)\) code \(C_1\), and let \(C_3=\{y_1,\ldots,y_b\}\) be an \((n_3,b,d_3)\) code.
+  Construction X yields the code
+  \begin{align}
+    \left\{ (x_i+u\,|\,y_i) \mid u\in C_1,~1\leq i\leq b \right\}~,
+  \end{align}
+  with parameters \((n_1+n_3,M_2,\min\{d_1,d_2+d_3\})\) \cite[Ch. 18, Thm. 9]{preset:MacSlo}.
+  If all three codes are linear, the representatives \(x_i\) and tails \(y_i\) can be chosen so that the new code is linear \cite[Ch. 18, Sec. 7.1]{preset:MacSlo}.
+  \textit{Construction X4} replaces the tails by the translates of a code \(C_3\) inside a fourth code, appending every codeword of the \(i\)th translate to every codeword of \(x_i+C_1\) \cite[Ch. 18, Sec. 7.2]{preset:MacSlo}.
+  \textit{Construction XX} applies Construction X twice to a linear code \(A_1=A_2+A_3\), appending two tails to each codeword \cite{doi:10.1109/TIT.1984.1056973}.
+  The tails are the images of the codeword under two linear maps onto auxiliary codes, with kernels inside \(A_2\) and \(A_3\), respectively \cite{doi:10.1109/TIT.1984.1056973}.
+
+relations:
+  parents:
+    - code_id: q-ary_digits_into_q-ary_digits
+      detail: 'Construction X codes are obtained by giving each translate of a code inside a larger code a distinct tail from an auxiliary code, and they are nonlinear in general \cite[Ch. 18, Sec. 7.1]{preset:MacSlo}.'
+  cousins:
+    - code_id: bch
+      detail: 'Construction X applies to any pair of nested primitive BCH codes. For example, the \([31,6,15]\) and \([31,11,11]\) BCH codes yield a \([37,11,13]\) code \cite[Ch. 18, Sec. 7.1]{preset:MacSlo}.'
+    - code_id: preparata
+      detail: 'Construction X applied to the punctured Preparata code of length \(2^m-1\) inside the Hamming code of the same length yields nonlinear \((2^m+m-1,2^{2^m-m-1},5)\) codes for even \(m\geq 4\) \cite[Ch. 18, Sec. 7.1]{preset:MacSlo}.'
+
+
+# Begin Entry Meta Information
+_meta:
+  # Change log - most recent first
+  changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'

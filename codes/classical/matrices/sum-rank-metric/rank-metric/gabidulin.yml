@@ -11,13 +11,15 @@ name: 'Gabidulin code'
 introduced: '\cite{preset:Gabidulin85,doi:10.1016/0097-3165(78)90015-8,doi:10.1109/18.75248}'
 
 alternative_names:
-  - 'Vector rank-metric code'
   - 'Delsarte-Gabidulin code'
 #HKS Ch 29
 
 description: |
-  A linear code over \(\mathbb{F}_{q^N}\) that corrects errors over rank metric instead of the traditional Hamming distance. Every element \(\mathbb{F}_{q^N}\) can be written as an \(N\)-dimensional vector with coefficients in \(\mathbb{F}_q\), and the rank of a set of elements is rank of the matrix formed by their coefficients.
+  A linear code over \(\mathbb{F}_{q^N}\) whose codewords are evaluations of linearized polynomials of \(q\)-degree less than \(k\), with errors measured in the rank metric instead of the Hamming distance.
+  The \(n\leq N\) evaluation points are linearly independent over \(\mathbb{F}_q\).
 
+  Every element of \(\mathbb{F}_{q^N}\) can be written as an \(N\)-dimensional vector with coefficients in \(\mathbb{F}_q\).
+  The rank of a set of elements is the rank of the matrix formed by their coefficients.
   Given \(X^n=\text{span}\{x_i\}\), an \(n\)-dimensional vector space over \(\mathbb{F}_{q^N}\) (where \(q\) is a power of a prime number), the \textit{rank metric} \(d(x, y)\) is defined via the rank norm, \(\mathrm{rank}( A(x) )\), where
   \begin{align}
   A(x) = \begin{pmatrix} a_{11} & a_{12} & \ldots & a_{1n} \\ a_{21} & a_{22} & \ldots & a_{2n} \\  a_{N1} & a_{N2} & \ldots & a_{Nn} \end{pmatrix}
@@ -45,13 +47,12 @@ realizations:
 
 relations:
   parents:
-    - code_id: rank_metric
-      detail: 'Gabidulin codes over \(\mathbb{F}_{q^N}\), when expressed as matrices over \(\mathbb{F}_q\), are rank-metric codes (see Def. 14 in Ref. \cite{arxiv:1410.1333}). The reverse is not always true, i.e., not every rank-metric code is Gabidulin \cite[Rm. 16]{arxiv:1410.1333}.'
-  cousins:
     - code_id: maximum_rank_distance
-      detail: 'Gabidulin codes over \(\mathbb{F}_{q^N}\) with maximum rank-distance, when expressed as matrices over \(\mathbb{F}_q\), are MRD codes.'
+      detail: 'Gabidulin codes of length \(n\leq N\) over \(\mathbb{F}_{q^N}\) meet the rank-metric Singleton-like bound with equality \cite{preset:Gabidulin85}.'
     - code_id: q-ary_linear
-      detail: 'Gabidulin codes over \(\mathbb{F}_{q^N}\), when expressed as vectors over \(\mathbb{F}_{q^N}\), are linear \(q\)-ary codes.'
+      detail: 'Gabidulin codes are \(\mathbb{F}_{q^N}\)-linear codes whose errors are measured in the rank metric instead of the Hamming metric.'
+    - code_id: linearized_reed_solomon
+      detail: 'Gabidulin codes are the linearized RS codes for \(\sigma(a)=a^q\) with a single conjugacy class, whose length is at most \(N\), while linearized RS codes over \(\mathbb{F}_{q^N}\) for this \(\sigma\) reach length \((q-1)N\) \cite[Ex. 37 and Sec. 4.2]{arxiv:1710.03109}. This class is the conjugacy class of \(1\) for \(\delta=0\), and the sum-rank metric then reduces to the rank metric over the fixed field \(\mathbb{F}_q\) of \(\sigma\) \cite[Ex. 37]{arxiv:1710.03109}.'
 
 
 #Each Gabidulin codeword will be an evaluation of a bounded-degree linearized polynomial with coefficients in \(\mathbb{F}_{q^m}\) over a set of \(n\) elements in \(\mathbb{F}_{q^m}\) that are independent over \(\mathbb{F}_q\). These \(n\) elements can each be converted into rows of a rank metric code over \(\mathbb{F}_q\) by taking a basis of \(\mathbb{F}_{q^m}\) in \(\mathbb{F}_q\) and using the coefficients of the linear expansion as a row vector.
@@ -61,6 +62,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-12-09'
     - user_id: VictorVAlbert

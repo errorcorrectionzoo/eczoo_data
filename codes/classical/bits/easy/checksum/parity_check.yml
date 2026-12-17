@@ -39,15 +39,16 @@ relations:
     - code_id: crc
       detail: 'A CRC using the divisor 11 is a single parity-check code \cite[Sec. 2.3.3]{doi:10.1007/978-0-387-68192-4_2}.'
     - code_id: q-ary_parity_check
-    # Distance-two SPC codes are quasi-perfect, not odd-distance nearly perfect codes.
-    - code_id: quasi_perfect
-      detail: 'SPCs have packing radius zero and covering radius one.'
     - code_id: divisible
       detail: 'Binary SPCs are two-divisible.'
     - code_id: lexicographic
       detail: 'SPCs are lexicodes \cite{doi:10.1109/TIT.1986.1057187}.'
     - code_id: delsarte_optimal_q-ary
       detail: 'The SPC code is a binary sharp configuration \cite[Table 12.1]{preset:HKSbounds}.'
+    - code_id: binary_cyclic
+      detail: 'SPC codes are cyclic with generator polynomial \(x+1\), since cyclic shifts preserve the parity of a codeword.'
+    - code_id: uniformly_packed
+      detail: 'SPC codes have packing radius zero and external distance one, since their repetition-code duals have a single nonzero weight, so they are uniformly packed.'
   cousins:
     - code_id: reed_muller
       detail: 'Binary SPC codes of length \(2^m\) are RM\((m-1,m)\) codes.'
@@ -68,6 +69,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-11-11'
     - user_id: VictorVAlbert

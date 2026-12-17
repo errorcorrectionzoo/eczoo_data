@@ -13,7 +13,13 @@ introduced: '\cite{manual:{P. Elias. Coding for noisy channels. IRE Convention R
 alternative_names:
   - 'Tree code'
 
-description: 'Infinite-block code that is formed using generator polynomials over a finite field. The encoder slides across contiguous subsets of the input string (like a convolutional neural network), evaluating the polynomials on that window to obtain parity bits. These parity bits are the encoded information.'
+description: |
+  Infinite-block code that is formed using generator polynomials over a finite field.
+  The encoder slides across contiguous subsets of the input string (like a convolutional neural network), evaluating the polynomials on that window to obtain parity bits.
+  These parity bits are the encoded information.
+
+  Equivalently, an \([n,k]\) convolutional code is a \(k\)-dimensional subspace of \(\mathbb{F}_q((z))^n\) spanned by the rows of a polynomial generator matrix \cite{doi:10.1109/TIT.1970.1054541}.
+  Here, \(\mathbb{F}_q((z))\) is the field of Laurent series in the delay variable \(z\), whose powers label time steps.
 
 protection: |
   There are linear programming bounds for convolutional codes \cite{doi:10.1109/TIT.1979.1056004}.
@@ -41,10 +47,9 @@ notes:
 
 relations:
   parents:
-    - code_id: ecc
+    - code_id: geometrically_local_classical
+      detail: 'Over the field \(\mathbb{F}_q((z))\) of Laurent series, every convolutional code is the kernel of a polynomial parity-check matrix, namely an encoder of its dual code \cite{doi:10.1109/TIT.1970.1054541}. Each parity check therefore acts on a bounded window of consecutive time steps of a one-dimensional infinite lattice. In the polynomial-module convention, the codes with polynomial parity-check matrices are exactly the noncatastrophic ones \cite[Thm. 2.8]{arxiv:2001.08281}.'
   cousins:
-    - code_id: q-ary_digits_into_q-ary_digits
-      detail: 'Convolutional codes for finite block size reduce to \(q\)-ary codes.'
     - code_id: quantum_convolutional
       detail: 'Quantum convolutional codes are quantum analogues of convolutional codes.'
     - code_id: reed_solomon
@@ -55,6 +60,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

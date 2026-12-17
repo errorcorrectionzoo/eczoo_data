@@ -34,8 +34,13 @@ notes:
 
 relations:
   parents:
+    - code_id: polynomial_ideal
+      detail: 'FRS codes are polynomial-ideal codes whose \(i\)th symbol is the residue modulo \(\prod_{j=0}^{m-1}(x-\gamma^{(i-1)m+j})\), the product of the linear polynomials of the RS evaluation points folded into that symbol \cite[Sec. 3.1]{arxiv:2103.07930}.'
+  cousins:
+    - code_id: interleaved_reed_solomon
+      detail: 'An \(m\)-folded RS code is the subcode of an \(m\)-interleaved RS code whose \(j\)th polynomial is \(f(\gamma^{j-1}x)\) for a single message polynomial \(f\).'
     - code_id: group
-      detail: 'FRS codes are polynomial ideal codes whose corresponding polynomial is a product of the polynomials of the RS codes that are being folded \cite{arxiv:2103.07930}.'
+      detail: 'Unfolding an FRS code of length \(n=q-1\) with primitive \(\gamma\) gives a cyclic RS code, which is an Abelian group-algebra code \cite[Exam. 16.4.9]{preset:HKSalgebra}.'
 
 # - code_id: q-ary_linear
 #   detail: 'Folding an RS code yields a code that is no longer linear over \(\mathbb{F}_q\) but is linear over \(\mathbb{F}_{q^m}\).'
@@ -44,6 +49,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

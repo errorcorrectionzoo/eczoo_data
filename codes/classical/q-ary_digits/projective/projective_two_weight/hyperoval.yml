@@ -15,15 +15,12 @@ description: |
 
 relations:
   parents:
-    - code_id: projective
-    - code_id: mds
-      detail: 'Hyperoval codes are \([q+2,3,q]_q\) MDS codes \cite[Sec. 3.3.2]{preset:HKSclass}.
-        For even \(q\geq 4\), hyperoval codes and their duals attain the maximum length \(q+2\) of nontrivial linear MDS codes over \(\mathbb{F}_q\) \cite{arxiv:2610.28208}\cite{manual:{P. Kumar, “The MDS conjecture over finite fields of even order”, report and accompanying Lean formalization, Palomar record PALOMAR-2026-10-15-000014, version 1 (2026)}}.'
-  cousins:
-    - code_id: delsarte_optimal_q-ary
-      detail: 'Codes based on hyperovals in \(PG(2,q)\) are \(q\)-ary sharp configurations \cite[Table 12.1]{preset:HKSbounds}.'
     - code_id: projective_two_weight
-      detail: 'Codes based on hyperovals in \(PG(2,q)\) with even \(q\) are projective two-weight codes \cite[Exam. 19.2.1]{preset:HKStwoweight}\cite{doi:10.1016/0022-314X(87)90099-0,doi:10.1017/9781009057226}\cite[Table 7.1]{doi:10.1016/0097-3165(83)90002-X}.'
+      detail: 'Every line meets a hyperoval in zero or two points, so hyperoval codes have the two nonzero weights \(q+2\) and \(q\) \cite[Exam. 19.2.1]{preset:HKStwoweight}\cite{doi:10.1016/0022-314X(87)90099-0,doi:10.1017/9781009057226}\cite[Table 7.1]{doi:10.1016/0097-3165(83)90002-X}.'
+    - code_id: mds
+      detail: 'Hyperoval codes are \([q+2,3,q]_q\) MDS codes \cite[Sec. 3.3.2]{preset:HKSclass}. For even \(q\geq 4\), hyperoval codes and their duals attain the maximum length \(q+2\) of nontrivial linear MDS codes over \(\mathbb{F}_q\) \cite{arxiv:2610.28208}\cite{manual:{P. Kumar, “The MDS conjecture over finite fields of even order”, report and accompanying Lean formalization, Palomar record PALOMAR-2026-10-15-000014, version 1 (2026)}}.'
+    - code_id: delsarte_optimal_q-ary
+      detail: 'Hyperoval codes have two distances and MDS duals of distance four, so they form designs of strength three and are \(q\)-ary sharp configurations \cite[Table 12.1]{preset:HKSbounds}.'
 
 
 
@@ -31,6 +28,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-11-08'
     - user_id: VictorVAlbert

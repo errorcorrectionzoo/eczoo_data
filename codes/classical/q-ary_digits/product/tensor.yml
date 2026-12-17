@@ -4,7 +4,8 @@
 #######################################################
 
 code_id: tensor
-physical: matrices
+physical: q-ary_digits
+logical: q-ary_digits
 
 name: 'Tensor-product code'
 introduced: '\cite{doi:10.1109/TIT.1954.1057464,doi:10.1109/TIT.1965.1053802,preset:Forney,doi:10.1109/TIT.1970.1054477}'
@@ -15,10 +16,11 @@ alternative_names:
   - 'Product code'
 
 description: |
-  A matrix-based code \(C_A \otimes C_B\) constructed out of two linear binary or \(q\)-ary codes \(C_A,C_B\) in an outer-product construction. 
+  A code \(C_A \otimes C_B\) whose codewords are matrices, constructed out of two linear binary or \(q\)-ary codes \(C_A,C_B\) in an outer-product construction. 
   Its dual is sometimes called the \textit{check-product} code, denoted as \(C_{A}\boxplus C_{B}\).
 
   Codewords are those matrices whose column vectors are in \(C_A=[n_A,k_A,d_A]\) and whose row vectors are in \(C_B=[n_B,k_B,d_B]\).
+  Listing the entries of each matrix as a string of length \(n_A n_B\) makes \(C_A\otimes C_B\) a linear \(q\)-ary code whose distance counts differing entries \cite[Ch. 18, Sec. 2]{preset:MacSlo}.
   Codewords \(c\) of a tensor code satisfy the parity check equation \(H_A c H^{\text{T}}_B = 0\).
 
   A check-product code forms the matrix subspace dual to its corresponding tensor-product code,
@@ -58,11 +60,14 @@ notes:
 
 relations:
   parents:
-    - code_id: matrices_into_matrices
+    - code_id: matrix_product
+      detail: 'Tensor codes \(C_A\otimes C_B\) are matrix-product codes with \(C_1=\cdots=C_{k_B}=C_A\) and \(A\) a generator matrix of \(C_B\).'
+    - code_id: concatenated
+      detail: 'A tensor-product code is the concatenation of an outer code formed by \(k_A\) interleaved copies of \(C_B\) with the inner code \(C_A\), which encodes each column of the outer codeword.'
+    - code_id: tanner
+      detail: 'A tensor-product code \(C_A \otimes C_B\) is the Tanner code on the complete bipartite graph \(K_{n_A,n_B}\) with symbols on edges and local codes \(C_A\) and \(C_B\) on the two vertex sets \cite{doi:10.1109/TIT.1981.1056404}.'
   cousins:
     - code_id: parallel_concatenated
-      detail: 'Tensor-product codes can be viewed both as serial or parallel concatenated codes \cite{doi:10.1109/TIT.2005.846392}.'
-    - code_id: concatenated
       detail: 'Tensor-product codes can be viewed both as serial or parallel concatenated codes \cite{doi:10.1109/TIT.2005.846392}.'
   
 
@@ -70,6 +75,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

@@ -1,0 +1,36 @@
+#######################################################
+## This is a code entry in the error correction zoo. ##
+##       https://github.com/errorcorrectionzoo       ##
+#######################################################
+
+code_id: geometrically_local_classical
+physical: q-ary_digits
+logical: q-ary_digits
+
+name: 'Geometrically local classical code'
+
+description: |
+  Member of a family of \(q\)-ary linear codes whose coordinates sit in \(\mathbb{R}^D\), with boundedly many in any ball of fixed radius \cite{arxiv:2309.16411}.
+  Each parity check acts on coordinates within one such ball \cite{arxiv:2309.16411}.
+  Its codewords are the ground states of a frustration-free classical Hamiltonian whose local terms penalize violated parity checks \cite{arxiv:1111.3275}.
+
+  Commonly, the coordinates sit on the sites of a \(D\)-dimensional lattice \cite{arxiv:0909.5200,arxiv:1111.3275}.
+
+features:
+  rate: 'Geometrically local classical codes in \(D\) dimensions satisfy the classical version of the \hyperref[topic:bpt-bound]{BPT bound}, \(k d^{1/D}=O(n)\) (using \hyperref[topic:asymptotics]{asymptotic notation}), proven for \(D=2\) \cite[App. A]{arxiv:0909.5200} and for all \(D\) \cite[App. A]{arxiv:1111.3275}. The bound is saturated by repetition codes for \(D=1\) \cite[Sec. 1]{arxiv:2309.16411} and by binary code families with \(k=\Theta(n^{(D-1)/D})\) and \(d=\Theta(n)\) for every \(D\geq 2\) \cite[Sec. 4]{arxiv:2309.16411}.'
+
+relations:
+  parents:
+    - code_id: q-ary_ldpc
+      detail: 'Geometrically local classical codes are \(q\)-ary LDPC codes, since each check acts on boundedly many nearby coordinates and each coordinate lies in boundedly many distinct checks.'
+  cousins:
+    - code_id: translationally_invariant_stabilizer
+      detail: 'Geometrically local classical codes are classical analogues of lattice stabilizer codes. In two dimensions, locality yields the classical tradeoff \(k\sqrt{d}=O(n)\) in place of the quantum tradeoff \(kd^2=O(n)\) \cite{arxiv:0909.5200}.'
+
+
+# Begin Entry Meta Information
+_meta:
+  # Change log - most recent first
+  changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
