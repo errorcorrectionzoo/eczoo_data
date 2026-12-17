@@ -40,7 +40,7 @@ description: |
 
 
 protection: |
-  Detects a single-qubit error \cite{arxiv:quant-ph/9603031} or single erasure \cite{arxiv:quant-ph/9610042}.
+  Detects a single-qubit error \cite{arxiv:quant-ph/9603031} and corrects a single erasure \cite{arxiv:quant-ph/9610042}.
   It cannot correct arbitrary single-qubit errors because \( \lfloor \frac{d-1}{2} \rfloor =0 \).
   An equivalent version of this code can suppress errors in adiabatic quantum computation by being used as an excited-state space of a particular Hamiltonian \cite{arxiv:2412.07764}.
 
@@ -50,8 +50,8 @@ features:
     For example, the magic-state yield parameter is \(\gamma = \log_2 5 \approx 2.322\) for a protocol using the \([[10,2,2]]\) code \cite[Box 2]{arxiv:1612.07330}; see also \cite[Table IV]{arxiv:1709.02789}.'
 
   transversal_gates:
-    - 'A tensor product of Hadamard gates applies a Hadamard gate to both logical qubits, and a tensor product of \(S=\sqrt{Z}\) gates applies a \(CZ\) gate followed by a logical \(Z\) on both qubits \cite{arxiv:1610.03507} (see also \cite{arxiv:1912.10063}). A logical \(CZ\) gate is then realized by \(\sqrt{Z}\otimes\sqrt{Z}^{\dagger}\otimes\sqrt{Z}^{\dagger}\otimes\sqrt{Z}\). With a different logical basis, transversal Hadamard swaps the two logical qubits, enabling control-SWAP and \(H^{\otimes 2}\)-measurement routines for quadratic magic-state distillation \cite[Sec. I.B.1]{arxiv:1703.07847}.'
-    - 'This code is the only four-qubit subspace to house a transversal representation of the single-qubit Clifford group but not of the single-qubit unitary group \cite[Eq. (104)]{arxiv:1609.08172}. Equivalently, its projector is the only extra generator of the fourth tensor-power Clifford commutant beyond qubit permutations \cite[Thm. 1]{arxiv:1609.08172}. Its \(n\)-block version is a \([[4n,2n,2]]\) code, which houses a signed permutation representation of the \(n\)-qubit Clifford group \cite[Sec. 3.1 and Appx. B]{arxiv:1609.08172}.'
+    - 'A tensor product of Hadamard gates applies a Hadamard gate to both logical qubits followed by a swap, and a tensor product of \(S=\sqrt{Z}\) gates applies a \(CZ\) gate followed by a logical \(Z\) on both qubits \cite{arxiv:1610.03507} (see also \cite{arxiv:1912.10063}). A logical \(CZ\) gate is then realized by \(\sqrt{Z}\otimes\sqrt{Z}^{\dagger}\otimes\sqrt{Z}^{\dagger}\otimes\sqrt{Z}\). With a different logical basis, transversal Hadamard swaps the two logical qubits, enabling control-SWAP and \(H^{\otimes 2}\)-measurement routines for quadratic magic-state distillation \cite[Sec. I.B.1]{arxiv:1703.07847}.'
+    - 'This code houses a transversal representation of the single-qubit Clifford group but not of the single-qubit unitary group \cite[Eq. (104)]{arxiv:1609.08172}. Its projector, together with qubit permutations, generates the fourth tensor-power Clifford commutant \cite[Thm. 1]{arxiv:1609.08172}. Its \(n\)-block version is a \([[4n,2n,2]]\) code, which houses a signed permutation representation of the \(n\)-qubit Clifford group \cite[Sec. 3.1 and Appx. B]{arxiv:1609.08172}.'
 
     - |
       The code is the smallest \hyperref[code:phantom]{phantom code}.
@@ -66,7 +66,7 @@ features:
     - 'Erasure decoder \cite{arxiv:quant-ph/0306098}.'
 
   fault_tolerance:
-    - 'Preparation of certain states, both magic and non-magic, along with transversal gates can be performed fault-tolerantly, but requires post-selection because the code cannot correct errors \cite{arxiv:1610.03507}.
+    - 'Preparation of certain states, both magic and non-magic, along with transversal gates can be performed fault-tolerantly, but requires post-selection because the code cannot correct arbitrary single-qubit errors \cite{arxiv:1610.03507}.
       Magic states can be injected into surface and color codes since the code is a small instance of both \cite{arxiv:2305.13581}.'
     - 'Knill''s \(C_4/C_6\) architecture uses the \([[4,2,2]]\) code at the first level and the \(C_6\) code at higher levels, together with error-correcting teleportation \cite{arxiv:quant-ph/0410199}. Later work refined the postselected-threshold analysis \cite{arxiv:quant-ph/0608018,arxiv:quant-ph/0703264} (see also Ref. \cite{arxiv:quant-ph/0612073}).'
     - 'Concatenating quantum Hamming codes on top of the \([[4,2,2]]\) and \(C_6\) codes yields fault-tolerant quantum computation with constant space and quasi-polylogarithmic time overheads \cite{arxiv:2402.09606}. In the optimized protocol of Ref. \cite{arxiv:2402.09606}, a level-five \(C_4/C_6\) code underlies concatenated quantum Hamming codes \(\mathcal{Q}_5,\mathcal{Q}_6,\mathcal{Q}_7,\mathcal{Q}_7\), yielding a \(2.5\%\) threshold and space overheads \(162\) and \(373\) physical qubits per logical qubit at physical error rate \(0.1\%\) for logical CNOT error rates \(10^{-10}\) and \(10^{-24}\), respectively.'
@@ -81,9 +81,13 @@ realizations:
   - 'CPC gadgets for the \([[4,2,2]]\) code have been implemented on the IBM 5Q superconducting device \cite{arxiv:1709.01866}.'
   - 'An FPGA implementation of the collision clustering decoder \cite{arxiv:2309.05558} realized on a Rigetti superconducting device \cite{arxiv:2410.05202}.'
   - |
-    Neutral atom arrays: error detection, erasure correction, and post-selected fault-tolerant circuits demonstrated on 24 logical qubits on a 256-qubit device by Atom Computing, with each qubit encoded in the \([[4,2,2]]\) code \cite{arxiv:2411.11822}. 
+    Neutral atom arrays: error detection, erasure correction, and post-selected fault-tolerant circuits demonstrated on 24 logical qubits on a 256-qubit device by Atom Computing and Microsoft Quantum, with each qubit encoded in the \([[4,2,2]]\) code \cite{arxiv:2411.11822}. 
     Post-selected fault-tolerant realization of a benchmarking protocol \cite{arxiv:1610.03507}, preparation of the ground state of the single-impurity Anderson impurity model, and post-selected fault-tolerant logical Bell-state preparation demonstrated on one copy of the \([[4,2,2]]\) code on a device by Infleqtion \cite{arxiv:2412.07670}.
+    Heralded fault-tolerant logical Bell-state preparation by Atom Computing and Microsoft Quantum \cite{arxiv:2506.09936}.
     Error correction with mid-circuit erasure measurements and logical teleportation demonstrated by the Thompson group \cite{arxiv:2506.13724}. Logical implementation of Shor's algorithm on a device by Infleqtion \cite{arxiv:2509.13247}.
+    In-block logical Bell states prepared fault-tolerantly with post-selected fidelity of at least \(99.0(3)\%\) by the Bloch and Zeiher groups \cite{arxiv:2603.15561}.
+    Stabilizer measurement with a flying ancilla \cite{arxiv:2603.15561}.
+    Quantum kernels for a machine-learning differential-equation solver, including non-Clifford logical rotations, by Pasqal \cite{arxiv:2605.21276}.
   - 'The \([[4,2,2]]\) code has been implemented on a star topology using superconducting devices and microwave cavities \cite{arxiv:2503.12869}.'
   - 'Trapped-ion processor by AQT: modular logical-state teleportation between two four-qubit error-detecting code blocks without mid-circuit measurements \cite{arxiv:2506.22600}.'
 
@@ -139,6 +143,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-11-16'
     - user_id: VictorVAlbert
       date: '2026-09-21'
     - user_id: VictorVAlbert

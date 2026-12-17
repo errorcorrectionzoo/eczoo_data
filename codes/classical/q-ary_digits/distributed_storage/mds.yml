@@ -19,7 +19,7 @@ description: |
   d \leq n-k+1
   \end{align}
   becomes an equality.
-  Equivalently, a code with minimum distance \(d\) and dual distance \(d'\) is MDS precisely when \(d+d'=n+2\) and all distances occur \cite[Thm. 12.3.1]{preset:HKSbounds}.
+  Equivalently, a code with minimum distance \(d\) and dual distance \(d'\) is MDS precisely when \(d+d'=n+2\) \cite[Thm. 12.3.1]{preset:HKSbounds}.
   A code is called \textit{almost MDS} (AMDS) when \(d=n-k\).
   A bound for general (i.e., nonlinear or unrestricted) \(q\)-ary codes can also be formulated; see \cite[Thm. 1.9.10]{preset:HKSbasics}.
   A code is \textit{near MDS} (NMDS) if both the code and its dual are AMDS.
@@ -28,7 +28,12 @@ description: |
   Many, but not all, \(q\)-ary MDS codes are related to RS codes and their extensions; see, e.g., \cite[Prob. 11.11]{doi:10.1017/CBO9780511808968}.
 
 
-protection: 'Given \(n\) and \(k\), MDS codes have the highest distance possible of all codes and so have the best possible error-correction properties.'
+protection: |
+  Given \(n\) and \(k\), MDS codes have the highest distance possible of all codes and so have the best possible error-correction properties.
+
+  The \textit{MDS conjecture} states that a nontrivial linear \([n,k]_q\) MDS code has length \(n\leq q+1\), except that \(n\leq q+2\) for even \(q\) and \(k\in\{3,q-1\}\) \cite[Conj. 3.3.21]{preset:HKSclass}.
+  For \(q\geq 3\), these lengths are attained by \hyperref[code:extended_reed_solomon]{doubly extended RS codes} and, in the exceptional cases, by \hyperref[code:hyperoval]{hyperoval codes} and their duals \cite[Ch. 11]{preset:MacSlo}\cite{arxiv:2610.28208}.
+  The conjecture has been proven for prime \(q\) \cite{doi:10.4171/JEMS/316} and for even \(q\) \cite{arxiv:2610.28208}\cite{manual:{P. Kumar, “The MDS conjecture over finite fields of even order”, report and accompanying Lean formalization, Palomar record PALOMAR-2026-10-15-000014, version 1 (2026)}}.
 
 realizations:
   - 'Automatic repeat request (ARQ) data transmission protocols \cite[Ch. 7]{doi:10.1109/9780470546345}.'
@@ -52,9 +57,10 @@ relations:
   cousins:
     - code_id: dual
       detail: 'A linear binary or \(q\)-ary \([n,k,n-k+1]\) code is MDS if and only if its dual \([n,n-k,k+1]\) is MDS \cite[Thm. 1.9.13]{preset:HKSbasics}.'
+    # Repetition MDS codes have dual distance two and are not projective.
     - code_id: projective
       detail: 'A linear code is MDS (almost MDS) if and only if columns of its parity-check matrix form an \(n\)-arc (\(n\)-track) in projective space \cite{preset:Bose47,doi:10.1109/ISIT.1994.395042,doi:10.1007/978-1-4613-0283-4_13,manual:{A. Beutelspacher and U. Rosenbaum, \emph{Projective geometry: from foundations to applications} (Cambridge University Press, 1998)}}.
-        The dual of a MDS code is an MDS code, so MDS codes are projective.
+        The dual of an MDS code is an MDS code, so MDS codes with \(k\geq 2\) are projective.
         All \([9,3]\) MDS codes have been tabulated \cite{doi:10.1109/18.476239} in terms of 9-arcs in the projective plane.'
 
 
@@ -62,6 +68,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-11-08'
     - user_id: VictorVAlbert
       date: '2026-10-13'
     - user_id: VictorVAlbert

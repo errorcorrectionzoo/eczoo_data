@@ -8,7 +8,7 @@ physical: qubits
 logical: qubits
 
 name: 'Qubit stabilizer code'
-introduced: '\cite{arxiv:quant-ph/9605005,arxiv:quant-ph/9705052}'
+introduced: '\cite{arxiv:quant-ph/9604038,arxiv:quant-ph/9605005,arxiv:quant-ph/9705052}'
 
 alternative_names:
   - 'Binary stabilizer code'
@@ -61,6 +61,11 @@ description: |
   for some affine subspace \(A\subseteq \mathbb{Z}_2^n\), linear function \(\ell\), and \(\mathbb{Z}_4\)-valued quadratic function \(q\) \cite{arxiv:quant-ph/0304125,arxiv:quant-ph/0408190,arxiv:0811.0898}.
   There are efficient ways to compute stabilizer inner products and other functions \cite{arxiv:1711.07848}.
   For any logical state of a distance-\(d\) stabilizer code, the squared overlap with any \(n\)-qubit product state is at most \(2^{1-d}\) \cite[Thm. 2]{arxiv:2405.01332}.
+
+  An \(n\)-qubit stabilizer state can be identified, except with probability at most \(2^{-n}\), from \(5n+2\) copies in \(O(n^3)\) time (using \hyperref[topic:asymptotics]{asymptotic notation}) by \textit{Bell sampling} \cite[Thm. 1 and Alg. 1]{arxiv:1707.04012} (see Ref. \cite[Sec. III.E.2]{arxiv:1510.03742} for graph states).
+  Bell sampling measures corresponding qubits of two copies in the Bell basis, and the sum of two outcomes is a uniformly random stabilizer in the \hyperref[topic:binary-symplectic-representation]{symplectic representation} \cite{arxiv:1707.04012}.
+  \textit{Bell difference sampling}, i.e., adding the outcomes of two Bell samplings, yields a stabilizer-state test using a number of copies of \hyperref[topic:asymptotics]{order} \(O(1/\epsilon^2)\), independent of \(n\) \cite[Def. 3.1 and Cor. 3.4]{arxiv:1712.08628}.
+  The test accepts every stabilizer state and rejects, with probability at least \(2/3\), states whose squared overlap with every stabilizer state is at most \(1-\epsilon^2\) \cite[Cor. 3.4]{arxiv:1712.08628}.
 
   Instead of being represented by a basis of codewords, stabilizer codes can be concisely defined and represented by a presentation of the generators of the stabilizer group.  
   A set of generators is not unique, and various stabilizer codes admit generators with certain locality properties.
@@ -134,7 +139,7 @@ description: |
 
 protection: |
   Detects errors on up to \(d-1\) qubits, and corrects erasure errors on up to \(d-1\) qubits.
-  There are algorithms to calculate the minimum distance \cite{arxiv:2109.11996,arxiv:2308.15140,arxiv:2408.10743,arxiv:2409.13017}.
+  There are algorithms to calculate the minimum distance \cite{arxiv:1605.02410,arxiv:2109.11996,arxiv:2308.15140,arxiv:2408.10743,arxiv:2409.13017,arxiv:2603.22532,arxiv:2611.21709}\cite{manual:{J. Y. Lee, QEDist Software Package, 2026 \href{https://github.com/yeon-lee/QEDist}{URL}}}.
   Computing the distance exactly or approximately is generally \(NP\)-complete, and is \(NP\)-hard for \hyperref[topic:degeneracy]{non-degenerate} codes \cite{arxiv:2203.04262}.
   Distance approximation, minimum-weight stabilizer-generator selection, and decoding are approximately optimal strategies for various quantum lights-out (QLO) games that can be played on the codes' \hyperref[topic:encoder-respecting]{encoder-respecting form} \cite{arxiv:2411.14448}.
 
@@ -146,7 +151,7 @@ protection: |
   A stabilizer code is \hyperref[topic:degeneracy]{degenerate} with respect to \(\mathcal{E}\) if and only if \(E^\dagger F \in \mathsf{S}\) for some Pauli strings \(E,F \in \mathcal{E}\).
   As a distance-\(d\) code, a stabilizer code is degenerate if it admits a non-identity stabilizer whose weight is lower than the distance \cite{preset:GottesmanBook}.
   Since that stabilizer is in the normalizer, a stabilizer code is \hyperref[topic:degeneracy]{degenerate} if and only if it is \hyperref[topic:quantum-weight-enumerator]{impure}.
-  The \hyperref[topic:quantum-weight-enumerator]{pure distance} of a qubit stabilizer code is the minimum weight of a non-identity stabilizer, and a qubit stabilizer code is \hyperref[topic:quantum-weight-enumerator]{pure} if the weight of the lowest-weight stabilizer is the code distance. 
+  The \hyperref[topic:quantum-weight-enumerator]{pure distance} of a qubit stabilizer code is the minimum weight of a non-identity element of the normalizer, and a qubit stabilizer code is \hyperref[topic:quantum-weight-enumerator]{pure} if every non-identity stabilizer has weight at least the code distance.
   There is a toolkit for studying \hyperref[topic:degeneracy]{degenerate} codes for Pauli channels \cite{arxiv:quant-ph/0604107}.
   The \hyperref[topic:quantum-gv-bound]{quantum GV bound} can be extended into a three-way tradeoff between distance, rate, and stabilizer weight of a qubit stabilizer code \cite{arxiv:2411.14448}.  
 
@@ -193,6 +198,7 @@ features:
     - |
       Transversal logical gates are in a finite level of the \term{Clifford hierarchy}, which is shown using stabilizer \textit{disjointness} \cite{arxiv:1710.07256} (see also \cite{arxiv:0706.1382,arxiv:1409.8320}).
       Transversal gates for \(n\in\{1,2\}\) are semi-Clifford \cite{arxiv:0712.2084}.
+    - 'An indecomposable code with \(d\geq 2\) and a physically non-Clifford transversal gate is local-Clifford equivalent to one realizing every transversal logical gate with single-qubit factors diagonal up to Pauli \(X\) \cite[Corr. 10]{arxiv:2612.16818}.'
     - 'No stabilizer code can implement a classical universal gate set transversally \cite{arxiv:1704.07798}.'
     - 'Fold-transversal gates have been extended from qubit CSS codes to qubit stabilizer codes, and there is an algorithm to determine them from the stabilizer group \cite{arxiv:2409.18175}.'
     - 'Computation can be sped up substantially for codes that admit transversal measurements of logical \(X\) and \(Z\) \cite{arxiv:1210.4626}.'
@@ -252,7 +258,11 @@ features:
     - 'Trickle-down dissipative correction \cite{arxiv:2507.12534}.'
 
   fault_tolerance:
-    - 'Shor error correction \cite{arxiv:quant-ph/9605011,arxiv:quant-ph/9605031} (see also Steane''s ancilla factory \cite{arxiv:quant-ph/9708021}), in which fault tolerance against syndrome extraction errors is ensured by simply repeating syndrome measurements. A modification uses adaptive measurements \cite{arxiv:2208.05601}.'
+    - |
+      Shor error correction \cite{arxiv:quant-ph/9605011,arxiv:quant-ph/9605031} (see also Steane's ancilla factory \cite{arxiv:quant-ph/9708021}) measures each stabilizer generator with a verified cat state.
+      Each qubit in the generator's support is coupled to a different cat-state qubit, so \(r\) faults cause at most \(r\) data-qubit errors \cite[Sec. 4]{arxiv:quant-ph/9605011}.
+      The measurement is repeated until the same syndrome is obtained several times in a row, which guards against faulty syndrome readings \cite[Sec. 4]{arxiv:quant-ph/9605011}.
+      A modification uses adaptive measurements \cite{arxiv:2208.05601}.
     - 'Gates in the \term{Clifford hierarchy} can be done using \textit{gate teleportation}, in which a gate can be obtained from a particular \textit{magic state} \cite{arxiv:quant-ph/9908010,arxiv:quant-ph/0002039}. Such protocols can be made fault tolerant with the help of magic-state distillation \cite{arxiv:quant-ph/0403025}. See review on magic-state distillation \cite{doi:10.1002/qua.24856}.'
     - 'Logical Bell measurements can be done transversally, and thus fault tolerantly, by performing bitwise Bell measurements for each pair of qubits (with each member of the pair taken from one of the two code blocks) and processing the result.'
     - 'With pieceable fault-tolerance, any \hyperref[topic:degeneracy]{non-degenerate} stabilizer code with a complete set of fault-tolerant single-qubit gates in the \hyperref[topic:clifford]{Clifford group} has a universal set of non-transversal fault-tolerant gates \cite{arxiv:1603.03948}.'
@@ -307,8 +317,8 @@ relations:
       detail: |
         A stabilizer code with stabilizer group \(\mathsf{S}\) can be thought of as a USt with only the identity coset representative.
         Conversely, if the set of coset representatives of a USt form a linear binary code, then they can be absorbed into a stabilizer group that defines the USt.
-    - code_id: xp_stabilizer
-      detail: 'XP stabilizer codes reduce to qubit stabilizer codes for \(N=2\).'
+    - code_id: xs_stabilizer
+      detail: 'Qubit stabilizer codes are the XS stabilizer codes whose stabilizer generators contain only even powers of \(S\), since \(Z=S^2\) \cite[Sec. 2.1]{arxiv:1404.5327}. Equivalently, they are the XP stabilizer codes of precision \(N=2\) \cite[Sec. 2.3]{arxiv:2203.00103}.'
     - code_id: qubit_stabilizer_oaqecc
       detail: 'An OA qubit stabilizer code storing no classical information and admitting no gauge qubits is a qubit stabilizer code.'
     - code_id: qudit_stabilizer
@@ -370,6 +380,18 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-11'
+    - user_id: VictorVAlbert
+      date: '2026-12-09'
+    - user_id: VictorVAlbert
+      date: '2026-12-08'
+    - user_id: VictorVAlbert
+      date: '2026-11-18'
+    - user_id: VictorVAlbert
+      date: '2026-11-16'
+    - user_id: VictorVAlbert
+      date: '2026-11-03'
     - user_id: VictorVAlbert
       date: '2026-10-16'
     - user_id: VictorVAlbert

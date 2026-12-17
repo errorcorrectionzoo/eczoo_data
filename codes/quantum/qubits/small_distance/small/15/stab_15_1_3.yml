@@ -20,7 +20,7 @@ description: |
   It can be constructed as a CSS code from the \([15,5,7]\) punctured Reed-Muller code and its even subcode, which explains its transversal \(T^\dagger\) gate \cite{preset:GottesmanBook}.
 
   This code contains 15 qubits, represented by four vertices, four face centers, six edge centers, and one body center.
-  The tetrahedron is cellulated into four identical polyhedron cells by connecting the body center to all four face centers, where each face center is then connected by three adjacent edge centers.
+  The tetrahedron is cellulated into four identical polyhedron cells by connecting the body center to all four face centers, where each face center is then connected to three adjacent edge centers.
   Each colored cell corresponds to a weight-eight \(X\)-check, and each face corresponds to a weight-4 \(Z\)-check.
   A logical \(Z\) is any weight-3 \(Z\)-string along an edge of the entire tetrahedron.
   The logical \(X\) is any weight-7 \(X\)-face of the entire tetrahedron.
@@ -59,8 +59,10 @@ features:
     - 'Transversal logical \(CS\) gates between code blocks, together with transversal \(T\) and CNOT, can be used to realize IQP-like sampling architectures on a hypercube connectivity graph \cite{arxiv:2404.19005}.'
 
   general_gates:
-    - 'Code is often used in magic-state distillation protocols because of its transversal \(T\) gate \cite{arxiv:quant-ph/0403025}. In the original 15-to-1 protocol, 15 noisy \(R_{\pi/8}\ket{+}\) magic states are used to implement the transversal \(T\) by compressed gate teleportation. The resulting encoded state is post-selected by 15-qubit error detection, and decoding yields an output magic state with error probability \(O(p^3)\) when the input states have independent error probability \(p\) \cite[Sec. 13.5.1, Protocol 13.2]{preset:GottesmanBook}.'
+    - 'The code is often used in magic-state distillation protocols because of its transversal \(T\) gate \cite{arxiv:quant-ph/0403025}. In the original 15-to-1 protocol, 15 noisy \(R_{\pi/8}\ket{+}\) magic states are used to implement the transversal \(T\) by compressed gate teleportation. The resulting encoded state is post-selected by 15-qubit error detection, and decoding yields an output magic state with error probability \(O(p^3)\) when the input states have independent error probability \(p\) \cite[Sec. 13.5.1, Protocol 13.2]{preset:GottesmanBook}.'
     - 'With mid-circuit measurement and reuse of check qubits, the 15-to-1 protocol runs on four active qubits \cite[Sec. VI]{arxiv:2606.07734}.'
+    - 'Unfolded distillation measures only the weight-four \(X\)-type stabilizers of the Hadamard-transformed code on phase-flip-biased physical qubits, within a 19-qubit 2D nearest-neighbor code \cite{arxiv:2507.12511}. A transversal \(e^{-i\pi X/8}\) gate and a \(Z\)-basis readout that postselects on the weight-eight stabilizers then yield an \(e^{-i\pi X/8}\ket{0}\) magic state \cite{arxiv:2507.12511}.'
+    - 'A pieceably fault-tolerant round-robin logical \(CZ\) between two Hadamard-transformed blocks completes a universal gate set with the transversal gates of the two encodings \cite{arxiv:2607.05107}.'
     - 'Non-transversal logical Hadamard \cite{arxiv:2510.08402}.'
 
   decoders:
@@ -82,31 +84,37 @@ relations:
     - code_id: tetrahedral_color
       detail: 'The \([[15,1,3]]\) code is a tetrahedral color code defined on a single tetrahedron.'
     - code_id: diagonal_clifford
-    - code_id: xs_stabilizer
-      detail: 'The \([[15,1,3]]\) code can be viewed as an XS stabilizer code \cite[Exam. 6.4]{arxiv:2203.00103}.'
     - code_id: quantum_triorthogonal
       detail: 'The \([[15, 1, 3]]\) code is a triorthogonal code \cite{arxiv:2107.09684}.'
   cousins:
     - code_id: doubled_color
       detail: 'The \([[15,1,3]]\) code can be viewed as a (gauge-fixed) doubled color code obtained from the Steane code via the doubling transformation \cite{arxiv:1509.03239}.'
     - code_id: steane
-      detail: 'The \([[15,1,3]]\) code can be viewed as a (gauge-fixed) doubled color code obtained from the Steane code via the doubling transformation \cite{arxiv:1509.03239}. A fault-tolerant universal gate set can be done via \hyperref[topic:code-switching]{code switching} between the Steane code and the \([[15,1,3]]\) code \cite{arxiv:1304.3709,arxiv:1403.2734,arxiv:1703.03860,arxiv:2210.14074,arxiv:2306.17686}. An \([[105,1,3]]\) alternative concatenation of the \([[15,1,3]]\) and Steane codes allows for a universal gate set consisting of gates that are close to transversal \cite{arxiv:1309.3310,arxiv:1710.07256}.'
+      detail: 'The \([[15,1,3]]\) code can be viewed as a (gauge-fixed) doubled color code obtained from the Steane code via the doubling transformation \cite{arxiv:1509.03239}. A fault-tolerant universal gate set can be done via \hyperref[topic:code-switching]{code switching} between the Steane code and the \([[15,1,3]]\) code \cite{arxiv:1304.3709,arxiv:1403.2734,arxiv:1703.03860,arxiv:2210.14074,arxiv:2306.17686}. An \([[105,1,9]]\) alternative concatenation of the \([[15,1,3]]\) and Steane codes allows for a universal gate set consisting of gates that are close to transversal \cite{arxiv:1309.3310,arxiv:1710.07256}.'
     - code_id: concatenated_steane
-      detail: 'The \([[105,1]]\) concatenation of the \([[15,1,3]]\) and Steane codes allows for a universal gate set consisting of gates that are transversal w.r.t. to two different partitions \cite{arxiv:1309.3310,arxiv:1710.07256}.'
+      detail: 'The \([[105,1]]\) concatenation of the \([[15,1,3]]\) and Steane codes allows for a universal gate set consisting of gates that are transversal w.r.t. two different partitions \cite{arxiv:1309.3310,arxiv:1710.07256}.'
     - code_id: qubit_concatenated
-      detail: 'The concatenated \([[15,1,3]]\) code has a \hyperref[topic:measurement-threshold]{measurement threshold} less than one \cite{arxiv:2402.00145}.'
+      detail: 'The concatenated \([[15,1,3]]\) code has a \hyperref[topic:measurement-threshold]{measurement threshold} less than one under uniformly random Pauli measurements \cite{arxiv:2402.00145}.'
     - code_id: quantum_lego
       detail: 'The \([[15,1,3]]\) code serves as the local tensor in a holographic quantum-Lego code on a \(\{15,4\}\) tiling that supports a transversal non-Clifford operator \cite{arxiv:2109.08158}.'
     - code_id: holographic_tensor
       detail: 'The \([[15,1,3]]\) code serves as the local tensor in a holographic quantum-Lego code on a \(\{15,4\}\) tiling that supports a transversal non-Clifford operator \cite{arxiv:2109.08158}.'
     - code_id: cluster_state
       detail: 'MBQC with the \([[15,1,3]]\) code has been demonstrated in neutral atom arrays by the Lukin group \cite{arxiv:2506.20661}.'
+    - code_id: xs_stabilizer
+      detail: 'The full \([[15,1,3]]\) codespace is the joint \(+1\) eigenspace of the precision-4 operators \(X^{\otimes 8}\) and \(S^{\otimes 8}\) on each of four weight-eight supports spanning its \(X\)-type stabilizers \cite[Sec. 6.3]{arxiv:2203.00103}. It is also the joint \(+1\) eigenspace of its \(Z\)-type stabilizers together with \(XS\otimes\cdots\otimes XS\) on the supports of its \(X\)-type stabilizers \cite[Sec. 2.2]{arxiv:1404.5327}.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-09'
+    - user_id: VictorVAlbert
+      date: '2026-12-08'
+    - user_id: VictorVAlbert
+      date: '2026-11-18'
     - user_id: VictorVAlbert
       date: '2026-10-08'
     - user_id: theow521

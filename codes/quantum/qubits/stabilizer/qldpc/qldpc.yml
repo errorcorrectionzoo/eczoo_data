@@ -41,9 +41,9 @@ features:
     Counting qubit-generator incidences gives \(n\bar{J}/\bar{L}\) generators, so the rate is the \textit{design rate} \(1-\bar{J}/\bar{L}\) plus the number of generator dependencies divided by \(n\) \cite{arxiv:2609.30069}.
 
     Asymptotic scaling of \(k\) and \(d\) with \(n\) depends heavily on the code construction.
-    Bounds generalizing the \hyperref[topic:bpt-bound]{BPT bound} to qubit QLDPC codes depend on the separation profile of the code's underlying connectivity graph \cite{arxiv:2106.00765,arxiv:2307.03283}.
+    Bounds generalizing the \hyperref[topic:bpt-bound]{BPT bound} to qubit QLDPC codes depend on the separation profile \cite{arxiv:2106.00765,arxiv:2307.03283} or the \hyperref[topic:bpt-bound]{intrinsic locality dimension} \cite{arxiv:2605.31441} of the code's connectivity graph.
     A constant relative minimum distance can be achieved only for graphs that contain expanders \cite{arxiv:2106.00765}.
-    Conversely, a code with parameters \(k\) and \(d\) requires a graph with \hyperref[topic:asymptotics]{order} \(\Omega(d)\) edges of length of \hyperref[topic:asymptotics]{order} \(\Omega(d/n^{1/D})\) \cite{arxiv:2109.10982}.
+    Conversely, a code with distance \(d\) embedded in \(D\) spatial dimensions requires a graph with \hyperref[topic:asymptotics]{order} \(\Omega(d)\) edges of length of \hyperref[topic:asymptotics]{order} \(\Omega(d/(n^{(D-1)/D}\log n))\) \cite{arxiv:2109.10982}.
     Random qubit QLDPC codes found by solving certain constraint satisfaction problems (CSPs) practically achieve the capacity of the erasure channel \cite{arxiv:2207.03562}.
 
     Qubit QLDPC codes cannot attain the capacity of the erasure channel \cite{arxiv:1205.7036}, but this capacity can be attained by code families with weight \(w = O(\text{polylog}n)\) \cite{arxiv:1703.00382}.
@@ -52,7 +52,7 @@ features:
   encoders:
     - 'Fault-tolerant encoders utilizing pre-shared entanglement for qubit QLDPC codes \cite{arxiv:2405.07242}.'
     - 'Any logical state of an \(s\)-sparse qubit QLDPC code with \(d > s^4 2^{5h}\) has depth-\(h\) geometric entanglement \(\Omega(d)\), equivalently exponentially small overlap with any depth-\(h\) topologically trivial state, even allowing arbitrary ancillas \cite[Thm. 1]{arxiv:2405.01332}.'
-    - 'For a qubit QLDPC code with parameters \((n,k,d)\), any logical state has depth-\(h\) geometric entanglement \(\Omega\!\left(n H^{-1}(k/n)/2^{4h}\right)\); in particular, constant-rate families require \(\Omega(n/2^{4h})\) entanglement \cite[Thm. 3(ii)]{arxiv:2405.01332}. Here, \(H^{-1}\) is the inverse of the binary entropy function \(H(p) = -p\log_2 p - (1-p)\log_2(1-p)\).'
+    - 'For an \(s\)-sparse qubit QLDPC code with parameters \((n,k,d)\) and \(d > s^4 2^{5h}\), any logical state has depth-\(h\) geometric entanglement \(\Omega\!\left(n H^{-1}(k/n)/2^{4h}\right)\); in particular, constant-rate families require \(\Omega(n/2^{4h})\) entanglement \cite[Thm. 3(ii)]{arxiv:2405.01332}. Here, \(H^{-1}\) is the inverse of the binary entropy function \(H(p) = -p\log_2 p - (1-p)\log_2(1-p)\).'
     - 'Fault-tolerant state preparation can be done in an overhead that is constant with the number of qubits \(n\) \cite{arxiv:2602.16948}.'
 
   transversal_gates:
@@ -60,9 +60,15 @@ features:
 
   general_gates:
     - 'Fault-tolerant logical measurements by gauging logical operators have worst-case qubit overhead \(O(W\log^{2}W)\) for a weight-\(W\) Pauli and improve earlier QLDPC measurement schemes \cite{arxiv:2410.02213}. This can be used for a generalization of lattice surgery for CSS QLDPC codes \cite{arxiv:2503.05003}. There are conditions on when fault-tolerant surgery can be performed with constant-time overhead \cite{arxiv:2510.14895}.'
+    - |
+      \textit{Parsimonious surgery} measures a weight-\(W\) logical Pauli using an ancilla of \hyperref[topic:asymptotics]{order} \(O(W\log W)\) qubits, yielding a deformed \([[n+O(W\log W),k-1,\Omega(d)]]\) QLDPC code \cite[Sec. II.C]{arxiv:2603.05082}.
+      It replaces the decongestion and thickening steps of \hyperref[topic:gauging-out]{gauging} measurement \cite{arxiv:2410.02213} with a parsimonious cone of the measurement graph \cite{arxiv:2211.14675,arxiv:2510.09601}.
     - 'Repetition-code adapter for logical Pauli measurements and logical CNOT gates via Dehn twists \cite{arxiv:2410.03628}.'
-    - 'Fault-tolerant logical measurements based on an extractor system and allowing for universal computation \cite{arxiv:2503.10390}.'
+    - 'Fault-tolerant logical measurements based on an extractor system and allowing for universal computation \cite{arxiv:2503.10390}, with space overhead \(O(n\log n)\) when built from parsimonious cones \cite[App. A]{arxiv:2603.05082}.'
     - 'Fault-tolerant batched gadgets for CSS QLDPC codes with constant spacetime overhead \cite{arxiv:2510.06159}.'
+    - |
+      Parallel code surgery teleports magic states prepared on physical or low-distance logical qubits into \(\Theta(k)\) arbitrarily chosen logical qubits of constant-rate CSS QLDPC codes (using \hyperref[topic:asymptotics]{asymptotic notation}) \cite{arxiv:2505.06981}.
+      With the surgery of Ref. \cite{arxiv:2503.05003} and logical representatives of weight \(O(d)\), the injection uses constant qubit overhead and \(\tilde{O}(d^2)\) syndrome-extraction rounds \cite{arxiv:2505.06981}.
 
   decoders:
     - 'Iterative error estimation based on the MIN-SUM and SUM-PRODUCT algorithms \cite{arxiv:quant-ph/0502086}.'
@@ -107,6 +113,9 @@ features:
     - 'Fault-tolerant logical measurements based on an extractor system and allowing for universal computation \cite{arxiv:2503.10390}.'
     - 'Fault-tolerant batched gadgets for CSS QLDPC codes with constant spacetime overhead \cite{arxiv:2510.06159}.'
     - 'High-rate surgery, which yields parallelizable logical Pauli-product measurements \cite{arxiv:2510.08523}.'
+    - |
+      In parallel code-surgery magic-state injection, at least \(\min\{p\,d_{\mathrm{noi}},d\}\) faults are needed to corrupt \(p\) injected states \cite[Corr. 2]{arxiv:2505.06981}.
+      Here, \(d_{\mathrm{noi}}\) is the distance of the input qubits, and each surgery runs for at least \(d\) rounds.
     - 'Fault-tolerant state preparation can be done in an overhead that is constant with the number of qubits \(n\) \cite{arxiv:2602.16948}.'
     - |
       Any qubit QLDPC code admits an exact syndrome-extraction circuit of depth \(O(\max\{1,n/\sqrt{N}\})\) on a square grid of \(N\geq n\) sites, for a data placement chosen in advance \cite[Thm. 7.2]{arxiv:2609.39705}.
@@ -125,6 +134,7 @@ notes:
   - 'Qldpc code circUIT Simulator (QUITS) Python software library for simulating QLDPC code circuits \cite{arxiv:2504.02673,manual:{M. Kang, QUITS Software Package, 2025 \href{https://github.com/mkangquantum/quits}{URL}}}.'
   - 'sQetch GPU (CUDA via PyTorch) Python package for CSS-code minimum-distance estimation.
     It runs a randomized information-set decoder over random low-dimensional sketches of check-matrix null spaces \cite{arxiv:2607.28795,manual:{M. Ma, sQetch Software Package, 2026 \href{https://github.com/a7b/yarn/tree/main/sqetch}{URL}}}.'
+  - 'QEDist Python package with a C++ engine that certifies exact distances of qubit CSS codes and circuit-level distances of detector error models \cite{arxiv:2611.21709}\cite{manual:{J. Y. Lee, QEDist Software Package, 2026 \href{https://github.com/yeon-lee/QEDist}{URL}}}.'
   - 'See \cite{arxiv:2605.29137} for a pedagogical introduction to QLDPC codes.'
 
 relations:
@@ -155,6 +165,14 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-11-18'
+    - user_id: VictorVAlbert
+      date: '2026-11-16'
+    - user_id: VictorVAlbert
+      date: '2026-11-06'
+    - user_id: VictorVAlbert
+      date: '2026-10-26'
     - user_id: VictorVAlbert
       date: '2026-10-18'
     - user_id: VictorVAlbert

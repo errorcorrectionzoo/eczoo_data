@@ -10,9 +10,15 @@ logical: categories
 name: 'Category-based quantum code'
 
 description: |
-  Encodes a finite-dimensional \textit{logical} Hilbert space into a \textit{physical} Hilbert space associated with a category.
+  Encodes a \textit{logical} Hilbert space into a \textit{physical} Hilbert space associated with a category.
   The categories of interest are typically fusion categories, which subsume all finite groups and many state spaces associated with topological codes. 
+  The logical space is finite-dimensional for codes based on fusion categories, while extensions of such categories to Lie groups yield infinite-dimensional codes \cite{manual:{K. Fredenhagen, “Superselection sectors with infinite statistical dimension”, Subfactors (Kyuzeso, 1993) (1994): 242-258},arxiv:2106.12577,manual:{K. Walker, “Lie group symmetries and non-unital higher categories”, Banff International Research Station, 2023 \href{https://www.birs.ca/events/2023/5-day-workshops/23w5091/videos/watch/202312061131-Walker.html}{URL}},arxiv:2503.14596} (see also \cite{arxiv:gr-qc/0303060}).
   Codes on modular fusion categories are often associated with a particular topological quantum field theory (TQFT), as the data of such theories is described by such categories.
+
+  For a finite group \(G\), the fusion category \(\text{Vec}_G\) has simple objects labeled by group elements, fusing by group multiplication, with all \(F\)-symbols (associator matrices) equal to one \cite[Appx. C]{arxiv:2211.01947}.
+  The fusion category \(\text{Rep}(G)\) has irreps as simple objects, fusing by tensor-product decomposition, with \(6j\)-symbols as \(F\)-symbols \cite[Appx. C]{arxiv:2211.01947}.
+  The two are Morita equivalent via the invertible bimodule category \(\text{Vec}\), whose \(F\)-symbols include irrep matrix elements and Clebsch-Gordan coefficients \cite[Sec. I and Appx. C]{arxiv:2211.01947}.
+  For \(\text{Vec}\), the \(F\)-symbol criterion for invertibility of a bimodule category reduces to Schur orthogonality of irreducible characters \cite[Thm. 1 and Eq. (C4)]{arxiv:2211.01947}.
 
 
 relations:
@@ -24,6 +30,10 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
+    - user_id: VictorVAlbert
+      date: '2026-12-04'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

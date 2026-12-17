@@ -22,6 +22,10 @@ description: |
 protection: |
   By the BCH bound, a BCH code with designed distance \(\delta\) has true minimum distance \(d\geq\delta\). BCH codes with different designed distances may coincide, and the largest possible designed distance for a given code is the \textit{Bose distance}; the true distance may still be larger than that.
 
+  BCH codes of length \(q+1\) over \(\mathbb{F}_q\) with zeroes \(\{\alpha^b,\alpha^{b+1}\}\) have distance three if and only if \(\gcd(2b+1,q+1)>1\) \cite[Thm. 2]{arxiv:2312.11995}.
+  For odd \(q\), their distance is otherwise four \cite[Thm. 4]{arxiv:2312.11995}.
+  These conditions yield infinite families of MDS and almost MDS codes \cite[Cors. 2 and 5]{arxiv:2312.11995}.
+
 features:
   rate: 'Primitive BCH codes are asymptotically bad \cite[Thm. 2.6.3]{preset:HKScyclic}\cite[pg.~269]{preset:MacSlo}.'
 
@@ -51,13 +55,18 @@ relations:
     - code_id: q-ary_ltc
       detail: 'Duals of BCH codes are locally testable \cite{doi:10.1109/SFCS.2005.16}.'
     - code_id: q-ary_linear_over_zq
-      detail: 'BCH codes for \(q=p\) prime field can also work as codes over the Lee metric \cite{doi:10.1109/18.335966}.'
+      detail: 'BCH codes over a prime field \(\mathbb{F}_p\) can also work as codes over the Lee metric \cite{doi:10.1109/18.335966}.'
+    # Moved here from the binary BCH entry (bch): the codes holding these designs are nonbinary BCH codes of length q+1 over GF(q).
+    - code_id: combinatorial_design
+      detail: 'Narrow-sense BCH codes of length \(q+1\) over \(\mathbb{F}_q\) with designed distance four support an infinite family of combinatorial 4-designs for \(q=2^{2s+1}\) \cite{arxiv:2001.00158}. Such codes with designed distance three are near MDS and support infinite families of 3-designs for \(q=3^s\) and of 2-designs for \(q=2^{2s}\) \cite{arxiv:1910.08265}.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-11-18'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

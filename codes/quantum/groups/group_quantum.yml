@@ -41,6 +41,8 @@ protection: |
   \end{align}
   Each matrix element of this irrep matrix is a generally non-unitary operator on the group-valued qudit.
   For 1D irreps, the matrix reduces to a single unitary \(Z\)-type operator, and the direct-product symbol is no longer needed.
+  Conjugation by \(X\)-type operators multiplies \(\hat{Z}_{\lambda}\) by irrep matrices, \(\overrightarrow{X}_{g}\hat{Z}_{\lambda}\overrightarrow{X}_{g}^{\dagger}=Z_{\lambda}(g^{-1})\hat{Z}_{\lambda}\) and \(\overleftarrow{X}_{g}\hat{Z}_{\lambda}\overleftarrow{X}_{g}^{\dagger}=\hat{Z}_{\lambda}Z_{\lambda}(g)\) \cite[Eq. (15)]{arxiv:2111.12096}.
+  Each row (column) of \(\hat{Z}_{\lambda}\) is thus an irreducible tensor operator over \(G\) \cite{doi:10.1142/0270} transforming in \(\lambda\) (its dual) under right (left) multiplication.
   For special cases of Abelian \(G\) being \(\mathbb{Z}_2\), \(\mathbb{Z}_q\), \(\mathbb{F}_q\), \(U(1)\cong \mathbb{Z}\), or \(\mathbb{R}\), the group-based error basis reduces to the familiar \hyperref[topic:pauli]{qubit Pauli}, \hyperref[topic:qudit-pauli]{qudit Pauli}, \hyperref[topic:galois-pauli]{Galois-qudit Pauli}, \hyperref[topic:rotor-pauli]{rotor generalized Pauli}, or \hyperref[topic:displacements]{oscillator displacement} error basis, respectively.
   \end{defterm}
 
@@ -58,7 +60,8 @@ features:
 
 notes:
   - 'See Refs. \cite{arxiv:1601.03843,arxiv:1709.04460} for introductions to Hilbert spaces for Abelian groups.'
-  - 'Group-based \(Z\)-type operators correspond to group-valued fields in the continuum limit \cite{arxiv:2111.12096} and Wilson link operators in lattice gauge theory \cite{arxiv:2108.11402}.'
+  - 'Group-based \(Z\)-type operators correspond to Wilson link operators in lattice gauge theory \cite{arxiv:2108.11402}.'
+  - '\(Z\)-type operators of the defining irrep of a compact connected Lie group become group-valued fields in the continuum limit \cite[Secs. 5.3 and 6.4]{arxiv:2111.12096}. For finite \(G\), the field takes values in a compact connected Lie group into which \(G\) is embedded \cite[Sec. 5.2]{arxiv:2111.12096}.'
 
 
 relations:
@@ -66,13 +69,15 @@ relations:
     - code_id: homogeneous_space_quantum
       detail: 'Homogeneous spaces \(G/H\) for trivial \(H\) reduce to group spaces. A group-\(G\) space can also be thought of as a multiplicity-free homogeneous space \((G\times G) / G\) \cite[pg. 60]{preset:Diaconis88}.'
     - code_id: category_quantum
-      detail: 'Finite-group-based quantum codes, whose basis states are parameterized by a finite group, correspond to category-based codes for the fusion category \(Vec G\). Extensions of such categories to Lie groups can also be done \cite{manual:{K. Fredenhagen, “Superselection sectors with infinite statistical dimension”, Subfactors (Kyuzeso, 1993) (1994): 242-258},arxiv:2106.12577,manual:{K. Walker, “Lie group symmetries and non-unital higher categories”, Banff International Research Station, 2023 \href{https://www.birs.ca/events/2023/5-day-workshops/23w5091/videos/watch/202312061131-Walker.html}{URL}},arxiv:2503.14596} (see also \cite{arxiv:gr-qc/0303060}).'
+      detail: 'Finite-group-based quantum codes, whose basis states are parameterized by a finite group, correspond to category-based codes for the fusion category \(\text{Vec}_G\). Extensions of such categories to Lie groups can also be done \cite{manual:{K. Fredenhagen, “Superselection sectors with infinite statistical dimension”, Subfactors (Kyuzeso, 1993) (1994): 242-258},arxiv:2106.12577,manual:{K. Walker, “Lie group symmetries and non-unital higher categories”, Banff International Research Station, 2023 \href{https://www.birs.ca/events/2023/5-day-workshops/23w5091/videos/watch/202312061131-Walker.html}{URL}},arxiv:2503.14596} (see also \cite{arxiv:gr-qc/0303060}).'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-03'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

@@ -16,10 +16,12 @@ alternative_names:
 
 description: |
   A BB code which requires fewer physical and ancilla qubits (for syndrome extraction) than the surface code with the same number of logical qubits and distance.
+  It is the BB code with \(\ell=12\), \(m=6\), \(A=x^3+y+y^2\), and \(B=y^3+x+x^2\) \cite[Table 3]{arxiv:2308.07915}.
+  Laid out on a torus, each check acts on four nearest-neighbor qubits, as in the toric code, and on two long-range qubits \cite[Fig. 1]{arxiv:2308.07915}.
+
   The gross code is a finite-size member of a family of 2D stabilizer codes whose bulk topological order is that of 8 copies of the surface code \cite{arxiv:2410.11942}.
   The name stems from the fact that a gross is a dozen dozen.
-
-  The polynomials \(A=x^3+y+y^2\) and \(B=y^3+x+x^2\) of the \hyperref[code:gross]{gross code} on \(\ell=m=12\) yield an indecomposable \([[288,16,12]]\) code \cite[Table III]{arxiv:2606.02418}.
+  The same polynomials with \(\ell=m=12\) yield an indecomposable \([[288,16,12]]\) code \cite[Table III]{arxiv:2606.02418}.
   A different \([[144,12,12]]\) QLDPC code was introduced as an end-cycle code of a \([[288,12,18]]\) BB code in \cite{arxiv:2407.16336}.
 # https://twitter.com/jaygambetta/status/1773099803561381995
 
@@ -48,13 +50,17 @@ features:
     - 'At physical error rate \(p=10^{-3}\) under circuit-level noise, the code suppresses the logical error rate to about \(2\times 10^{-7}\), enough to preserve \(12\) logical qubits for nearly one million syndrome cycles using \(288\) total physical qubits \cite{arxiv:2308.07915}.'
     - 'Fault-tolerant modular quantum computing framework \cite{arxiv:2506.03094}.'
     - 'The \hyperref[topic:effective-distance]{circuit-level distance} is \(10\) in both memory bases for a reconstruction of the syndrome extraction circuit of Ref. \cite{arxiv:2308.07915}, with \(12\) noisy syndrome cycles followed by two noiseless ones \cite{doi:10.5281/zenodo.23452754}.'
+    - 'Depth-7 syndrome extraction schedules with one ancilla per check and one CNOT order per check type have \hyperref[topic:effective-distance]{circuit-level distance} at most \(11\) \cite[Fig. 4]{arxiv:2611.08247}.'
+    - |
+      Ref. \cite{arxiv:2308.07915} reported \(d_{\mathrm{circ}}\leq 10\) for all \(936\) reorderings of the CNOT layers of its circuit.
+      Of the \(936\) such schedules in which the \(X\) checks idle in the first layer and the \(Z\) checks in the last, as in that circuit, \(50\) attain \(11\) \cite[Supp. Table 9]{arxiv:2611.08247}.
     - |
       Exact syndrome extraction across the cut of the \(12\times 6\) torus into two \(6\times 6\) halves requires \(60\) shared Bell pairs under free local processing \cite[Sec. 4.1]{arxiv:2609.39705}.
       From product ancillas, it requires at least \(30\) crossing two-qubit gates, or \(60\) if all are CNOT gates \cite[Sec. 4.1]{arxiv:2609.39705}.
       The optimum is attained by measuring \(132\) independent original checks, \(36\) supported in each half and \(60\) crossing, and reconstructing the twelve omitted syndrome bits classically \cite[Prop. 4.1]{arxiv:2609.39705}.
 
   code_capacity_threshold:
-    - 'Bit-flip noise: \hyperref[topic:pseudo-threshold]{pseudo-threshold} of \(\approx 5\%\) for the block logical error rate under BP-OSD decoding \cite{arxiv:2606.02418}.'
+    - 'Bit-flip noise: \hyperref[topic:pseudo-threshold]{pseudo-threshold} of \(\approx 5\%\) for the block logical error rate under BP-OSD decoding \cite{arxiv:2606.02418} and \(5.19(7)\%\) under the small-size matching decoder \cite[Table III]{arxiv:2603.05402}.'
 
   threshold:
     - 'Admits a \hyperref[topic:pseudo-threshold]{pseudo-threshold} of \(\approx 0.7\%\) for the circuit-based noise model \cite{arxiv:2308.07915}.'
@@ -77,6 +83,12 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-11-18'
+    - user_id: VictorVAlbert
+      date: '2026-11-03'
+    - user_id: VictorVAlbert
+      date: '2026-10-27'
     - user_id: VictorVAlbert
       date: '2026-10-26'
     - user_id: CarsonCrocker

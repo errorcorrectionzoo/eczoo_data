@@ -96,7 +96,7 @@ features:
     - |
       A combination of fold-transversal gates, Dehn twists and single-shot logical Pauli measurements generates the logical \hyperref[topic:clifford]{Clifford group} \cite{arxiv:2411.18287}.
     - |
-      Magic-state cultivation that avoids grafting \cite{arxiv:2502.01743}.
+      Magic-state cultivation that avoids grafting \cite{arxiv:2502.01743,arxiv:2503.18657}.
 
   fault_tolerance:
     - 'Transversal (\hyperref[topic:clifford]{non-Clifford}) \(CCZ\) gate by bringing 2D surface codes together and using just-in-time decoding \cite{arxiv:1903.11634,arxiv:2412.12529}. Gate can be simulated by taking 2D slices out of 3D surface codes \cite{arxiv:2012.08536}.'
@@ -107,6 +107,9 @@ features:
     - 'Magic-state cultivation \cite{arxiv:2409.17595}.'
     - 'Framework of fault tolerance utilizing ZX calculus \cite{doi:10.1007/978-3-540-70583-3_25,arxiv:0906.4725} that is applicable to MBQC, FBQC, and conventional computation versions of the surface code \cite{arxiv:2303.08829}.'
     - 'Syndrome extraction circuits consisting of CNOT gates and ancillary measurements \cite{arxiv:1208.0928}. Measurement schedules can be optimized using spacetime circuit codes to yield what is known as the \textit{3CX surface code} \cite{arxiv:2302.02192}. Schedules can also be optimized via ZX calculus \cite{doi:10.1007/978-3-540-70583-3_25,arxiv:0906.4725}. Inspired by the honeycomb Floquet code, various weight-two measurement schemes have been designed \cite{arxiv:2007.00307,arxiv:2206.12780,arxiv:2310.12981}, with the scheme in Ref. \cite{arxiv:2206.12780} being a special case of DWR.'
+    - |
+      Below the \(0.57\%\) circuit-level threshold, the logical \(X\) error rate per cycle of a distance-\(d\) code follows the empirical fit \(0.03\,(p/p_{\text{th}})^{(d+1)/2}\) for odd \(d\) \cite[Eq. (11)]{arxiv:1208.0928}.
+      With gate fidelities above \(99.9\%\), a logical qubit needs \(10^3\) to \(10^4\) physical qubits to reach a \(10^{-14}\) logical error rate \cite{arxiv:1208.0928}.
     - 'LUCI framework for syndrome extraction circuits \cite{arxiv:2410.14891,arxiv:2502.10355}.'
     - 'Fault-tolerant constant-depth encoder and unencoder using measurements \cite{arxiv:2408.06299}.'
 
@@ -152,7 +155,6 @@ features:
     - 'Circuit-level noise: \(1.8\%\) under correlated CNOT-gate errors and single-qubit depolarizing noise \cite{arxiv:0905.0531} with optimal decoder \cite{arxiv:1609.06373}, and
       \(0.35\%\) under independent \(X,Z\) noise with optimal decoder \cite{arxiv:1609.06373}.
       Also, \(0.57\%\) for depolarizing noise on data and syndrome qubits as well as initialization, gate, and measurement errors under MWPM decoding \cite{arxiv:1208.0928}.
-      For this model, a logical qubit with a \(10^{-14}\) logical error rate requires between \(10^3\) to \(10^4\) physical qubits and a target gate fidelity above \(99.9\%\).
       Later work gave a rigorous threshold proof for arbitrarily reliable computation under local stochastic circuit noise with physical error rate \(p < 7.4\times 10^{-4}\) \cite{arxiv:1206.0800}.
       Thresholds of \(0.5-2.9\%\) have been observed for various noise models \cite{arxiv:quant-ph/0207088,arxiv:quant-ph/0610082,arxiv:0803.0272,arxiv:0811.0464,arxiv:1009.3686,arxiv:1311.5003,arxiv:1609.06373}.
       A threshold of \(0.41\%\) when concatenated with the \([[4,2,2]]\) code \cite{arxiv:1604.04062}.
@@ -168,6 +170,7 @@ realizations:
   - |
     Signatures of the corresponding topological phase of matter detected in superconducting circuits \cite{arxiv:2104.01180} and two-dimensional neutral atom arrays \cite{arxiv:2104.04119}.
   - 'Measurement schedules associated with the 3CX surface code realized in superconducting qubits on the Willow device by Google Quantum AI \cite{arxiv:2412.14360}.'
+  - 'Neutral atom arrays: planar-code logical \(|+\rangle\) state prepared as a 19-qubit graph state with mobile ancillas by the Lukin group \cite{arxiv:2112.03923}.'
 
 notes:
   - 'Introduction to computation with the surface code \cite{doi:10.21468/SciPostPhysLectNotes.49,arxiv:1504.01444}.'
@@ -229,6 +232,12 @@ relations:
 # Begin Entry Meta Information
 _meta:
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-04'
+    - user_id: VictorVAlbert
+      date: '2026-11-16'
+    - user_id: VictorVAlbert
+      date: '2026-11-03'
     - user_id: VictorVAlbert
       date: '2026-10-12'
     - user_id: VictorVAlbert

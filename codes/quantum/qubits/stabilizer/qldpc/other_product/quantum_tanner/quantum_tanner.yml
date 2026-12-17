@@ -48,7 +48,7 @@ description: |
 protection: 'For correctly chosen complexes and local codes, the distance scales as \(d=\Theta(n)\). Minimum distance bound obtained using robustness of dual \hyperref[code:tensor]{tensor-product} codes \cite{arxiv:2208.05537}.'
 
 features:
-  rate: 'Asymptotically good QLDPC codes. When \(C_A\) and \(C_B\) are chosen to have rates not equal to a half, the number of encoded qubits scales as \(k=\Theta(n)\).'
+  rate: 'Asymptotically good QLDPC codes. When \(C_A\) and \(C_B\) are chosen to have complementary rates \(\rho\) and \(1-\rho\), with \(\rho\ne 1/2\), the number of encoded qubits scales as \(k=\Theta(n)\) \cite{arxiv:2202.13641}.'
 
   decoders:
     - 'Linear-time potential-based decoder similar to the small-set-flip decoder for quantum expander codes \cite{arxiv:2206.06557}.'
@@ -69,6 +69,10 @@ features:
 realizations:
   - 'Used to obtain explicit lower bounds in the sum-of-squares game \cite{arxiv:2204.11469}.'
   - 'States that, on average, achieve small violations of check operators for quantum Tanner codes require a circuit of non-constant depth to make. They are used in the proof \cite{arxiv:2206.13228} of the NLTS conjecture \cite{arxiv:1301.1363}.'
+  - 'Ternary quantum Tanner codes \cite{arxiv:2311.09503} have a linear energy barrier \cite[App. C.2]{arxiv:2609.40220}.
+    Embedding each qutrit into two qubits, with a penalty on \(|11\rangle\), yields a commuting-projector Hamiltonian whose ground space is the embedded code \cite[Prop. 14]{arxiv:2609.40220}.
+    Its states with energy density below a constant require circuits of depth of \hyperref[topic:asymptotics]{order} \(\Omega(\log n)\) to prepare from qubit stabilizer states \cite[Cor. 18]{arxiv:2609.40220}.
+    Some of its ground states can be prepared in depth two from qutrit stabilizer states \cite[App. C.4]{arxiv:2609.40220}.'
 
 notes:
   - 'For details, see talk by \href{https://www.youtube.com/watch?v=5GO3BtJuo3I}{A. Leverrier}.'
@@ -77,6 +81,8 @@ relations:
   parents:
     - code_id: generalized_quantum_tanner
       detail: 'Generalized quantum Tanner codes constructed out of bipartite double covers of Cayley graphs reduce to quantum Tanner codes \cite{arxiv:2405.07980}.'
+    - code_id: quotient
+      detail: 'Quantum Tanner codes are quotients of product codes by a diagonal group action \cite[Sec. 1.1 and Table 6]{arxiv:2611.09538}.'
   cousins:
     - code_id: single_shot
       detail: 'Certain quantum Tanner codes facilitate single-shot decoding \cite{arxiv:2306.12470}.'
@@ -94,6 +100,10 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-11-12'
+    - user_id: VictorVAlbert
+      date: '2026-10-27'
     - user_id: VictorVAlbert
       date: '2026-10-16'
     - user_id: VictorVAlbert

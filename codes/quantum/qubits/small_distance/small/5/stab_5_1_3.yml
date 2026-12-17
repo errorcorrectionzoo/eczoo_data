@@ -60,7 +60,6 @@ features:
     - 'Evolution under stabilizer Hamiltonian \cite{arxiv:1301.4796}.'
     - 'Four CNOT and five CPHASE gates \cite{arxiv:1509.01239}.'
     - 'Reinforcement-learning discovery of logical-state-preparation circuits \cite{arxiv:2402.17761}.'
-    - 'Fault-tolerant logical one and logical minus state preparation in all-to-all and 2D grid connectivity \cite{arxiv:2402.17761}.'
 
   transversal_gates:
     - 'A non-Pauli Hadamard-phase "facet" gate \(SH\) and three-qubit Clifford operation \(M_3\) \cite{arxiv:quant-ph/9702029,arxiv:quant-ph/9705052}. These realize the \(2T\) binary tetrahedral subgroup of \(SU(2)\).'
@@ -70,8 +69,8 @@ features:
     - 'Transversal single-qubit Clifford gates realize the logical group \(C_3\), which no indecomposable CSS code admits \cite{arxiv:2609.19250}. Together with qubit permutations they realize the full single-qubit logical Clifford group, and the code is the unique smallest distance-three stabilizer code to do so \cite{arxiv:2609.19250}.'
 
   general_gates:
-    - 'Magic-state distillation protocol \cite{arxiv:quant-ph/0403025}. One protocol distills the state \(\ket{R}=\cos\beta\ket{0}+e^{\mathrm{i}\pi/4}\sin\beta\ket{1}\), with \(\cos(2\beta)=1/\sqrt{3}\), using the fact that a transversal Clifford gate \(R\) is a gadget for the code; the protocol projects five noisy \(\ket{R}\) states onto the code space and suppresses the output error to \(O(p^2)\) for independent input error probability \(p\) \cite[Sec. 13.5.3, Protocol 13.5]{preset:GottesmanBook}.'
-    - 'Pieceable fault-tolerant CZ, CNOT, and \(CCZ\) gates \cite{arxiv:1603.03948}.'
+    - 'Magic-state distillation protocol \cite{arxiv:quant-ph/0403025}. One protocol distills the state \(\ket{R}=\cos\beta\ket{0}+e^{\mathrm{i}\pi/4}\sin\beta\ket{1}\), with \(\cos(2\beta)=1/\sqrt{3}\), using the fact that a transversal Clifford gate \(R\) is a gadget for the code. The protocol projects five noisy \(\ket{R}\) states onto the code space and suppresses the output error to \(O(p^2)\) for independent input error probability \(p\) \cite[Sec. 13.5.3, Protocol 13.5]{preset:GottesmanBook}.'
+    - 'Two copies of the code distill the two-qubit state \((\ket{RR}-\ket{R^{\perp}R^{\perp}})/\sqrt{2}\), where \(\ket{R^{\perp}}=-\sin\beta\ket{0}+e^{\mathrm{i}\pi/4}\cos\beta\ket{1}\) is the other eigenstate of \(SH\), but reduce its error only by a constant factor \cite[Sec. 7]{arxiv:2512.19657}.'
   decoders:
     - 'Ideal transversal computational-basis measurement distinguishes logical basis states by the parity of the outcome string, but this is not a fault-tolerant measurement gadget because a single faulty measurement bit can flip the decoded logical outcome \cite[Sec. 11.4]{preset:GottesmanBook}.'
     - 'Fault-tolerant syndrome extraction circuits \cite{arxiv:quant-ph/9605031,arxiv:quant-ph/9608028}.'
@@ -79,7 +78,6 @@ features:
     - 'Combined dynamical decoupling and error correction protocol on individually-controlled qubits with always-on Ising couplings \cite{arxiv:1509.01239}.'
     - 'Syndrome extraction circuit using only CNOT-SWAP gates \cite{arxiv:2207.13356}.'
     - 'Symmetric decoder correcting all weight-one Pauli errors. The resulting logical error channel after coherent noise has been explicitly derived \cite{arxiv:2203.01706}.'
-    - 'Inspired by the honeycomb Floquet code, various weight-two measurement schemes have been designed \cite{arxiv:2409.13681}.'
 
   fault_tolerance:
     - 'Pieceable fault-tolerant CZ, CNOT, and \(CCZ\) gates \cite{arxiv:1603.03948}.'
@@ -88,13 +86,13 @@ features:
       This layered construction can be viewed as a factorization of a \([[31,1,3]]\) triorthogonal code and does not require teleporting magic states \cite[Sec. V]{arxiv:2204.13176}.
     - 'Syndrome measurement can be done with two ancillary flag qubits \cite{arxiv:1705.02329}. The depth of syndrome extraction circuits can be lowered by using past syndrome values \cite{arxiv:2305.00784}.'
     - 'Fault-tolerant logical one and logical minus state preparation in all-to-all and 2D grid connectivity \cite{arxiv:2402.17761}.'
-    - 'Inspired by the honeycomb Floquet code, various weight-two measurement schemes have been designed \cite{arxiv:2409.13681}.'
 
 realizations:
   - 'NMR: Implementation of perfect error correcting code on 5 spin subsystem of labeled crotonic acid for quantum network benchmarking \cite{arxiv:quant-ph/0101034}. Single-qubit logical gates \cite{arxiv:1208.4797}. Magic-state distillation using 7-qubit device \cite{arxiv:1103.2178}.'
   - 'Superconducting qubits \cite{arxiv:1907.04507}.'
   - 'Trapped-ion qubits: non-transversal CNOT gate between two logical qubits, including rounds of correction and fault-tolerant primitives such as flag qubits and pieceable fault tolerance, on a 12-qubit device by Quantinuum \cite{arxiv:2208.01863}. Real-time magic-state distillation \cite{arxiv:2310.12106}.'
   - 'Nitrogen-vacancy centers in diamond: fault-tolerant single-qubit Clifford operations using two ancillas \cite{arxiv:2108.01646}. The fault-tolerant circuit yields better fidelity than the non-fault-tolerant circuit.'
+  - 'Neutral atom arrays: 5-to-1 magic-state distillation on color-code logical qubits by QuEra \cite{arxiv:2412.15165}.'
 #  - 'Proposed for protecting and imaging starlight received at distant telescope sites \cite{arxiv:2204.06044}.'
 
 relations:
@@ -127,13 +125,18 @@ relations:
     - code_id: galois_5_1_3
       detail: 'The \([[5,1,3]]_q\) Galois-qudit code for \(q=2\) reduces to the five-qubit perfect code.'
     - code_id: small_distance_qubit_stabilizer
+    - code_id: quotient
+      detail: >-
+        The five-qubit code is the quotient of the \([[20,2,4]]\) rotated surface code on the torus \(\mathbb{Z}^2/2\Lambda\), with \(\Lambda\) spanned by \((1,2)\) and \((-2,1)\), by the translation group \(\Lambda/2\Lambda\cong\mathbb{Z}_2^2\) \cite[Exam. 3.3]{arxiv:2611.09538}.
+        Translations that exchange the two plaquette colors are composed with transversal Hadamard.
+        One of its two logical Paulis lifts to a winding sector \cite[Exam. 3.8]{arxiv:2611.09538}.
   cousins:
     - code_id: group_representation
       detail: 'The five-qubit code is a group-representation code with \(G\) being the \(2T\) subgroup of \(SU(2)\) \cite{arxiv:2306.11621}.'
     - code_id: majorana_stab
       detail: 'The five-qubit code Hamiltonian is local when expressed in terms of mutually commuting Majorana operators \cite{manual:{A. Kubica, private communication, 2019}}.'
     - code_id: qubits_into_qubits
-      detail: 'Every \(((5,2,3))\) qubit code is single-qubit-Clifford-equivalent equivalent to the five-qubit code \cite[Corr. 10]{arxiv:quant-ph/9704043}.'
+      detail: 'Every \(((5,2,3))\) qubit code is single-qubit-Clifford-equivalent to the five-qubit code \cite[Corr. 10]{arxiv:quant-ph/9704043}.'
     - code_id: qubit_concatenated
       detail: >-
         The recursively concatenated five-qubit code has a \hyperref[topic:measurement-threshold]{measurement threshold} of one \cite{arxiv:2402.00145}.
@@ -159,6 +162,14 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-09'
+    - user_id: VictorVAlbert
+      date: '2026-11-18'
+    - user_id: VictorVAlbert
+      date: '2026-11-16'
+    - user_id: VictorVAlbert
+      date: '2026-11-12'
     - user_id: VictorVAlbert
       date: '2026-09-20'
     - user_id: VictorVAlbert

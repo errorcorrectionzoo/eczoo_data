@@ -16,13 +16,13 @@ alternative_names:
   - 'Even-weight code'
 
 description: |
-  An \([n,n-1,2]\) linear binary code whose codewords consist of the message string appended with a \textit{parity-check bit} or \textit{parity bit} such that the parity (i.e., sum over all coordinates of each codeword) is zero.
+  An \([n,n-1,2]\) linear binary code whose codewords consist of the message string appended with a \textit{parity-check bit} or \textit{parity bit} such that the parity (i.e., sum over all coordinates of each codeword) is zero \cite[Sec. 2]{doi:10.1002/j.1538-7305.1950.tb00463.x}.
   If the Hamming weight of a message is odd (even), then the parity bit is one (zero).
   This code requires only one extra bit of overhead and is therefore inexpensive.
   Its codewords are all even-weight binary strings, and its parity-check matrix is a row vector of all ones.
   Its automorphism group is \(S_n\).
 
-protection: 'This code cannot correct errors; it can only detect a single-bit error.'
+protection: 'This code detects any odd number of bit errors but cannot correct an arbitrary single-bit error.'
 
 features:
   rate: 'The code rate is \(\frac{n-1}{n}\to 1\) as \(n\to\infty\).'
@@ -34,15 +34,14 @@ features:
 realizations:
   - 'Can be realized on almost every communication device. SPCs are some of the earliest error-correcting codes \cite[Ch. 27]{doi:10.1201/9781315115870}.'
 
-notes:
-  - 'A parity-check code is the mod-two version of the casting out nines procedure \cite{manual:{W. W. Peterson, “Error-Correcting Codes”, Scientific American 206(2), 96–111 (1962) \href{http://www.jstor.org/stable/24937230}{URL}},doi:10.1007/978-1-4612-4072-3}.'
-
 relations:
   parents:
     - code_id: crc
       detail: 'A CRC using the divisor 11 is a single parity-check code \cite[Sec. 2.3.3]{doi:10.1007/978-0-387-68192-4_2}.'
     - code_id: q-ary_parity_check
-    - code_id: nearly_perfect
+    # Distance-two SPC codes are quasi-perfect, not odd-distance nearly perfect codes.
+    - code_id: quasi_perfect
+      detail: 'SPCs have packing radius zero and covering radius one.'
     - code_id: divisible
       detail: 'Binary SPCs are two-divisible.'
     - code_id: lexicographic
@@ -69,6 +68,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-11-11'
     - user_id: VictorVAlbert
       date: '2026-10-13'
     - user_id: VictorVAlbert

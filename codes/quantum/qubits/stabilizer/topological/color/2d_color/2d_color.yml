@@ -25,6 +25,8 @@ description: |
 
   Logical dimension is determined by the genus of the underlying surface (for closed surfaces) and the types of boundaries (for open surfaces).
   There are six basic boundary types: three color boundaries corresponding to the three face colors \cite{arxiv:1311.0879} and three Pauli boundaries corresponding to the three Pauli labels \cite{arxiv:1806.02820}.
+  \textit{Corner defects} are vertices at which the boundary type changes, and \(n_C\), \(n_P\), and \(n_{PC}\) count those between two color, two Pauli, and a Pauli and a color boundary, respectively \cite[Def. 2.4]{arxiv:2611.23420}.
+  A connected code on a surface of Euler characteristic \(\chi\) encodes \(k=n_C+n_P+n_{PC}/2-2\chi+\delta\) logical qubits, where \(\delta\in\{0,1,2,4\}\) counts relations among the face stabilizers and depends only on which boundary types occur \cite[Thm. 3.1]{arxiv:2611.23420}.
 
   String operators are defined on paths along edges of the qubit lattice.
   These paths can have branching points. Each path has two string operators, one corresponding to the \(X\) basis and one corresponding to the \(Z\) basis.
@@ -50,7 +52,12 @@ description: |
 
 
 features:
-  rate: 'For general 2D manifolds, \(kd^2 \leq c(\log k)^2 n\) for some constant \(c\) in what can be thought of as an extension of the \hyperref[topic:bpt-bound]{BPT bound} to codes on hyperbolic geometries \cite{arxiv:1301.6588}, meaning that color codes with finite rate can only achieve an asymptotic minimum distance that is logarithmic in \(n\).'
+  rate: |
+    For general 2D manifolds, \(kd^2 \leq c(\log k)^2 n\) for some constant \(c\) in what can be thought of as an extension of the \hyperref[topic:bpt-bound]{BPT bound} to codes on hyperbolic geometries \cite{arxiv:1301.6588}, meaning that color codes with finite rate can only achieve an asymptotic minimum distance that is logarithmic in \(n\).
+    Connected codes with exclusively color or exclusively Pauli boundaries on surfaces of Euler characteristic \(\chi\geq 0\) have rate at most \(1/3\) at distance three \cite[Thms. 4.1 and 4.2]{arxiv:2611.23420}.
+    With nonempty boundaries, such codes have rate at most \(1/4\) at distance four \cite[Thms. 4.4 and 4.5]{arxiv:2611.23420}.
+    For color boundaries, \([[3k,k,3]]\) and \([[4k,k,4]]\) families attain both bounds, starting with an \([[18,6,3]]\) code and the \hyperref[code:stab_16_4_4]{\([[16,4,4]]\) code} \cite[Eqs. (27) and (42)]{arxiv:2611.23420}.
+    Color-boundary codes on surfaces with \(\chi<0\) can exceed both rates \cite[Appx. F]{arxiv:2611.23420}.
 
   transversal_gates:
     - 'CNOT gate because the code is CSS.'
@@ -59,13 +66,13 @@ features:
 
   general_gates:
     - 'Magic-state distillation protocols \cite{doi:10.7907/059V-MG69}.'
-    - 'Non-clifford gates can be implemented via \hyperref[topic:code-switching]{code switching} \cite{doi:10.7907/059V-MG69}.'
+    - 'Non-Clifford gates can be implemented via \hyperref[topic:code-switching]{code switching} \cite{doi:10.7907/059V-MG69}.'
 
   decoders:
     - 'Projection decoder of \(O(n^4)\) complexity \cite{arxiv:1308.6207}, modified to account for syndrome errors \cite{arxiv:1402.3037}.'
-    - 'Exact minimum-weight decoding is \(NP\)-hard for 2D color codes, including for solely Pauli-\(Z\) noise \cite{arxiv:2603.04234,arxiv:2603.22064}.'
+    - 'Exact minimum-weight decoding is \(NP\)-hard for the \hyperref[code:triangular_color]{6.6.6 color code}, including for solely Pauli-\(Z\) noise \cite[Thm. 1]{arxiv:2603.04234}\cite[Thm. 1]{arxiv:2603.22064}.'
     - 'Chromöbius, an open-source implementation of the Möbius decoder, works for many 2D color codes \cite{arxiv:2312.08813}.'
-    - 'Concatenated MPWM decoder \cite{arxiv:2404.07482}.'
+    - 'Concatenated MWPM decoder \cite{arxiv:2404.07482}.'
     - 'Syndrome extraction circuits based on superdense coding and a middle-out strategy \cite{arxiv:2312.08813}.'
 # Are we certain these work for all color code geometries?
 
@@ -93,7 +100,8 @@ relations:
         For triangular patches with three differently colored boundaries, it is instead equivalent to a folded surface/toric code with two smooth and two rough boundaries \cite{arxiv:1503.02065}.
         The conversion process can be viewed as an ungauging \cite{arxiv:1202.3120,arxiv:1407.1025,arxiv:1603.04442,arxiv:1603.05182,arxiv:1605.01640,arxiv:1805.01836,arxiv:1806.08679,arXiv:2108.11402,arxiv:2310.16032,arxiv:2410.02213} of certain symmetries.
         Conversely, the 2D color code can \hyperref[topic:code-switching]{condense} to form the 2D surface code in nine different ways, i.e., by adding two-body hopping terms along one of its three triangular directions to the stabilizer group and then taking the center of the resulting nonabelian group \cite{arxiv:2212.00042}.
-        Both the surface and 2D color codes can be constructed from two distinct types of lattices, namely, 4-valent and 3-valent 3-colorable lattices, respectively \cite{arxiv:1107.3502}.'
+        Both the surface and 2D color codes can be constructed from two distinct types of lattices, namely, 4-valent and 3-valent 3-colorable lattices, respectively \cite{arxiv:1107.3502}.
+        Minimum-weight decoding reduces to polynomial-time MWPM for the surface code under independent \(X\) and \(Z\) noise \cite{arxiv:quant-ph/0110143,doi:10.4153/CJM-1965-045-4,doi:10.1088/0305-4470/15/2/033}, but is \(NP\)-hard for the \hyperref[code:triangular_color]{6.6.6 color code} even for Pauli-\(Z\) noise alone \cite[Thm. 1 and Sec. VIII.C]{arxiv:2603.04234}\cite[Thm. 1]{arxiv:2603.22064}.'
     - code_id: 3d_color
       detail: 'Gauge fixing can be used to \hyperref[topic:code-switching]{code switch} between 2D and 3D color codes, thereby yielding fault-tolerant computation with constant time overhead using only local quantum operations \cite{arxiv:1412.5079}. There is a fault-tolerant measurement-free scheme for \hyperref[topic:code-switching]{code switching} between 2D and 3D color codes \cite{arxiv:2410.13568}.'
     - code_id: binary_linear
@@ -106,6 +114,10 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-04'
+    - user_id: VictorVAlbert
+      date: '2026-11-22'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

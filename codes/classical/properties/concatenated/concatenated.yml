@@ -13,7 +13,7 @@ alternative_names:
 # \cite{doi:10.1109/TIT.2005.846392}
 
 description: |
-  A code whose encoding mapping is a composition of two mappings: first the message set is mapped onto the code space of the outer code, then each coordinate of the outer code is mapped onto the code space of the inner code.
+  A code whose encoding mapping is a composition of two mappings: first the message set is mapped onto the code space of the outer code, then the outer codeword is encoded by the inner code. In Forney's original construction, each coordinate of the outer code is mapped onto the code space of the inner code. In a \textit{serial concatenation of interleaved codes}, the outer codeword is permuted by an interleaver and then encoded as a whole by the inner encoder \cite{doi:10.1109/18.669119}.
   In the basic construction, the outer code's alphabet is the finite field \(\mathbb{F}_{p^m}\) and the \(m\)-dimensional inner code is over the field \(\mathbb{F}_p\). The construction is not limited to linear codes.
 
 
@@ -31,8 +31,10 @@ features:
 
 relations:
   parents:
-    - code_id: generalized_concatenated
+    - code_id: block
   cousins:
+    - code_id: generalized_concatenated
+      detail: 'In Forney''s construction, a concatenated code is a generalized concatenated code with a single outer code, each of whose coordinates is encoded into the inner code \cite[pg. 590]{preset:MacSlo}.'
     - code_id: quantum_concatenated
       detail: 'Quantum codes can be concatenated with classical codes to yield good quantum codes \cite{arxiv:0905.0428}.'
 
@@ -41,6 +43,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: AlexanderBarg
