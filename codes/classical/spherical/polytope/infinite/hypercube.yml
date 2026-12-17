@@ -23,20 +23,22 @@ notes:
 
 relations:
   parents:
-    - code_id: polytope
-      detail: 'Hypercube codewords in 2 (3, 4, \(n\)) dimensions form the vertices of a square (cube, tesseract, \(n\)-cube).'
+    - code_id: vertex_transitive_polytope
+      detail: 'Hypercube codewords in 2 (3, 4, \(n\)) dimensions form the vertices of a square (cube, tesseract, \(n\)-cube).
+        Coordinate sign changes, which are symmetries of the \(n\)-cube, act transitively on its \(2^n\) vertices \cite[Sec. 7.6]{preset:coxeter}.'
     - code_id: lattice_shell
       detail: 'Hypercube codewords form the minimal lattice shell code of the \(\mathbb{Z}^n\) hypercubic lattice when the lattice is shifted such that the center of a hypercube is at the origin.'
     - code_id: spherical_design
       detail: 'Hypercube codes form spherical 3-designs. The weighted union of the vertices of a hypercube and an orthoplex form a weighted spherical 5-design in dimensions \(\geq 3\) \cite[Sec. 8.6, Ex. 5-2]{preset:Stroud71}\cite[Exam. 2.6]{arxiv:2403.07457}.'
-    - code_id: polyphase
+    - code_id: binary_antipodal
+      detail: 'The hypercube code is the image of the full code \(\mathbb{F}_2^n\) under the \hyperref[topic:antipodal_mapping]{antipodal mapping}, so every binary antipodal code of length \(n\) is one of its subcodes.'
+    - code_id: permutation_spherical
+      detail: 'The hypercube code is the Variant 2 permutation spherical code of the vector \((1,1,\ldots,1)/\sqrt{n}\), whose sign changes yield all \(2^n\) codewords.'
   cousins:
     - code_id: dual_polytope
       detail: 'Orthoplexes and hypercubes are dual to each other.'
     - code_id: hypercubic
       detail: 'Hypercube codewords form the minimal lattice shell code of the \(\mathbb{Z}^n\) hypercubic lattice when the lattice is shifted such that the center of a hypercube is at the origin.'
-    - code_id: binary_antipodal
-      detail: 'Binary antipodal codes are subcodes of a hypercube code since the hypercube code corresponds to the Hamming \(n\)-cube (a.k.a. Boolean hypercube) embedded into the unit \(n\)-sphere.'
     - code_id: bits_into_bits
       detail: 'Binary strings are elements of the Hamming \(n\)-cube (a.k.a. Boolean hypercube).'
     - code_id: 24cell
@@ -47,6 +49,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

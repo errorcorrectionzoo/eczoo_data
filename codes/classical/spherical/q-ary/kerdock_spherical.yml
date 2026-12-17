@@ -11,7 +11,7 @@ name: 'Kerdock spherical code'
 introduced: '\cite{manual:{H. König, “Isometric imbeddings of Euclidean spaces into finite dimensional lp-spaces”, Banach Center Publications 34(1), 79-87 (1995) \href{http://matwbn.icm.edu.pl/ksiazki/bcp/bcp34/bcp3418.pdf}{URL}},doi:10.1016/B978-0-12-189420-7.50028-1,preset:Levenshtein82}'
 
 description: |
-   Family of \((n=2^{2r},n^2,2-2/\sqrt{n})\) spherical codes for \(r \geq 2\), obtained from Kerdock codes via the \hyperref[topic:antipodal_mapping]{antipodal mapping} \cite[pg. 157]{preset:EricZin}.
+   Family of \((n=2^{2r},n^2,2-2/\sqrt{n})\) spherical codes for \(r \geq 2\), obtained from \hyperref[code:z4_linear]{\(\mathbb{Z}_4\)-linear} Kerdock codes \cite[Thm. 10]{arxiv:math/0207208} via the \hyperref[topic:antipodal_mapping]{antipodal mapping} \cite[pg. 157]{preset:EricZin}.
    These codes are optimal for their parameters for \(2\leq r\leq 5\), they are unique for \(r\in\{2,3\}\), and they form spherical 3-designs because their codewords are unions of \(2^{2r-1}+1\) orthoplexes \cite{arxiv:2403.16874}.
    Their spherical images are also asymptotically optimal with respect to the Levenshtein and energy bounds discussed in Chapter 12 \cite[Exam. 12.4.31]{preset:HKSbounds}.
 
@@ -20,6 +20,8 @@ relations:
     - code_id: binary_antipodal
     - code_id: spherical_design
       detail: 'Kerdock spherical codes form spherical 3-designs because their codewords are unions of \(2^{2r-1}+1\) orthoplexes \cite{arxiv:2403.16874}.'
+    - code_id: slepian_group
+      detail: 'Kerdock spherical codes are obtained from \(\mathbb{Z}_4\)-linear Kerdock codes, which are Gray images of linear codes over \(\mathbb{Z}_4\) \cite[Thm. 10]{arxiv:math/0207208}, so their codewords form an orbit of an Abelian group of block-diagonal rotations by multiples of \(\pi/2\).'
   cousins:
     - code_id: kerdock
       detail: 'Kerdock spherical codes can be obtained from Kerdock codes using the \hyperref[topic:antipodal_mapping]{antipodal mapping} \cite[pg. 157]{preset:EricZin}.'
@@ -33,6 +35,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert
