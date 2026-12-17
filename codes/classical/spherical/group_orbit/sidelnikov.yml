@@ -13,7 +13,7 @@ introduced: '\cite{preset:Sidelnikov97,doi:10.1109/ISIT.1997.613373}'
 description: |
   Slepian group-orbit code of dimension \(2^r\), approximate asymptotic size \(2.38 \cdot 2^{r(r+1)/2+1}\), and distance \(1\).
   Code is constructed by applying elements of an index-two subgroup of the \hyperref[topic:clifford]{real Clifford group}, when taken as a subgroup of the orthogonal group \cite{arxiv:math/0001038}, onto the vector \((1,0,0,\cdots,0)\).
-  This group is the automorphism group of the BW lattice, and the resulting codes coincide with the optimal spherical codes for dimensions \(\{4,8,16\}\).
+  This group is the automorphism group of the BW lattice for \(r\neq 3\) \cite{arxiv:math/0001038}, and the resulting codes coincide with the optimal spherical codes for dimensions \(\{4,8,16\}\).
 
   Taking the orbit under the entire \hyperref[topic:clifford]{real Clifford group} yields spherical codes with twice the points and distance \(2-\sqrt{2}\).
 
@@ -21,18 +21,24 @@ relations:
   parents:
     - code_id: slepian_group
     - code_id: spherical_design
-      detail: 'The orbit of any point under the real Clifford subgroup is a spherical 7-design \cite{doi:10.1023/A:1018723416627}, and some are 11-designs \cite{manual:{V. M. Sidelnikov, “Orbital spherical 11-designs in which the initial point is a root of an invariant polynomial”, Algebra i Analiz 11(4), 183–203 (1999); St. Petersburg Mathematical Journal 11(4), 673–686 (2000)}}.'
+      detail: 'Real-Clifford subgroup-orbit codes are spherical designs.
+        In dimensions \(2^r\geq 8\), the orbit of any point is a spherical 7-design \cite{doi:10.1023/A:1018723416627}, and some orbits are 11-designs \cite{manual:{V. M. Sidelnikov, “Orbital spherical 11-designs in which the initial point is a root of an invariant polynomial”, Algebra i Analiz 11(4), 183–203 (1999); St. Petersburg Mathematical Journal 11(4), 673–686 (2000)}}.'
+    - code_id: lattice_shell
+      detail: 'Real-Clifford subgroup-orbit codes in dimension \(2^r\) are minimal-shell codes of the \hyperref[code:barnes_wall]{BW lattice}, whose automorphism group contains the subgroup \cite{arxiv:math/0001038}.'
   cousins:
     - code_id: barnes_wall
-      detail: 'The automorphism group of BW lattices is a subgroup of index 2 of a \hyperref[topic:clifford]{real Clifford group} \cite{preset:Sidelnikov97,doi:10.1109/ISIT.1997.613373} (see \cite{arxiv:math/0001038,arxiv:2404.17677} for an explanation).'
+      detail: 'Real-Clifford subgroup-orbit codes are orbits of an index-two subgroup of the \hyperref[topic:clifford]{real Clifford group}.
+        This subgroup is the automorphism group of BW lattices in all dimensions other than eight \cite{arxiv:math/0001038} (see also \cite{preset:Sidelnikov97,doi:10.1109/ISIT.1997.613373,arxiv:2404.17677}).'
     - code_id: clifford_group
-      detail: 'The automorphism group of BW lattices is a subgroup of index 2 of a \hyperref[topic:clifford]{real Clifford group} \cite{preset:Sidelnikov97,doi:10.1109/ISIT.1997.613373} (see \cite{arxiv:math/0001038,arxiv:2404.17677} for an explanation).'
+      detail: 'Real-Clifford subgroup-orbit codes are orbits of \((1,0,\ldots,0)\) under an index-two subgroup of the \hyperref[topic:clifford]{real Clifford group}, which consists of the real orthogonal matrices in the Clifford group \cite{preset:Sidelnikov97,arxiv:math/0001038}.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert
