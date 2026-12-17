@@ -30,10 +30,11 @@ relations:
   parents:
     - code_id: generalized_srivastava
       detail: 'A Srivastava code is a special case of a generalized Srivastava code for \(z_j = \alpha_j^{\mu}\) for some \(\mu\) and \(t=1\).'
+  cousins:
     - code_id: goppa
-      detail: 'Generalized Srivastava codes are a special case of Goppa codes \cite[Ch. 12]{preset:MacSlo}.'
+      detail: 'Srivastava codes with \(\mu=0\) are Goppa codes with Goppa polynomial \(\prod_{l=1}^{s}(x-w_l)\) \cite[Ch. 12, Prob. 14]{preset:MacSlo}. Those with \(\mu=1\) and nonzero \(\alpha_j,w_l\) are Goppa codes with locators \(\alpha_j^{-1}\) and Goppa polynomial \(\prod_{l=1}^{s}(x-w_l^{-1})\).'
     - code_id: gbch
-      detail: 'Generalized Srivastava codes are a special case of GBCH codes \cite[Ch. 12]{preset:MacSlo}.'
+      detail: 'Srivastava codes of length \(n\) whose locators \(\alpha_j\) are the \(n\)th roots of unity are GBCH codes \cite[pg. 361]{preset:MacSlo}\cite[Prop. 1]{arxiv:2607.17517}.'
 
 
 
@@ -41,6 +42,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

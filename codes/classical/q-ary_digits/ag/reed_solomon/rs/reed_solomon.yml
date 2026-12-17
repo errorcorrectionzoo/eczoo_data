@@ -89,14 +89,14 @@ relations:
       detail: 'An IRS code utilizing one polynomial \(f\) reduces to an RS code.'
     - code_id: folded_reed_solomon
       detail: 'An FRS code with no extra grouping (\(m=1\)) reduces to an RS code.'
-    - code_id: multiplicity
-      detail: 'Univariate multiplicity codes of degree \(s=1\) reduce to RS codes.'
     - code_id: tamo_barg
-      detail: 'Tamo-Barg codes are derived from Reed-Solomon codes; for \(r \mid k\), they have parameters \([n,k,n-k-k/r+2]\) and are optimal with respect to the LRC Singleton bound, while the special case \(r=k\) reduces to an RS code \cite[Sec. 15.9.3]{preset:HKSag}.'
+      detail: 'Tamo-Barg codes with locality \(r=k\) reduce to RS codes on the same evaluation set \cite[Sec. 15.9.3]{preset:HKSag}.'
     - code_id: reed_solomon_nrt
       detail: 'RS NRT codes reduce to RS codes when the NRT metric is equivalent to the Hamming metric \cite{preset:Schurer24}.'
     - code_id: twisted_reed_solomon
       detail: 'Twisted RS codes with \(\eta=0\) and evaluation points in \(\mathbb{F}_q\) reduce to RS codes \cite{arxiv:1701.01295}\cite[Ex. 4]{arxiv:2107.06945}.'
+    - code_id: linearized_reed_solomon
+      detail: 'RS codes are linearized RS codes with \(\sigma=\operatorname{Id}\) and \(\delta=0\), for which each block has length one and the sum-rank metric reduces to the Hamming metric \cite[Ex. 36]{arxiv:1710.03109}.'
   cousins:
     - code_id: dual
       detail: 'The dual of an RS code is an RS code \cite[pg. 296]{preset:MacSlo}.'
@@ -105,14 +105,13 @@ relations:
     - code_id: dna
       detail: 'RS codes have been used for DNA storage \cite{doi:10.1002/anie.201411378}.'
     - code_id: mds
-      detail: 'Reed-Solomon codes are important examples of MDS codes, and for prime \(q\), every \([q+1,k,q-k+2]_q\) MDS code is Reed-Solomon; for non-prime \(q\), non-equivalent maximal-length MDS codes also exist \cite[Sec. 3.3.2]{preset:HKSclass}\cite{doi:10.4171/JEMS/316}\cite[Ch. 11]{doi:10.1017/CBO9780511808968}.'
+      detail: 'For prime \(q\), every \([q+1,k,q-k+2]_q\) MDS code is a doubly extended RS code, while non-equivalent maximal-length MDS codes exist for non-prime \(q\) \cite[Sec. 3.3.2]{preset:HKSclass}\cite{doi:10.4171/JEMS/316}\cite[Ch. 11]{doi:10.1017/CBO9780511808968}.'
     - code_id: q-ary_bch
       detail: |
         An RS code can be represented as a union of cosets, with each coset being an interleaver of several binary BCH codes \cite{doi:10.1109/26.79287}.
         BCH codes are \hyperref[topic:finite-fields]{subfield} subcodes of RS codes, while primitive RS codes are primitive BCH codes \cite[Sec. 2.6]{preset:HKScyclic}.
     - code_id: q-ary_cyclic
-      detail: 'If the length divides \(q-1\), then it is possible to construct a cyclic RS code.
-        Such codes are Abelian group-algebra codes \cite[Exam. 16.4.9]{preset:HKSalgebra}.'
+      detail: 'If the length divides \(q-1\), then it is possible to construct a cyclic RS code. Such codes are Abelian group-algebra codes \cite[Exam. 16.4.9]{preset:HKSalgebra}.'
     - code_id: tensor
       detail: |
         Tensor codes constructed from RS codes are robustly testable \cite{doi:10.1145/195058.195132}.
@@ -122,6 +121,8 @@ relations:
       detail: 'RS codes can be used to construct LTCs encoding \(k\) bits with length \(k \text{polylog}(k)\) and query complexity \(\text{polylog}(k)\) \cite{doi:10.1137/050646445}.'
     - code_id: pir
       detail: 'RS codes can be used to construct PIR codes \cite{doi:10.1109/ISIT45174.2021.9517900}.'
+    - code_id: multiplicity
+      detail: 'Univariate multiplicity codes of order \(s=1\) are RS codes whose evaluation points exhaust \(\mathbb{F}_q\).'
 
 
 
@@ -130,6 +131,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-11-21'
     - user_id: VictorVAlbert

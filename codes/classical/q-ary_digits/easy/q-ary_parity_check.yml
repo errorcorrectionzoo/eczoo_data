@@ -18,23 +18,28 @@ description: 'An \([n,n-1,2]_q\) linear \(q\)-ary code whose codewords consist o
 
 relations:
   parents:
-    - code_id: reed_solomon
-      detail: 'RS codes for \(k=n-1\) are parity-check codes \cite{preset:Schurer15}.'
+    - code_id: mds
+      detail: 'The \([n,n-1,2]_q\) parity-check code saturates the Singleton bound for every length \(n\) and is therefore a trivial MDS code.'
     - code_id: q-ary_cyclic
       detail: 'Since permutations preserve coordinate sums, the cyclic permutation of an SPC codeword is another codeword. The generator polynomial of the code is \(x-1\).'
     - code_id: checksum
       detail: 'The \(q\)-ary parity check code is a simple example of a checksum code, with the parity of the message being the checksum.'
     - code_id: small_distance
+    - code_id: quasi_perfect
+      detail: 'A \(q\)-ary parity-check code has packing radius zero and covering radius one, since changing one symbol restores a zero coordinate sum.'
   cousins:
-    - code_id: mds
     - code_id: q-ary_ldgm
       detail: 'Concatenated \(q\)-ary parity-check codes are LDGM \cite{doi:10.1109/20.917609}.'
+    - code_id: reed_solomon
+      detail: 'RS codes with \(k=n-1\) are monomially equivalent to \(q\)-ary parity-check codes of length \(n\leq q\) \cite{preset:Schurer15}.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

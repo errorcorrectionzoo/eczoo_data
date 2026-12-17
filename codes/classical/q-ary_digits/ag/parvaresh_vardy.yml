@@ -15,7 +15,7 @@ alternative_names:
   - 'Correlated RS code'
 
 description: |
-  An IRS code with additional algebraic relations (a.k.a. correlations) between the codeword polynomials \(\{f^{(j)}\}_{j=1}^{t}\). These relations yield a list decoder that achieves list-decoding capacity.
+  A code, generally nonlinear, consisting of the IRS codewords whose polynomials \(\{f^{(j)}\}_{j=1}^{t}\) satisfy additional algebraic relations (a.k.a. correlations) \(f^{(j+1)}=(f^{(j)})^{h} \bmod E(x)\) for an irreducible polynomial \(E\) \cite{doi:10.1109/SFCS.2005.29}. These relations yield a list decoder that achieves list-decoding capacity.
 
 features:
   decoders:
@@ -23,11 +23,13 @@ features:
 
 relations:
   parents:
-    - code_id: interleaved_reed_solomon
-      detail: 'PV codes are IRS codes with specific algebraic relations between the codeword polynomials that allow for efficient list decoding.'
+    - code_id: nonlinear_ag
+      detail: 'PV codes evaluate a message polynomial \(f\) together with the polynomials \(f^{h^{j}} \bmod E(x)\) on points of the affine line, giving codes that are not \(\mathbb{F}_q\)-linear unless \(f\mapsto f^h \bmod E(x)\) is a power of the Frobenius map \(f\mapsto f^q \bmod E(x)\).'
   cousins:
     - code_id: folded_reed_solomon
       detail: 'The specific relations imposed on the polynomials of PV codes allow for them to be expressed in a similar way as FRS codes, but with more redundancy. Folded RS codes can be list-decoded up to a higher fraction of errors.'
+    - code_id: interleaved_reed_solomon
+      detail: 'PV codes are subsets of IRS codes whose polynomials satisfy \(f^{(j+1)}=(f^{(j)})^{h} \bmod E(x)\) for an irreducible polynomial \(E\) \cite{doi:10.1109/SFCS.2005.29}.'
 # detail is from Wikipedia
 
 
@@ -35,6 +37,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

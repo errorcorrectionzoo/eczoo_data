@@ -38,17 +38,17 @@ relations:
     # Audit: karlin promoted to primary parent, since the former primary parent nearly_perfect was removed (see below) and the primary parent must stay in the bits kingdom.
     - code_id: karlin
       detail: 'The extended Golay code is equivalent to the Karlin double circulant code for \(m=11\) \cite[Ch. 16]{preset:MacSlo}.'
-    # Audit: replaced parent nearly_perfect by quasi_perfect. Nearly perfect codes have odd distance 2t+1 and meet the Johnson bound with equality;
-    # the [24,12,8] code does not (4096 * sum_{i<=3} C(24,i) < 2^24), and Lindstrom's classification admits only perfect, shortened Hamming, and punctured Preparata codes.
-    # The code is quasi-perfect since its covering radius is 4 = t+1.
-    - code_id: quasi_perfect
-      detail: 'The extended Golay code has covering radius four, one more than its packing radius, and is therefore quasi-perfect.'
     - code_id: delsarte_optimal_q-ary
       detail: 'The extended Golay code is a sharp configuration \cite[Table 12.1]{preset:HKSbounds}.'
     - code_id: group
       detail: 'The extended Golay code is a group-algebra code for various groups \cite{doi:10.1109/TIT.2008.928260,arxiv:1604.07863,doi:10.1016/0097-3165(90)90069-9}; see \cite[Exam. 16.5.1]{preset:HKSalgebra}\cite{arxiv:1912.09167}.'
     - code_id: lexicographic
       detail: 'The extended Golay code is a lexicode \cite{manual:{M. J. T. Guy, unpublished},doi:10.1109/TIT.1986.1057187}\cite[pg. 327]{preset:MacSlo}.'
+    # Audit: nearly_perfect is not a parent. Nearly perfect codes have odd distance 2t+1 and meet the Johnson bound with equality;
+    # the [24,12,8] code does not (4096 * sum_{i<=3} C(24,i) < 2^24), and Lindstrom's classification admits only perfect, shortened Hamming, and punctured Preparata codes.
+    # The code is quasi-perfect (covering radius 4 = t+1) through this uniformly_packed parent.
+    - code_id: uniformly_packed
+      detail: 'The extended Golay code has packing radius three and external distance four, since its self-dual weight enumerator has four nonzero weights, so it is uniformly packed.'
   cousins:
     - code_id: orthogonal_array
       detail: 'The extended Golay code is an orthogonal array of strength 7 \cite[Exam. 1]{doi:10.1109/18.720545}.'
@@ -74,6 +74,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-10-13'
     - user_id: VictorVAlbert

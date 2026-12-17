@@ -49,25 +49,27 @@ relations:
     - code_id: griesmer
       detail: 'The Griesmer bound implies the Singleton bound, and MDS codes attain both. For \(k\geq 2\), this follows because MDS codes have distance \(d\leq q\) \cite[Ch. 11]{preset:MacSlo}.'
     - code_id: optimal_lrc
-      detail: 'The generalized Singleton bound becomes the Singleton bound for \(k=r\), so optimal LRCs with that constraint are MDS.'
+      detail: 'MDS codes with \(k<n\) have locality \(r=k\), for which the generalized Singleton bound reduces to the Singleton bound that MDS codes saturate \cite{arxiv:1106.3625}.'
     - code_id: univ_opt_q-ary
       detail: 'MDS codes are LP universally optimal codes \cite{doi:10.1109/18.748994,arxiv:1212.1913}.'
     - code_id: orthogonal_array
       detail: 'An MDS code is an OA\(_{1}(k,n,q)\) \cite[Thm. 3.3.19]{preset:HKSclass}.'
+    - code_id: maximum_sum_rank_distance
+      detail: 'MDS codes are the MSRD codes with blocks of length one, for which the sum-rank metric and its Singleton bound reduce to their Hamming-metric versions \cite[Prop. 34 and Ex. 36]{arxiv:1710.03109}.'
   cousins:
     - code_id: dual
       detail: 'A linear binary or \(q\)-ary \([n,k,n-k+1]\) code is MDS if and only if its dual \([n,n-k,k+1]\) is MDS \cite[Thm. 1.9.13]{preset:HKSbasics}.'
     # Repetition MDS codes have dual distance two and are not projective.
     - code_id: projective
-      detail: 'A linear code is MDS (almost MDS) if and only if columns of its parity-check matrix form an \(n\)-arc (\(n\)-track) in projective space \cite{preset:Bose47,doi:10.1109/ISIT.1994.395042,doi:10.1007/978-1-4613-0283-4_13,manual:{A. Beutelspacher and U. Rosenbaum, \emph{Projective geometry: from foundations to applications} (Cambridge University Press, 1998)}}.
-        The dual of an MDS code is an MDS code, so MDS codes with \(k\geq 2\) are projective.
-        All \([9,3]\) MDS codes have been tabulated \cite{doi:10.1109/18.476239} in terms of 9-arcs in the projective plane.'
+      detail: 'A linear code is MDS (almost MDS) if and only if columns of its parity-check matrix form an \(n\)-arc (\(n\)-track) in projective space \cite{preset:Bose47,doi:10.1109/ISIT.1994.395042,doi:10.1007/978-1-4613-0283-4_13,manual:{A. Beutelspacher and U. Rosenbaum, \emph{Projective geometry: from foundations to applications} (Cambridge University Press, 1998)}}. The dual of an MDS code is an MDS code, so MDS codes with \(k\geq 2\) are projective. All \([9,3]\) MDS codes have been tabulated \cite{doi:10.1109/18.476239} in terms of 9-arcs in the projective plane.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-11-08'
     - user_id: VictorVAlbert
