@@ -43,10 +43,10 @@ features:
 
 relations:
   parents:
-    - code_id: oscillators
-      detail: 'Restricting the AD channel to the first two Fock states \(\{|0\rangle,|1\rangle\}\) yields the non-Pauli qubit AD channel, which requires protecting against the loss error \(E_1\propto X+iY\) (instead of \(X\) and \(Y\) Pauli errors individually). Qubit AD codes are thus a special case of bosonic AD codes.'
     - code_id: approximate_qecc
       detail: 'Protection against \hyperref[topic:ad]{AD} noise is typically approximate because the tensor product of Kraus operators with all \(\ell=0\) is typically corrected only up to some order in \(\gamma\) \cite{arxiv:quant-ph/9704002,doi:10.1103/PhysRevA.56.1114}.'
+    - code_id: block_quantum
+      detail: 'AD codes are block quantum codes on qubits or bosonic modes.'
   cousins:
     - code_id: qubit_css
       detail: 'An \([[n,k,d_Z=t+1,d_X=2t+1]]\) qubit CSS code protects against \(t\) \hyperref[topic:ad]{AD} errors \cite[Sec. 8.7]{arxiv:quant-ph/9705052}\cite{arxiv:1001.2356}.'
@@ -54,12 +54,16 @@ relations:
       detail: 'Using the dual-rail code as an outer code with an inner \([[n,k,d]]\) qubit code yields an \([[2n,k]]\) code correcting \(d-1\) qubit \hyperref[topic:ad]{AD} errors \cite{arxiv:1001.2356}.'
     - code_id: hamming743
       detail: 'Ref. \cite{arxiv:0710.1052} presents a \([[7,3]]\) qubit stabilizer code for a single \hyperref[topic:ad]{AD} error based on the classical \([7,4,3]\) Hamming code.'
+    - code_id: oscillators
+      detail: 'Restricting the AD channel to the first two Fock states \(\{|0\rangle,|1\rangle\}\) yields the non-Pauli qubit AD channel, which requires protecting against the loss error \(E_1\propto X+iY\) (instead of \(X\) and \(Y\) Pauli errors individually). Under this single-rail identification, qubit AD codes can be viewed as bosonic AD codes with at most one excitation per mode.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-10-13'
     - user_id: VictorVAlbert

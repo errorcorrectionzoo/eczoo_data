@@ -13,8 +13,8 @@ alternative_names:
   - 'Angle-number code'
 
 description: |
-  Encodes a \textit{logical} Hilbert space, finite- or infinite-dimensional, into a \textit{physical} Hilbert space of \(L^2\)-normalizable functions on either the integers \(\mathbb Z\) or the circle group \(U(1)\).
-  This space is colloquially referred to as a (planar) rotor.
+  Encodes a \textit{logical} Hilbert space, finite- or infinite-dimensional, into a \textit{physical} Hilbert space of one or more (planar) \textit{rotors}.
+  States of a single rotor are \(L^2\)-normalizable functions on either the integers \(\mathbb Z\) or the circle group \(U(1)\).
   Ideal codewords may not be normalizable because the space is infinite-dimensional, so approximate versions have to be constructed in practice.
 
 protection: |
@@ -48,12 +48,16 @@ relations:
   parents:
     - code_id: group_quantum
       detail: 'Group quantum codes whose physical spaces are constructed using either the group of the integers \(\mathbb{Z}\) or the circle group \(U(1)\) are rotor codes.'
+    - code_id: block_quantum
+      detail: 'Rotor codes are block quantum codes with \(\Sigma=\mathbb{Z}\).'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: DanielBurgarth

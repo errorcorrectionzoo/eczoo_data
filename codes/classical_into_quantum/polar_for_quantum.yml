@@ -4,7 +4,6 @@
 #######################################################
 
 code_id: polar_for_quantum
-physical: qubits
 logical: bits
 
 name: 'Polar c-q code'
@@ -12,6 +11,8 @@ introduced: '\cite{arxiv:1109.2591,arxiv:1701.03397}'
 
 description: |
   Polar code adapted to transmit classical information over channels with classical inputs and quantum outputs.
+  The channel inputs are binary in the original construction, while the outputs can be arbitrary quantum states \cite{arxiv:1109.2591}.
+  The construction extends to arbitrary input alphabets by endowing the alphabet with an Abelian group operation \cite{arxiv:1701.03397}.
 
 features:
   rate: 'Codes achieve the symmetric Holevo information for sending classical information over channels with classical inputs and quantum outputs \cite{arxiv:1109.2591}.'
@@ -21,13 +22,16 @@ features:
 
 relations:
   parents:
-    - code_id: qubit_classical_into_quantum
+    - code_id: classical_into_quantum
+      detail: 'Polar c-q codes are c-q codes whose classical encoder is a polar transform, with frozen inputs chosen by polarizing the c-q channel \cite{arxiv:1109.2591,arxiv:1701.03397}.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

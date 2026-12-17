@@ -9,7 +9,7 @@ name: 'Single-shot code'
 introduced: '\cite{arxiv:quant-ph/0110143,arxiv:1404.5504,arxiv:1805.09271}'
 
 description: |
-  Block quantum qudit code whose error-syndrome weights increase linearly with the distance of the error state to the code space.
+  Block quantum qudit code whose errors can be corrected using a single round of noisy syndrome measurements, leaving residual errors on only a small number of qudits \cite{arxiv:1805.09271}.
 
   Measurement errors during decoding can yield the wrong syndrome outcome, which can cause error correction to fail even against correctable data errors.
   A single-shot code is a block quantum code admitting a fault-tolerant error-correcting protocol that does not "fail too badly" when faced with noisy syndrome measurements.
@@ -60,7 +60,6 @@ features:
 relations:
   parents:
     - code_id: block_quantum
-    - code_id: qecc_finite
   cousins:
     - code_id: self_correct
       detail: 'The presence of an energy barrier (i.e., confinement) is sufficient for a code to be single shot, and is also conjectured to be necessary for a code to be a self-correcting memory. Linear confinement of QLDPC (LDPC) codes implies (classical) self-correction \cite{arxiv:2403.10599}.'
@@ -73,6 +72,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

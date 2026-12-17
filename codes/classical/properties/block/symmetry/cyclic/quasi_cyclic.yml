@@ -9,7 +9,7 @@ name: 'Quasi-cyclic code'
 introduced: '\cite{doi:10.1109/TIT.1967.1053974}'
 
 description: |
-  A block code of length \(n\) is quasi-cyclic if, for each codeword \(c_1 \cdots c_{\ell} c_{\ell+1} \cdots c_n\), the cyclic shift by \(\ell\) positions, \(c_{n-\ell+1} \cdots c_n c_1 \cdots c_{n-\ell}\), is also a codeword.
+  A block code of length \(n\) is quasi-cyclic with \textit{index} \(\ell\), a proper divisor of \(n\), if, for each codeword \(c_1 \cdots c_{\ell} c_{\ell+1} \cdots c_n\), the cyclic shift by \(\ell\) positions, \(c_{n-\ell+1} \cdots c_n c_1 \cdots c_{n-\ell}\), is also a codeword.
   Codes for which \(\ell = 1\) are cyclic, while codes for which \(\ell = 2\) are called \textit{double circulant}.
 
   The generator of an \([mn_0,mk_0]\) quasi-cyclic linear code is representable as a block matrix of \(m \times m\) circulant matrices \cite{preset:MacSlo,manual:{T. A. Gulliver, “Construction of quasi-cyclic codes”, PhD thesis, University of New Brunswick, 1989 \href{https://www.ece.uvic.ca/~agullive/gulliverthesis.pdf}{URL}}}.
@@ -36,8 +36,6 @@ relations:
     - code_id: quasi_twisted
       detail: 'Quasi-twisted codes with \(\alpha=1\) are quasi-cyclic.'
   cousins:
-    - code_id: quasi_group
-      detail: 'A quasi group-algebra code for \(G\) being the cyclic group is a quasi-cyclic \(q\)-ary linear code \cite[pg. 4]{arxiv:1912.09167}.'
     - code_id: self_dual
       detail: 'Quasi-cyclic self-dual constructions include double circulant codes and, in odd characteristic, their negacirculant analogs such as double negacirculant and four-negacirculant codes \cite[Sec. 4.4]{preset:HKSselfdual}.'
     - code_id: convolutional
@@ -52,6 +50,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-11-21'
     - user_id: VictorVAlbert
