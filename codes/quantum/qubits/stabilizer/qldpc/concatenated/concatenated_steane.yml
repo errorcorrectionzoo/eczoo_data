@@ -11,7 +11,7 @@ name: 'Concatenated Steane code'
 introduced: '\cite{arxiv:quant-ph/9702058,arxiv:quant-ph/9809054}'
 
 description: |
-  A member of the family of \([[7^m,1,3^m]]\) CSS codes, each of which is a recursive level-\(m\) concatenation of the Steane code.
+  A member of the family of \([[7^m,1,3^m]]\) CSS codes, each of which is a recursive level-\(m\) concatenation of the Steane code, with the level-one member being the Steane code itself.
   This family is one of the first to admit a \hyperref[topic:computational-threshold]{concatenated threshold} \cite{arxiv:quant-ph/9702058,arxiv:quant-ph/9809054,arxiv:quant-ph/0207119,arxiv:quant-ph/0410047,arxiv:quant-ph/0604090}.
 
 protection: 'Code performance against general Pauli channels has been worked out \cite{arxiv:quant-ph/0111003,arxiv:quant-ph/0206061}.'
@@ -39,9 +39,11 @@ relations:
     - code_id: holographic_steane
       detail: 'A recursively concatenated Steane code is a heptagon holographic code on a tree tensor network.'
     - code_id: qubit_concatenated
-      detail: 'The combination of the concatenated Steane code and QLDPC codes with non-vanishing rate yields fault-tolerant quantum computation with constant space and polylogarithmic time overheads, even when classical computation time is taken into account \cite{arxiv:2411.03683}.'
+      detail: 'The level-\(m\) concatenated Steane code is the concatenation of the level-\((m-1)\) code with the \hyperref[code:steane]{Steane code}.'
     - code_id: self_dual_css
       detail: 'Each concatenation level is a self-dual CSS code, since transversal physical Hadamard implements the logical Hadamard at every level \cite[Corrs. 1 and 2]{arxiv:2503.19790}.'
+    - code_id: quantum_divisible
+      detail: 'The level-\(m\) concatenated Steane code is level-two quantum divisible with \(t=(-1)^m(1,\ldots,1)\), since its \(X\)-type stabilizers are doubly even and its all-ones logical has weight \(7^m\).'
   cousins:
     - code_id: qldpc
       detail: 'The combination of the concatenated Steane code and QLDPC codes with non-vanishing rate yields fault-tolerant quantum computation with constant space and polylogarithmic time overheads, even when classical computation time is taken into account \cite{arxiv:2411.03683}.'
@@ -53,6 +55,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-09-23'
     - user_id: VictorVAlbert
