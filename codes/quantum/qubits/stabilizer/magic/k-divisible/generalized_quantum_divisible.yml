@@ -11,7 +11,7 @@ name: 'Generalized quantum divisible code'
 introduced: '\cite{arxiv:1709.08658}'
 
 description: |
-  A level-\(\nu\) generalized quantum divisible code is a CSS code specified by an \(X\)-type stabilizer generator matrix \(S\), a logical generator matrix \(L\), and an odd-integer vector \(t\) \cite[Def. V.1]{arxiv:1709.08658}.
+  A level-\(\nu\) generalized quantum divisible code with \(\nu\geq 2\) \cite[Def. III.1]{arxiv:1709.08658} is a CSS code specified by an \(X\)-type stabilizer generator matrix \(S\), a logical generator matrix \(L\), and an odd-integer vector \(t\) \cite[Def. V.1]{arxiv:1709.08658}.
   The matrix \(S\) is \((\nu,t)\)-null, while \(L\) is \((\nu,t)\)-orthonormal.
   The vertically stacked matrix \(G=[L;S]\) is \((\nu,t)\)-orthogonal.
   Such codes admit gates at the \(\nu\)th level of the \term{Clifford hierarchy}.
@@ -54,12 +54,12 @@ features:
 relations:
   parents:
     - code_id: qubit_css
-      detail: 'Generalized quantum divisible codes are CSS codes.
-        Any self-dual CSS code of odd distance yields a level-three generalized quantum divisible code when level-lifted \cite[Thm. V.6]{arxiv:1709.08658}.'
+      detail: 'Generalized quantum divisible codes are qubit CSS codes whose \(X\)-type stabilizer and logical generator matrices satisfy \((\nu,t)\)-orthogonality conditions \cite[Def. V.1]{arxiv:1709.08658}.'
+    - code_id: quantum_k-orthogonal
+      detail: 'The \(X\)-type stabilizer space of a level-\(\nu\) generalized quantum divisible code is \(\nu\)-orthogonal, since the \((\nu,t)\)-orthogonality conditions with odd \(t_i\) force even overlaps of up to \(\nu\) rows \cite[Lemma III.2]{arxiv:1709.08658}.'
   cousins:
     - code_id: quantum_triorthogonal
-      detail: 'Both generalized quantum divisible codes and triorthogonal codes are CSS codes.
-        Every level-three generalized quantum divisible code is a triorthogonal code, while the converse was left open in Ref. \cite[Sec. VI.C]{arxiv:1709.08658}.'
+      detail: 'Every level-three generalized quantum divisible code is a triorthogonal CSS code, while the converse was left open in Ref. \cite[Sec. VI.C]{arxiv:1709.08658}.'
     - code_id: random_stabilizer
       detail: 'Random CSS codes \cite{arxiv:quant-ph/9512032} can be used to construct families of \([[O(d^{\nu-1}), \Omega(d), d]]\) level-\(\nu\) generalized quantum divisible codes \cite[Sec. VI.A]{arxiv:1709.08658}.'
 
@@ -68,6 +68,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-09-06'
     - user_id: VictorVAlbert
