@@ -1,0 +1,63 @@
+#######################################################
+## This is a code entry in the error correction zoo. ##
+##       https://github.com/errorcorrectionzoo       ##
+#######################################################
+
+code_id: qubit_abelian_2bga
+physical: qubits
+logical: qubits
+
+name: 'Qubit Abelian two-block group-algebra code'
+short_name: 'Qubit Abelian 2BGA'
+introduced: '\cite{arxiv:1212.6703}\cite{manual:{G. V. Kalachev and P. A. Panteleev, “On the minimum distance in one class of quantum LDPC codes”, Intelligent systems. Theory and applications 24(4), 87-117 (2020)}}\cite{arxiv:2306.16400}'
+
+alternative_names:
+  - 'Multivariate bicycle (MB) code'
+  # MB naming for the qubit case from arxiv:2406.19151
+
+description: |
+  Two-block CSS code on \(n=2|G|\) qubits defined by two elements \(a\) and \(b\) of the binary \hyperref[topic:group-algebra]{group algebra} \(\mathbb{F}_2[G]\) of a finite Abelian group \(G\) \cite{arxiv:2306.16400}.
+  Its check matrices are \(H_X=(A|B)\) and \(H_Z=(B^T|A^T)\), where \(A\) and \(B\) are the commuting matrices of multiplication by \(a\) and \(b\).
+  Each such code is permutationally self-dual and is equivalent to a mirror code via Hadamard gates and a qubit permutation \cite[Thm. 6]{arxiv:2306.16400}\cite[Prop. 3.21]{arxiv:2603.05496}.
+
+  The family includes qubit \hyperref[code:generalized_bicycle]{GB codes} (cyclic \(G\)) and \hyperref[code:qcga]{BB codes} (\(G=\mathbb{Z}_{\ell}\times\mathbb{Z}_{m}\)).
+  The matrices commute because \(G\) is Abelian, so \(H_X H_Z^T=AB+BA=0\) over \(\mathbb{F}_2\).
+  The transpose \(A^T\) represents the antipode \(\bar{a}\), obtained from \(a\) by inverting every group element.
+  Exchanging the two blocks while inverting the group element of each qubit therefore maps the \(X\)-type stabilizer space onto the \(Z\)-type one \cite[Sec. 3.2]{arxiv:2407.03973}.
+  This duality is fixed-point-free and involutory, so each such code is the \hyperref[topic:symplectic-doubling]{symplectic double} of a stabilizer code on \(|G|\) qubits \cite[Thm. 3.5]{arxiv:2406.09951}.
+
+  Trivariate qubit Abelian 2BGA codes use a third, dependent variable \(z=xy\) in addition to the two variables of a \hyperref[code:qcga]{BB code} \cite{arxiv:2406.19151}.
+  Such codes with check weight at most six admit bi-planar (thickness-two) Tanner graphs, and there is a criterion for determining whether a code admits a toric layout \cite{arxiv:2406.19151}.
+  Weight-five examples, such as a \([[30,4,5]]\) code, admit bi-planar toric layouts with a single long-range connection per check and depth-seven syndrome-extraction circuits, whereas weight-four codes can instead admit tangled toric layouts \cite{arxiv:2406.19151}.
+
+features:
+  rate: 'Qubit Abelian 2BGA families with fixed check weight and polynomially growing distance have vanishing rate \cite{arxiv:2607.21160}.'
+  transversal_gates:
+    - 'Several qubit Abelian 2BGA codes admit fault-tolerant logical circuits implemented via transversal operations combined with qubit permutations, obtained from code automorphism groups \cite{arxiv:2406.19151}.'
+  general_gates:
+    - |
+      Certain qubit Abelian 2BGA codes admit a constant-depth inter-code logical \(CZ\) gate between two copies of the code via the 2-copy-cup gate \cite{arxiv:2602.23307}.
+      The gate exists when the check polynomials satisfy a pre-orientation condition equivalent to a graph perfect-matching problem \cite{arxiv:2602.23307}.
+      Examples include the \hyperref[code:copycup_16_6_4]{\([[16,6,4]]\) copy-cup code} and check-weight-six codes such as \([[72,8,6]]\), \([[108,12,6]]\), and \([[144,16,6]]\) \cite{arxiv:2602.23307}.
+
+relations:
+  parents:
+    - code_id: qubit_generalized_homological_product_css
+      detail: 'Qubit Abelian 2BGA codes are lifted products of two \(1\times 1\) matrices over the \hyperref[topic:group-algebra]{group algebra} \(\mathbb{F}_2[G]\) of an Abelian group \(G\) \cite{arxiv:2306.16400}. Their chain complex is therefore a generalized homological product.'
+    - code_id: perm_self_dual_css
+      detail: 'Qubit Abelian 2BGA codes are permutationally self-dual \cite[Thm. 6]{arxiv:2306.16400}. Exchanging the two blocks of qubits while inverting the group element of each qubit is an involutive \(XZ\)-duality \cite[Sec. 3.2]{arxiv:2407.03973}.'
+    - code_id: abelian_2bga
+      detail: 'Abelian 2BGA codes reduce to qubit Abelian 2BGA codes for \(q=2\), where the sign in \(H_Z=(B^T|-A^T)\) drops out.'
+    - code_id: mirror
+      detail: 'Qubit Abelian 2BGA codes over \(G\) are equivalent to mirror codes on \(\mathbb{Z}_2\times G\) via Hadamard gates on one block and a qubit permutation \cite[Prop. 3.21]{arxiv:2603.05496}.'
+  cousins:
+    - code_id: translationally_invariant_stabilizer
+      detail: 'Qubit Abelian 2BGA codes admitting a toric layout have translationally invariant checks on a torus whose dimension is the number of independent variables \cite{arxiv:2406.19151}.'
+
+
+# Begin Entry Meta Information
+_meta:
+  # Change log - most recent first
+  changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'

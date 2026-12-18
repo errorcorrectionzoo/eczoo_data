@@ -33,15 +33,19 @@ realizations:
 relations:
   parents:
     - code_id: orth_spacetime_block
+  cousins:
     - code_id: linear_spacetime
+      detail: 'The Alamouti transmit matrix depends real-linearly on \((c_1,c_2)\), so Alamouti codes whose symbols range over \(\mathbb{C}\) or over a lattice such as \(\mathbb{Z}[i]\) are linear STCs, while those over a PSK constellation are not closed under addition.'
     - code_id: unitary
-      detail: 'Codewords of the Alamouti code are two-dimensional unitary matrices.'
+      detail: 'Each Alamouti codeword equals \(\sqrt{|c_1|^2+|c_2|^2}\) times a two-dimensional unitary matrix, so Alamouti codes whose symbols satisfy \(|c_1|^2+|c_2|^2=1\), such as suitably normalized PSK-based ones, are unitary codes.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert
