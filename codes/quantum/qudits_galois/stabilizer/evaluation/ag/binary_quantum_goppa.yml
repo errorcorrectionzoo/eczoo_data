@@ -11,7 +11,7 @@ name: 'Binary quantum Goppa code'
 introduced: '\cite{arxiv:quant-ph/0006061,arxiv:quant-ph/0501074,doi:10.1007/s11128-006-0047-9}'
 
 description: |
-  A quantum AG code obtained from algebraic-geometric Goppa codes via the Galois-qudit CSS construction.
+  A quantum AG code obtained from algebraic-geometric Goppa codes via a symplectic construction that uses an automorphism of order two of the function field \cite[Ch. 5]{arxiv:quant-ph/0501074}.
 
   For \(q=2^m\), let \(F/\mathbb{F}_q\) be an algebraic function field of one variable with an automorphism \(\sigma\) of order two fixing \(\mathbb{F}_q\), and let \(P_1,\ldots,P_n\) be pairwise distinct degree-one places such that \(\sigma P_i \neq P_j\) for all \(i,j\).
   If \(\eta\) is a differential with \(v_{P_i}(\eta)=v_{\sigma P_i}(\eta)=-1\), \(\operatorname{res}_{P_i}(\eta)=1\), and \(\operatorname{res}_{\sigma P_i}(\eta)=-1\), and if \(G\) is a \(\sigma\)-invariant divisor satisfying \(v_{P_i}(G)=v_{\sigma P_i}(G)=0\), then
@@ -38,8 +38,8 @@ features:
 
 relations:
   parents:
-    - code_id: galois_css
     - code_id: quantum_ag
+      detail: 'Binary quantum Goppa codes are quantum AG codes whose stabilizers are symplectic self-orthogonal AG codes built using an involution of the function field \cite[Ch. 5]{arxiv:quant-ph/0501074}.'
   cousins:
     - code_id: goppa
       detail: 'Classical Goppa codes over various algebraic curves are used to construct quantum Goppa codes.'
@@ -49,6 +49,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: AdamWills
