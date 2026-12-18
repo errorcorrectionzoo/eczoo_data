@@ -13,7 +13,7 @@ short_name: 'HA-LDPC'
 introduced: '\cite{arxiv:cs/0509062}'
 
 description: |
-  A regular LDPC code obtained from a concatenation of a certain random regular LDPC code and a certain random LDGM code.
+  An LDPC code obtained from a concatenation of a certain random regular LDPC code and a certain random LDGM code.
 
   An \((l,r,g)\)-HA-LDPC code can be written using punctured LDPC and LDGM parts, and it is dual to the corresponding \((r,l,g)\)-MN-LDPC code \cite{arxiv:1102.4612}.
   Using rate-one LDGM codes eliminates high-weight codewords while admitting an amount of low-weight codewords that asymptotically vanishes \cite{arxiv:cs/0509062}.
@@ -29,24 +29,29 @@ features:
 
 relations:
   parents:
-    - code_id: regular_ldpc
     - code_id: multi_edge_ldpc
       detail: 'HA-LDPC codes can be formulated as multi-edge LDPC codes \cite{arxiv:1102.4612}.'
+    - code_id: random
+      detail: 'HA-LDPC codes concatenate a randomly drawn regular LDPC code with a randomly drawn LDGM code.'
+    - code_id: concatenated
+      detail: 'HA-LDPC codes are serial concatenations of a random regular LDPC code with a random LDGM code whose encoder acts on the whole outer codeword.'
   cousins:
     - code_id: ldgm
-      detail: 'HA-LDPC codes are a concatenation of an LDPC and an LDGM code.'
-    - code_id: concatenated
       detail: 'HA-LDPC codes are a concatenation of an LDPC and an LDGM code.'
     - code_id: mn_ldpc
       detail: 'HA-LDPC and MN-LDPC codes are dual to each other \cite{arxiv:1102.4612}.'
     - code_id: dual
       detail: 'HA-LDPC and MN-LDPC codes are dual to each other \cite{arxiv:1102.4612}.'
+    - code_id: regular_ldpc
+      detail: 'HA-LDPC codes concatenate a random regular LDPC code with a rate-one LDGM code, giving a Tanner graph with two edge types.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-10-26'
     - user_id: VictorVAlbert
