@@ -15,7 +15,7 @@ alternative_names:
 
 description: |
   A cluster-state code that utilizes a generalized analog cluster state with some of its physical modes initialized in GKP (resource) states.
-  Alternatively, it can be thought of as a multimode GKP code whose encoding consists of initializing \(k\) modes in momentum states (or, in the normalizable case, squeezed vacua), \(n-k\) modes in (normalizable) GKP states, and applying a Gaussian circuit consisting of two-body gates \(e^{i V_{jk} \hat{x}_j \hat{x}_k }\) for some angles \(V_{jk}\).
+  Its encoding resembles that of an \hyperref[code:gkp-stabilizer]{oscillator-into-oscillator GKP code} and consists of initializing \(k\) modes in momentum states (or, in the normalizable case, squeezed vacua), \(n-k\) modes in (normalizable) GKP states, and applying a Gaussian circuit consisting of two-body gates \(e^{i V_{jk} \hat{x}_j \hat{x}_k }\) for some angles \(V_{jk}\).
   The code provides a way to perform fault-tolerant MBQC, with the required number \(n-k\) of GKP-encoded physical modes determined by the particular protocol \cite{arxiv:1310.7596,arxiv:2010.02905,arxiv:1712.00294,arxiv:2104.03241}.
 
 
@@ -38,8 +38,8 @@ realizations:
 
 relations:
   parents:
-    - code_id: gkp-stabilizer
-      detail: 'A GKP CV-cluster-state code can be created by initializing \(k\) modes in momentum states (or, in the normalizable case, squeezed vacua), \(n-k\) modes in (normalizable) GKP states, and applying a Gaussian circuit consisting of two-body \(e^{i V_{jk} \hat{x}_j \hat{x}_k }\) for some angles \(V_{jk}\).'
+    - code_id: oscillator_stabilizer
+      detail: 'GKP CV-cluster-state codewords are joint eigenstates of continuous displacements from the momentum-state modes and of discrete GKP displacements from the GKP modes.'
     - code_id: qudits_into_oscillators
   cousins:
     - code_id: cv_cluster_state
@@ -48,12 +48,16 @@ relations:
       detail: 'GKP CV-cluster-state codes reduce to cluster-state codes concatenated with single-mode GKP codes \cite{arxiv:1712.00294} when all physical modes are initialized in GKP states.'
     - code_id: gkp_concatenated
       detail: 'GKP CV-cluster-state codes reduce to cluster-state codes concatenated with single-mode GKP codes \cite{arxiv:1712.00294} when all physical modes are initialized in GKP states. Analog QEC with GKP codes concatenated with surface-code and 3D-cluster-state fault-tolerant schemes can reach a threshold displacement standard deviation of about \(0.607\) for ideal syndrome measurements and reduce the squeezing required for topologically protected MBQC to \(9.8\) dB \cite{arxiv:1712.00294}.'
+    - code_id: gkp-stabilizer
+      detail: 'GKP CV-cluster-state codes and oscillator-into-oscillator GKP codes are both prepared by a Gaussian circuit acting on \(n-k\) modes in GKP states and \(k\) further modes. For GKP CV-cluster-state codes, the further modes are in momentum states and the circuit consists of two-body gates \(e^{i V_{jk} \hat{x}_j \hat{x}_k}\), while for oscillator-into-oscillator GKP codes they carry the logical information.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert
