@@ -12,7 +12,7 @@ introduced: '\cite{arxiv:cond-mat/0607736}'
 # https://commons.wikimedia.org/wiki/Category:Uniform_tilings_of_Euclidean_3-space
 
 description: |
-  Color code defined on a four-valent, four-colorable 3-colex in a 3-manifold.
+  Color code defined on a four-valent, four-colorable 3-colex tiling a region of 3D Euclidean space, possibly with boundaries or periodic boundary conditions.
   In the original colex realization, qubits sit on vertices, \(X\)-type stabilizers are attached to 3-cells, and \(Z\)-type stabilizers are attached to faces \cite{arxiv:cond-mat/0607736}.
 
   For a closed 3-manifold, the code encodes \(k=3h_1\) logical qubits, where \(h_1\) is the first Betti number over \(\mathbb{Z}_2\) \cite{arxiv:cond-mat/0607736}.
@@ -33,7 +33,7 @@ features:
   transversal_gates:
     - 'Transversal action of \(T\) gates on color codes on general 3-manifolds realizes a \(CCZ\) gate on three logical qubits and is related to a topological invariant that is called the triple intersection number; this gate is related to the fact that this code admits a cup product structure \cite{arxiv:2310.16982}.'
     - 'Transversal \(S\) gate on color codes on general 3-manifolds corresponds to a higher-form symmetry \cite{arxiv:2310.16982}.'
-    - 'Families of 3D color codes on quasi-hyperbolic, fibre-bundle, and Torelli mapping-torus 3-manifolds support collective logical \(CCZ\) gates via transversal \(T\) and individually addressable, parallelizable logical \(CZ\) gates via transversal \(S\) on codimension-1 submanifolds. Their rate-distance scalings are \(O(1/\log n)\) with \(d=O(\log n)\), \(O(1/\log^{1/2} n)\) with \(d=\Omega(\log^{1/2} n)\), and \(O(1)\), respectively \cite{arxiv:2310.16982}.'
+    - 'Families of \hyperref[code:quasi_hyperbolic_color]{color codes on quasi-hyperbolic, fibre-bundle, and Torelli mapping-torus 3-manifolds} support collective logical \(CCZ\) gates via transversal \(T\) and individually addressable, parallelizable logical \(CZ\) gates via transversal \(S\) on codimension-1 submanifolds. Their rate-distance scalings are \(O(1/\log n)\) with \(d=O(\log n)\), \(O(1/\log^{1/2} n)\) with \(d=\Omega(\log^{1/2} n)\), and \(O(1)\), respectively \cite{arxiv:2310.16982}.'
 
   general_gates:
     - 'Universal fault-tolerant computation using transversal gates and lattice surgery \cite{arxiv:2310.16982}.'
@@ -59,16 +59,16 @@ relations:
     - code_id: qudit_color
       detail: 'Modular-qudit 3D color codes reduce to 3D color codes for \(q=2\).'
     - code_id: topological_abelian
+      detail: 'The 3D color code realizes Abelian topological order, with point-like color charges and loop-like color fluxes that braid with \(\pm 1\) phases \cite{arxiv:cond-mat/0607736}.'
+    - code_id: quantum_triple
+      detail: 'On closed 3-manifolds, the 3D color code realizes the quantum-triple topological order of \(G=\mathbb{Z}_2^3\), since it is equivalent to three decoupled copies of the \hyperref[code:3d_surface]{3D surface code} via a local constant-depth \hyperref[topic:clifford]{Clifford circuit} \cite{arxiv:1007.4601,arxiv:1503.02065,arxiv:1804.00866}.'
+    - code_id: qldpc
+      detail: 'On a 3D lattice, the 3D color code has cell and face stabilizer generators of bounded weight, and each qubit lies in at most four 3-cells and six faces \cite{arxiv:cond-mat/0607736}.'
   cousins:
     - code_id: 3d_surface
-      detail: 'On closed 3-manifolds, the 3D color code is equivalent to multiple decoupled copies of the 3D surface code via a local constant-depth \hyperref[topic:clifford]{Clifford circuit} \cite{arxiv:1007.4601,arxiv:1503.02065,arxiv:1804.00866}.
-        This process can be viewed as an ungauging \cite{arxiv:1202.3120,arxiv:1407.1025,arxiv:1603.04442,arxiv:1603.05182,arxiv:1605.01640,arxiv:1805.01836,arxiv:1806.08679,arXiv:2108.11402,arxiv:2310.16032,arxiv:2410.02213} of certain symmetries.
-        This mapping can also be done via code concatenation \cite{arxiv:1801.04255}.
-        In contrast to the 3D surface/toric code, the original colex Hamiltonian can be viewed as both a string-net condensate and a membrane-net condensate \cite{arxiv:cond-mat/0607736}.'
+      detail: 'On closed 3-manifolds, the 3D color code is equivalent to multiple decoupled copies of the 3D surface code via a local constant-depth \hyperref[topic:clifford]{Clifford circuit} \cite{arxiv:1007.4601,arxiv:1503.02065,arxiv:1804.00866}. This process can be viewed as an ungauging \cite{arxiv:1202.3120,arxiv:1407.1025,arxiv:1603.04442,arxiv:1603.05182,arxiv:1605.01640,arxiv:1805.01836,arxiv:1806.08679,arXiv:2108.11402,arxiv:2310.16032,arxiv:2410.02213} of certain symmetries. This mapping can also be done via code concatenation \cite{arxiv:1801.04255}. In contrast to the 3D surface/toric code, the original colex Hamiltonian can be viewed as both a string-net condensate and a membrane-net condensate \cite{arxiv:cond-mat/0607736}.'
     - code_id: qubit_concatenated
-      detail: 'On closed 3-manifolds, the 3D color code is equivalent to multiple decoupled copies of the 3D surface code via a local constant-depth \hyperref[topic:clifford]{Clifford circuit} \cite{arxiv:1007.4601,arxiv:1503.02065,arxiv:1804.00866}.
-        This process can be viewed as an ungauging \cite{arxiv:1202.3120,arxiv:1407.1025,arxiv:1603.04442,arxiv:1603.05182,arxiv:1605.01640,arxiv:1805.01836,arxiv:1806.08679,arXiv:2108.11402,arxiv:2310.16032,arxiv:2410.02213} of certain symmetries.
-        This mapping can also be done via code concatenation \cite{arxiv:1801.04255}.'
+      detail: 'A stack of three \hyperref[code:3d_surface]{3D surface codes} can be converted into a single 3D color code via code concatenation \cite{arxiv:1801.04255}.'
     - code_id: xs_stabilizer
       detail: 'Conjugating the \(X\)-type cell stabilizers of a 3D color code by a logical gate made of \(T\) and \(T^\dagger\) gates yields non-Pauli XS operators. With the \(Z\)-type face stabilizers, these \(XS^{\dagger}\) and \(XS\) strings have exactly the codespace as joint \(+1\) eigenspace, as for the \([[15,1,3]]\) code \cite[Sec. 2.2]{arxiv:1404.5327}.'
     - code_id: spt
@@ -79,6 +79,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-12-09'
     - user_id: VictorVAlbert
