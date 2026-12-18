@@ -12,7 +12,8 @@ short_name: 'FQRS'
 introduced: '\cite{arxiv:2212.09935}'
 
 description: |
-  CSS code on \(q^m\)-dimensional Galois-qudits that is constructed from folded RS (FRS) codes (i.e., an RS code whose coordinates have been grouped together) via the Galois-qudit CSS construction.
+  Galois-qudit stabilizer code on \(q^m\)-dimensional qudits that is constructed from folded RS (FRS) codes (i.e., an RS code whose coordinates have been grouped together) via a CSS construction.
+  Its stabilizer group is \(\mathbb{F}_q\)-linear but generally not \(\mathbb{F}_{q^m}\)-linear \cite[Sec. 3]{arxiv:2212.09935}.
   This code is used to construct Singleton-bound approaching approximate quantum codes.
 
   More technically, an \(m\)-folded quantum RS code is a member of the \([[n/m, R \cdot n/m, d/m]]_{q^m}\) CSS code family for any \(0<R<1\).
@@ -29,19 +30,25 @@ features:
 
 relations:
   parents:
-    - code_id: galois_css
-      detail: 'Folding a quantum polynomial code on \(q\)-dimensional Galois qudits yields an FQRS code on \(q^m\)-dimensional Galois qudits.'
+    - code_id: galois_stabilizer
+      detail: 'FQRS codes are Galois-qudit stabilizer codes on \(q^m\)-dimensional qudits whose stabilizer groups are \(\mathbb{F}_q\)-linear but generally not \(\mathbb{F}_{q^m}\)-linear.'
+    - code_id: css
+      detail: 'FQRS codes are CSS codes because folding keeps the \(X\)-type and \(Z\)-type stabilizer generators of the underlying Galois-qudit RS code separate, and their stabilizer groups are \(\mathbb{F}_q\)-linear.'
   cousins:
     - code_id: folded_reed_solomon
-      detail: 'Folded quantum RS codes are quantum analogues of folded RS codes.'
+      detail: 'FQRS codes are constructed from FRS codes via a CSS construction that yields \(\mathbb{F}_q\)-linear stabilizer groups on \(q^m\)-dimensional Galois qudits \cite{arxiv:2212.09935}.'
     - code_id: generalized_reed_solomon
-      detail: 'A folded quantum generalized RS (GRS) code can be constructed in similar fashion from GRS codes as FQRS codes are constructed from FRS codes \cite[Sec. 3]{arxiv:2212.09935}.'
+      detail: 'A folded quantum generalized RS (GRS) code, whose stabilizer group is \(\mathbb{F}_q\)-linear, can be constructed in similar fashion from GRS codes as FQRS codes are constructed from FRS codes \cite[Sec. 3]{arxiv:2212.09935}.'
+    - code_id: galois_css
+      detail: 'FQRS codes are obtained by folding Galois-qudit CSS codes built from RS codes, which are \(\mathbb{F}_q\)-linear true stabilizer codes on \(q\)-dimensional qudits, and reduce to such codes for \(m=1\).'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

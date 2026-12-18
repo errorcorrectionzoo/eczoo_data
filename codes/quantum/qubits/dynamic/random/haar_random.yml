@@ -28,10 +28,11 @@ features:
 relations:
   parents:
     - code_id: qubits_into_qubits
-    - code_id: random_circuit
+    - code_id: quantum_random
+      detail: 'Haar-random qubit codes are random codes whose encoding isometry is drawn from the Haar measure, for example by QR decomposition of a Gaussian random matrix \cite{doi:10.1137/0717034}.'
   cousins:
     - code_id: local_haar_random
-      detail: 'Approximating the random projections through \(t\)-designs is necessary in order to make the Haar-random qubit protocol practical. Replacing with random \hyperref[topic:clifford]{Clifford gates} is especially convenient since the \hyperref[topic:clifford]{Clifford group} forms a unitary 2-design and produces stabilizer codes.'
+      detail: 'Local Haar-random circuits of polynomial depth form approximate unitary designs and so approximate the Haar-random encodings of Haar-random qubit codes \cite{arxiv:1208.0692}.'
     - code_id: clifford_group
       detail: 'Approximating the random projections through \(t\)-designs is necessary in order to make the Haar-random qubit protocol practical. Replacing with random \hyperref[topic:clifford]{Clifford gates} is especially convenient since the \hyperref[topic:clifford]{Clifford group} forms a unitary 2-design and produces stabilizer codes.'
 
@@ -40,6 +41,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

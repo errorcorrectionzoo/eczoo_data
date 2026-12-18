@@ -10,7 +10,7 @@ logical: qubits
 name: 'Tensor-product HDX code'
 introduced: '\cite{arxiv:2008.09495}'
 
-description: 'A code constructed in a similar way as the HDX code, but utilizing iterated homological products of \textit{multiple} Ramanujan complexes and then applying distance balancing.
+description: 'A code constructed by taking iterated homological products of one or more Ramanujan complexes and then applying distance balancing, generalizing the single-complex \hyperref[code:ramanujan_tensor_product]{HDX code}.
   For any fixed tensor-power parameter \(c\), these yield explicit QLDPC codes with distance scaling as \(\sqrt{n}\log^{c} n\), improving on the original HDX construction by replacing a single logarithmic enhancement with arbitrarily high fixed polylogarithmic enhancement.
   The utility of such tensor products comes from the fact that one of the Ramanujan complexes is a \textit{collective cosystolic expander} as opposed to just a cosystolic expander.'
 
@@ -20,12 +20,18 @@ relations:
   parents:
     - code_id: multisector_hypergraph
       detail: 'Tensor-product HDX codes result from iterated homological products of length-two chain complexes (i.e., quantum codes) based on Ramanujan complexes \cite{arxiv:2103.06309}.'
+    - code_id: distance_balanced
+      detail: 'Tensor-product HDX codes are obtained by applying distance balancing to the quantum code of an iterated homological product of Ramanujan complexes \cite{arxiv:2008.09495}.'
+    - code_id: qldpc
+      detail: 'For any fixed tensor-power parameter, tensor-product HDX codes are explicit QLDPC codes built from bounded-degree Ramanujan complexes.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

@@ -11,7 +11,7 @@ name: 'Matrix-model code'
 introduced: '\cite{arxiv:2008.12869,arxiv:2211.08448}'
 
 description: |
-  Multimode Fock-state bosonic approximate code derived from a matrix model, i.e., a bosonic theory with a large non-Abelian gauge group.
+  Multimode bosonic approximate code derived from a matrix model, i.e., a bosonic theory with a large non-Abelian gauge group.
   The model's degrees of freedom are matrix-valued bosons \(a\), each consisting of \(N^2\) harmonic oscillator modes and subject to an \(SU(N)\) gauge symmetry.
 
   A simple matrix-model code \cite{arxiv:2211.08448} consists of two spatially separated bosons with codewords
@@ -30,21 +30,27 @@ protection: |
 
 relations:
   parents:
-    - code_id: fock_state
-      detail: 'Matrix-model logical states lie in a low-energy Fock-state subspace.'
+    - code_id: qudits_into_oscillators
+      detail: 'Matrix-model codes encode a finite-dimensional logical space into the oscillator modes of matrix-valued bosons.'
     - code_id: hamiltonian
       detail: 'Matrix-model codewords for simple codes are eigenstates of a matrix-model Hamiltonian.'
     - code_id: holographic
       detail: 'Matrix-model codes are motivated by the AdS/CFT correspondence because it is manifest in continuous non-Abelian gauge theories with large gauge groups \cite{arxiv:2211.08448}.'
+    - code_id: approximate_qecc
+      detail: 'Matrix-model codes satisfy the approximate error-correction conditions, with logical errors from gauge-invariant physical errors suppressed polynomially in \(N\) \cite{arxiv:2211.08448}.'
   cousins:
     - code_id: self_correct
       detail: 'Matrix-model codes are similar to self-correcting memories in the sense that memory time becomes infinite in the thermodynamic limit, but with corrections being polynomial in \(N\).'
+    - code_id: fock_state
+      detail: 'Matrix-model logical states lie in a low-energy Fock-state subspace, but the code protects against gauge-invariant errors rather than \hyperref[topic:ad]{AD} noise.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert
