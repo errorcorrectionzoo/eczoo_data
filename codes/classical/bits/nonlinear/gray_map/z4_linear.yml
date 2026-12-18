@@ -20,6 +20,7 @@ description: |
 
   An even-length binary code is \(\mathbb{Z}_4\)-linear if and only if its coordinates can be arranged so that \(u+v+(u+\sigma(u))*(v+\sigma(v))\) is a codeword for all codewords \(u,v\) \cite[Thm. 4]{arxiv:math/0207208}.
   Here, \(\sigma\) swaps the left and right halves of a vector, and \(*\) denotes the componentwise product.
+  The Gray image of a linear code \(C\) over \(\mathbb{Z}_4\) is linear if and only if \(2(u*v)\in C\) for all \(u,v\in C\) \cite[Thm. 5]{arxiv:math/0207208}\cite[Sec. 6.3]{preset:HKSrings}\cite[Thm. 12.2.3]{doi:10.1017/CBO9780511807077}.
 
 features:
   decoders:
@@ -31,11 +32,11 @@ relations:
       detail: '\(\mathbb{Z}_4\)-linear binary codes are propelinear \cite{doi:10.1109/18.556115}\cite[Thm. 3]{arxiv:0907.5287}. Adding a quaternary codeword \(c\) acts on Gray images as a Hamming isometry \cite[Eq. (28)]{arxiv:math/0207208}. This isometry swaps the two bits of each coordinate at which \(c\) is odd and then adds the Gray image of \(c\). The code is the orbit of the zero word under the group of these isometries.'
   cousins:
     - code_id: quaternary_over_z4
-      detail: '\(\mathbb{Z}_4\)-linear binary codes are the images of linear codes over \(\mathbb{Z}_4\) under the \term{Gray map}, up to a coordinate permutation \cite[Sec. 2.4]{arxiv:math/0207208}.'
+      detail: '\(\mathbb{Z}_4\)-linear binary codes are the images of linear codes over \(\mathbb{Z}_4\) under the \term{Gray map}, up to a coordinate permutation \cite[Sec. 2.4]{arxiv:math/0207208}. The Gray image of a linear code over \(\mathbb{Z}_4\) of length \(n\) and type \(4^{k_1}2^{k_2}\) has length \(2n\) and \(2^{2k_1+k_2}\) codewords \cite[Sec. 6.3]{preset:HKSrings}.'
     - code_id: gray
       detail: 'The \term{Gray map} is an isometry from Lee to Hamming distance \cite[Thm. 1]{arxiv:math/0207208}. The minimum distance of a \(\mathbb{Z}_4\)-linear binary code therefore equals the minimum Lee distance of its quaternary preimage.'
     - code_id: reed_muller
-      detail: 'The RM code RM\((r,m)\) is \(\mathbb{Z}_4\)-linear for \(r\in\{0,1,2,m-1,m\}\), being the Gray image of the quaternary code \hyperref[code:zrm]{ZRM}\((r,m-1)\) \cite[Thm. 7]{arxiv:math/0207208}.'
+      detail: 'The RM code RM\((r,m)\) is \(\mathbb{Z}_4\)-linear for \(r\in\{0,1,2,m-1,m\}\), being the Gray image of the quaternary code \hyperref[code:zrm]{ZRM}\((r,m-1)\) \cite[Thm. 7]{arxiv:math/0207208}. RM codes of order \(3\leq r\leq m-2\) are not \(\mathbb{Z}_4\)-linear \cite{doi:10.1109/18.661524}\cite[Sec. 1]{arxiv:math/0512051}.'
 
 
 # Begin Entry Meta Information
