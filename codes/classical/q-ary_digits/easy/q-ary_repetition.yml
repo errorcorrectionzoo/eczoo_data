@@ -21,23 +21,31 @@ features:
 
 relations:
   parents:
-    - code_id: extended_reed_solomon
-      detail: '\(q\)-ary repetition codes can be thought of as extended RS codes \cite{preset:Schurer15}. GRM\(_q(0,m)\) codes are evaluations of all zero-degree polynomials on \(\mathbb{F}_q^m\), which are just the \(q\) constant polynomials, so \(q\)-ary repetition codes are GRM\(_q(0,m)\) codes.'
-    - code_id: reed_solomon
-      detail: '\(q\)-ary repetition codes can be thought of as RS codes \cite{preset:Schurer15}.'
+    - code_id: mds
+      detail: 'The \([n,1,n]_q\) repetition code saturates the Singleton bound for every length \(n\) and is therefore a trivial MDS code.'
     - code_id: q-ary_cyclic
       detail: 'The \(q\)-ary repetition code is cyclic with generator polynomial \(1+x+\cdots+x^{n-1}\).'
     - code_id: delsarte_optimal_q-ary
       detail: 'The \(q\)-ary repetition code is a \(q\)-ary sharp configuration \cite[Table 12.1]{preset:HKSbounds}.'
+    - code_id: q-ary_ldpc
+      detail: 'The \(q\)-ary repetition code is cut out by the checks \(x_i=x_{i+1}\), giving a parity-check matrix with at most two nonzero entries in each row and column.'
   cousins:
     - code_id: locally_recoverable
       detail: 'The \(q\)-ary repetition code is an LRC with \(r=2\) \cite{arxiv:2311.08653}.'
+    - code_id: extended_reed_solomon
+      detail: '\(q\)-ary repetition codes of length at most \(q+1\) are one-dimensional extended RS codes \cite{preset:Schurer15}.'
+    - code_id: reed_solomon
+      detail: '\(q\)-ary repetition codes of length \(n\leq q\) are one-dimensional RS codes obtained by evaluating constant polynomials at \(n\) distinct points \cite{preset:Schurer15}.'
+    - code_id: generalized_reed_muller
+      detail: 'GRM\(_q(0,m)\) codes evaluate constant polynomials on \(\mathbb{F}_q^m\) and are therefore \(q\)-ary repetition codes of length \(q^m\).'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

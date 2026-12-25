@@ -12,7 +12,7 @@ short_name: 'PRM'
 introduced: '\cite{doi:10.1016/0012-365X(90)90155-B,doi:10.1109/18.104317}'
 
 description: |
-  Evaluation code obtained by evaluating homogeneous polynomials on the points of the projective space \(PG(m,q)\), equivalently on representatives of the nonzero vectors in \(\mathbb{F}_q^{m+1}\) whose leftmost nonzero coordinate is one.
+  Evaluation code obtained by evaluating homogeneous polynomials of degree \(r\geq 1\) on the points of the projective space \(PG(m,q)\), equivalently on representatives of the nonzero vectors in \(\mathbb{F}_q^{m+1}\) whose leftmost nonzero coordinate is one.
 
   PRM codes include the codes PRM\(_q(r,m)\) for \(r<q\), which are injective evaluation codes with parameters \cite{doi:10.1515/9783110811056.77}
   \begin{align}
@@ -26,10 +26,12 @@ description: |
 relations:
   parents:
     - code_id: generalized_reed_muller
-      detail: 'Nonzero codewords of minimum weight of a \(r\)th-order \(q\)-ary projective RM code correspond to algebraic hypersurfaces of degree \(r\) having the largest number of points in the projective space \(PG(m,q)\) \cite[Thm. 14.3.3]{preset:HKSprojective}.'
-  cousins:
+      detail: 'PRM codes are the GRM codes on projective space, evaluating homogeneous polynomials of degree \(r\) at representatives of the points of \(PG(m,q)\).'
+    - code_id: constacyclic
+      detail: 'Taking the powers \(\gamma^i\) of a primitive element of \(\mathbb{F}_{q^{m+1}}\) as point representatives makes PRM codes of order \(r\) constacyclic with constant \(\gamma^{-rn}\), where \(n\) is the length.'
     - code_id: projective
-      detail: 'Nonzero codewords of minimum weight of a \(r\)th-order \(q\)-ary projective RM code correspond to algebraic hypersurfaces of degree \(r\) having the largest number of points in the projective space \(PG(m,q)\) \cite[Thm. 14.3.3]{preset:HKSprojective}.'
+      detail: 'Columns of a PRM generator matrix are Veronese images of distinct points of \(PG(m,q)\), so no two are proportional and PRM codes are projective. Nonzero codewords of minimum weight of a \(r\)th-order \(q\)-ary projective RM code correspond to algebraic hypersurfaces of degree \(r\) having the largest number of points in the projective space \(PG(m,q)\) \cite[Thm. 14.3.3]{preset:HKSprojective}.'
+  cousins:
     - code_id: griesmer
       detail: 'PRM codes for \(r=1\) attain the Griesmer bound for all \(m\) \cite{arxiv:0802.2349}.'
 
@@ -38,6 +40,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-12-09'
     - user_id: VictorVAlbert

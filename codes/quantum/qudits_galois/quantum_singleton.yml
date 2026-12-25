@@ -1,0 +1,57 @@
+#######################################################
+## This is a code entry in the error correction zoo. ##
+##       https://github.com/errorcorrectionzoo       ##
+#######################################################
+
+code_id: quantum_singleton
+physical: galois
+logical: galois
+
+name: 'Singleton-bound approaching AQECC'
+introduced: '\cite{arxiv:2212.09935}'
+
+description: |
+  A member of an approximate quantum code family of rate \(R\) that can tolerate adversarial errors nearly saturating the quantum Singleton bound of \((1-R)/2\).
+  The formulation of such codes relies on a notion of \textit{quantum list decoding} \cite{arxiv:quant-ph/0605086,arxiv:2212.09935}.
+
+  Using the concatenation convention of the Zoo, one construction first builds constant-alphabet quantum list-decodable CSS codes from folded quantum Reed-Solomon inner codes, random CSS outer codes, and quantum Alon-Edmonds-Luby distance amplification/alphabet reduction, and then compiles them into AQECCs using purity-testing codes and robust secret sharing \cite{arxiv:2212.09935}.
+  The resulting codes are efficiently encodable and decodable, and descriptions of the codes can be sampled by an efficient randomized algorithm with \(2^{-\Omega(n)}\) failure probability.
+
+protection: For any \(\gamma>0\) and rate \(0<R<1\), these approximate quantum \([[n,R \cdot n]]_q\) codes have constant Galois-qudit dimension \(q=2^{O(1/\gamma^5)}\) and correct errors acting on \((1-R-\gamma) \cdot n/2\) registers, up to a recovery error of \(2^{-\Omega(n)}\) \cite{arxiv:2212.09935}.
+
+features:
+  rate: 'For any target rate \(R\in(0,1)\), codes can tolerate adversarial errors on nearly a \((1-R)/2\) fraction of registers while keeping constant alphabet size \cite{arxiv:2212.09935}.'
+  encoders:
+    - 'Efficient encoding.'
+  decoders:
+    - 'Efficient decoder based on quantum list decoding together with purity-testing and robust-secret-sharing post-processing \cite{arxiv:2212.09935}.'
+
+
+relations:
+  parents:
+    - code_id: galois_into_galois
+    - code_id: approximate_qecc
+  cousins:
+    - code_id: quantum_mds
+      detail: 'Singleton-bound approaching AQECCs asymptotically approach the quantum Singleton bound, rather than exactly saturating it at finite blocklength.'
+    - code_id: galois_fqrs
+      detail: 'Singleton-bound approaching AQECCs are built using folded quantum Reed-Solomon (FQRS) codes \cite{arxiv:2212.09935}.'
+    - code_id: quantum_secret_sharing
+      detail: 'Quantum secret-sharing codes have asymptotically decaying rate and require qudit dimension to increase exponentially with \(n\), while Singleton-bound approaching AQECCs have constant rate and qudit dimension.'
+    - code_id: galois_css
+      detail: 'Singleton-bound approaching AQECCs are compiled from list-decodable Galois-qudit CSS codes using purity-testing codes and robust secret sharing \cite{arxiv:2212.09935}.'
+
+# Begin Entry Meta Information
+_meta:
+  # Change log - most recent first
+  changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
+    - user_id: VictorVAlbert
+      date: '2026-08-24'
+    - user_id: VictorVAlbert
+      date: '2026-06-08'
+    - user_id: VictorVAlbert
+      date: '2023-01-08'
+    - user_id: SamGunn
+      date: '2022-01-08'

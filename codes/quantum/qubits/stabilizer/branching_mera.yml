@@ -1,0 +1,50 @@
+#######################################################
+## This is a code entry in the error correction zoo. ##
+##       https://github.com/errorcorrectionzoo       ##
+#######################################################
+
+code_id: branching_mera
+physical: qubits
+logical: qubits
+
+name: 'Branching MERA code'
+introduced: '\cite{arxiv:1312.4575,arxiv:1312.4578,doi:10.1109/ISIT.2014.6874999}'
+
+description: |
+  Qubit CSS code whose encoding circuit is a branching MERA \cite{arxiv:1205.0639,arxiv:1210.1895} tensor network of CNOT gates.
+  These codes extend quantum polar codes by reinstating the disentanglers omitted in the branching-tree tensor-network construction \cite{arxiv:1312.4578}.
+
+protection: 'Numerical evidence indicates that channel polarization rapidly suppresses channels that are bad in both quadratures, allowing good performance without entanglement assistance \cite{arxiv:1312.4578}.'
+
+features:
+  rate: 'Numerics on depolarizing and erasure channels indicate low block-error rates at rates approaching coherent information, with better finite-size behavior than quantum polar codes \cite{arxiv:1312.4578}.'
+  encoders:
+    - 'Encoding uses a reversed branching-MERA CNOT circuit, with non-data inputs frozen to either \(|0\rangle\) or \(|+\rangle\) according to channel selection \cite{arxiv:1312.4578}.'
+  decoders:
+    - 'Decoding can be formulated as tensor-network contraction and supports successive-cancellation-style decoding inherited from branching-MERA constructions \cite{arxiv:1312.4575,arxiv:1312.4578}.'
+    - 'A symmetric decoder that jointly uses \(x\)- and \(z\)-error information remains efficiently contractible and improves finite-size performance over standard quantum polar decoding \cite{arxiv:1312.4578}.'
+
+
+relations:
+  parents:
+    - code_id: qubit_css
+      detail: 'Branching MERA codes are qubit CSS codes because their encoding circuit consists of CNOT gates acting on data qubits and on inputs frozen to \(|0\rangle\) or \(|+\rangle\) \cite{arxiv:1312.4578}.'
+  cousins:
+    - code_id: polar
+      detail: 'Classical versions of branching MERA codes can be thought of as extensions of polar codes \cite{arxiv:1312.4575,doi:10.1109/ISIT.2014.6874999}.'
+    - code_id: quantum_lego
+      detail: 'Encoders for branching MERA codes are related to branching MERA tensor networks \cite{arxiv:1312.4575,arxiv:1312.4578}.'
+
+
+# Begin Entry Meta Information
+_meta:
+  # Change log - most recent first
+  changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
+    - user_id: VictorVAlbert
+      date: '2026-11-14'
+    - user_id: VictorVAlbert
+      date: '2026-06-08'
+    - user_id: VictorVAlbert
+      date: '2024-07-10'

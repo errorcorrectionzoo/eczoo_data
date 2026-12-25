@@ -10,11 +10,16 @@ logical: q-ary_digits
 name: 'Extended GRS code'
 
 description: |
-  A GRS code extended by one extra coordinate to form an \([n+1,k,n-k+2]_q\) MDS code. In projective language, this corresponds to adding one more evaluation point, often interpreted as the point at infinity; in suitable equivalent descriptions, one may instead use an affine point such as \(0\). The case when \(n=q-1\), multipliers \(v_i=1\), and \(\alpha_i\) are \(i-1\)st powers of a primitive \(n\)th root of unity is an \textit{extended narrow-sense RS code}.
+  A GRS code extended by one or more extra coordinates, most commonly by one coordinate to form an \([n+1,k,n-k+2]_q\) MDS code. In projective language, this corresponds to adding one more evaluation point, often interpreted as the point at infinity; in suitable equivalent descriptions, one may instead use an affine point such as \(0\). The case when \(n=q-1\), multipliers \(v_i=1\), and \(\alpha_i\) are \(i-1\)st powers of a primitive \(n\)th root of unity is an \textit{extended narrow-sense RS code}.
 
   An \([q-1,k,q-k]_q\) narrow-sense RS code can be extended twice by adding two evaluation points (of which one can be zero) to yield a \([q+1,k,q-k+2]_q\) \textit{doubly extended narrow-sense RS code} \cite[Rem. 15.3.21]{preset:HKSag}.
   The two extra columns sometimes correspond to evaluating at zero and infinity if one switches to projective coordinates, in which case the doubly extended GRS code is a projective-line evaluation code.
-  There also exist \textit{triply extended RS codes} with parameters \([q+2,3,q]_q\) or \([q+2,q-1,4]_q\) for even \(q\) \cite{doi:10.1201/9781315371993}\cite[Ch. 11, Thm. 10]{preset:MacSlo}.
+
+  For \(k=3\), a generator matrix of the doubly extended RS code has the columns \((1,\alpha,\alpha^2)^T\) for all \(\alpha\in\mathbb{F}_q\) and \((0,0,1)^T\) \cite[pg. 291]{doi:10.1201/9781315371993}.
+  These columns are the \(q+1\) points of the conic \(x_1x_3=x_2^2\) in the projective plane \(PG(2,q)\) \cite[pg. 331]{preset:MacSlo}.
+  For even \(q\), the tangent lines of this conic meet in a single point, its \textit{nucleus} \((0,1,0)^T\) \cite[pgs. 292 and 329]{doi:10.1201/9781315371993}.
+  Adding the nucleus as a column yields a \([q+2,3,q]_q\) \textit{triply extended RS code}, whose \(q+2\) columns form a hyperoval, a set of points with no three collinear \cite[Ch. 11, Thm. 10]{preset:MacSlo}\cite[Prop. 17.5]{doi:10.1201/9781315371993}.
+  The same matrix is a parity-check matrix of the dual \([q+2,q-1,4]_q\) triply extended RS code \cite[Ch. 11, Thm. 10]{preset:MacSlo}.
 
   Their automorphism groups have been identified \cite{doi:10.1016/0097-3165(87)90060-4}.
 
@@ -23,21 +28,29 @@ notes:
 
 relations:
   parents:
-    - code_id: generalized_reed_muller
-      detail: 'GRM codes for univariate polynomials (\(m=1\)) reduce to extended RS codes \cite{arxiv:0802.2349}.'
     - code_id: mds
       detail: 'A GRS code can be extended to an MDS code \cite[Thm. 5.3.4]{doi:10.1017/CBO9780511807077}. Extended and doubly extended narrow-sense RS codes are MDS \cite[Thms. 5.3.2 and 5.3.4]{doi:10.1017/CBO9780511807077}, and there is an equivalence between the two for odd prime \(q\) \cite{doi:10.4171/JEMS/316}.'
+    - code_id: evaluation_varieties
+      detail: 'Singly and doubly extended GRS codes are evaluation codes on the projective line \cite[Thm. 15.3.24 and Rem. 15.3.21]{preset:HKSag}. Triply extended RS codes evaluate linear forms at the points of an arc in projective space \cite[Sec. 11.6]{preset:MacSlo}.'
   cousins:
+    - code_id: evaluation
+      detail: 'Singly and doubly extended GRS codes are evaluation AG codes on the projective line \cite[Thm. 15.3.24 and Rem. 15.3.21]{preset:HKSag}. For even \(q\geq 16\), the triply extended \([q+2,q-1,4]_q\) RS codes are not evaluation AG codes.'
     - code_id: generalized_reed_solomon
       detail: 'Extended GRS codes can be thought of as GRS codes that include an evaluation point of zero.'
     - code_id: hyperoval
-      detail: 'Columns of parity-check matrices of triply extended RS codes consist of points of a hyperoval \cite[Prop. 17.5]{doi:10.1201/9781315371993}.'
+      detail: 'The columns of a generator matrix of a \([q+2,3,q]_q\) triply extended RS code, a conic together with its nucleus, form a hyperoval \cite[pg. 331]{preset:MacSlo}\cite[Prop. 17.5]{doi:10.1201/9781315371993}. The same matrix is a parity-check matrix of the dual \([q+2,q-1,4]_q\) triply extended RS code \cite[Ch. 11, Thm. 10]{preset:MacSlo}.'
+    - code_id: generalized_reed_muller
+      detail: 'Affine GRM codes with \(m=1\) are extended narrow-sense RS codes of length \(q\) \cite{arxiv:0802.2349}, and \hyperref[code:projective_reed_muller]{projective RM codes} with \(m=1\) are doubly extended RS codes.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-18'
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-11-08'
     - user_id: VictorVAlbert

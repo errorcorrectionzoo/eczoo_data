@@ -1,0 +1,46 @@
+#######################################################
+## This is a code entry in the error correction zoo. ##
+##       https://github.com/errorcorrectionzoo       ##
+#######################################################
+
+code_id: z4_linear
+physical: bits
+logical: bits
+
+name: '\(\mathbb{Z}_4\)-linear binary code'
+introduced: '\cite{arxiv:math/0207208}'
+
+description: |
+  Binary code whose coordinates can be arranged so that it is the image of a linear code over \(\mathbb{Z}_4\) under the \term{Gray map} \cite[Sec. 2.4]{arxiv:math/0207208}.
+  Such a code is generally nonlinear but distance invariant, and its minimum distance equals the minimum Lee weight of its quaternary preimage \cite[Sec. 2.4 and Thms. 1 and 2]{arxiv:math/0207208}.
+
+  Examples include DG codes, among them the Kerdock and NR codes, and RM\((r,m)\) codes for \(r\in\{0,1,2,m-1,m\}\) \cite[Thms. 7, 10, 12, and 24]{arxiv:math/0207208}.
+  The Gray images of a quaternary code and of its dual have weight distributions related by the binary \hyperref[topic:weight-enumerator]{MacWilliams transform} \cite[Thm. 3]{arxiv:math/0207208}.
+  Gray images of the duals of the quaternary codes underlying DG codes therefore have the weight distributions of Hergert codes, including Preparata and Goethals codes \cite[Thms. 14 and 24]{arxiv:math/0207208}.
+
+  An even-length binary code is \(\mathbb{Z}_4\)-linear if and only if its coordinates can be arranged so that \(u+v+(u+\sigma(u))*(v+\sigma(v))\) is a codeword for all codewords \(u,v\) \cite[Thm. 4]{arxiv:math/0207208}.
+  Here, \(\sigma\) swaps the left and right halves of a vector, and \(*\) denotes the componentwise product.
+
+features:
+  decoders:
+    - 'Syndrome decoding in the \(\mathbb{Z}_4\) domain, where the quaternary preimage is linear \cite[Sec. I]{arxiv:math/0207208}\cite{doi:10.1109/18.476333}.'
+
+relations:
+  parents:
+    - code_id: binary_group_orbit
+      detail: '\(\mathbb{Z}_4\)-linear binary codes are propelinear \cite{doi:10.1109/18.556115}\cite[Thm. 3]{arxiv:0907.5287}. Adding a quaternary codeword \(c\) acts on Gray images as a Hamming isometry \cite[Eq. (28)]{arxiv:math/0207208}. This isometry swaps the two bits of each coordinate at which \(c\) is odd and then adds the Gray image of \(c\). The code is the orbit of the zero word under the group of these isometries.'
+  cousins:
+    - code_id: quaternary_over_z4
+      detail: '\(\mathbb{Z}_4\)-linear binary codes are the images of linear codes over \(\mathbb{Z}_4\) under the \term{Gray map}, up to a coordinate permutation \cite[Sec. 2.4]{arxiv:math/0207208}.'
+    - code_id: gray
+      detail: 'The \term{Gray map} is an isometry from Lee to Hamming distance \cite[Thm. 1]{arxiv:math/0207208}. The minimum distance of a \(\mathbb{Z}_4\)-linear binary code therefore equals the minimum Lee distance of its quaternary preimage.'
+    - code_id: reed_muller
+      detail: 'The RM code RM\((r,m)\) is \(\mathbb{Z}_4\)-linear for \(r\in\{0,1,2,m-1,m\}\), being the Gray image of the quaternary code \hyperref[code:zrm]{ZRM}\((r,m-1)\) \cite[Thm. 7]{arxiv:math/0207208}.'
+
+
+# Begin Entry Meta Information
+_meta:
+  # Change log - most recent first
+  changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'

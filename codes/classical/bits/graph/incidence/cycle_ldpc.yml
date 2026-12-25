@@ -1,0 +1,53 @@
+#######################################################
+## This is a code entry in the error correction zoo. ##
+##       https://github.com/errorcorrectionzoo       ##
+#######################################################
+
+code_id: cycle_ldpc
+physical: bits
+logical: bits
+
+name: 'Cycle LDPC code'
+introduced: '\cite{doi:10.1109/TIT.1968.1054190}'
+
+description: |
+  An LDPC code whose parity-check matrix forms the incidence matrix of a graph, i.e., has weight-two columns.
+
+protection: |
+  The minimum distance of a cycle LDPC code is \(d\geq g/2\), where \(g\) is the girth of the code's Tanner graph \cite[Remark 21.2.13]{preset:HKSgraphs}.
+
+features:
+  rate: 'Cycle codes are not asymptotically good \cite{doi:10.1109/ISIT.1994.394711}.'
+  encoders:
+    - 'Linear-time encoder \cite{doi:10.1109/LCOMM.2006.1633326}.'
+
+realizations:
+  - 'Cycle LDPC codes have been proposed to be used for MIMO channels \cite{doi:10.1109/TWC.2008.070057}.'
+
+relations:
+  parents:
+    - code_id: homological_classical
+      detail: 'Cycle LDPC codes are cycle codes of graphs with bounded vertex degrees, so that the incidence matrix serving as the parity-check matrix is sparse.'
+    - code_id: ldpc
+      detail: 'Cycle LDPC codes are LDPC codes whose parity-check columns all have weight two, so that the parity-check matrix is a graph incidence matrix.'
+  cousins:
+    - code_id: qc_ldpc
+      detail: 'Column-weight-two QC-LDPC codes are cycle LDPC codes of graphs with a cyclic symmetry \cite{doi:10.1109/TIT.2004.838370}.'
+    - code_id: regular_ldpc
+      detail: 'Cycle LDPC codes of \(k\)-regular graphs are \((2,k)\)-regular LDPC codes.'
+
+
+# Begin Entry Meta Information
+_meta:
+  # Change log - most recent first
+  changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
+    - user_id: VictorVAlbert
+      date: '2026-06-08'
+    - user_id: FengxingZhu
+      date: '2024-03-16'
+    - user_id: VictorVAlbert
+      date: '2024-03-16'
+    - user_id: VictorVAlbert
+      date: '2023-05-09'

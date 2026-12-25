@@ -10,7 +10,7 @@ logical: reals
 name: '\(E_6\) lattice-shell code'
 
 description: |
-  Spherical code obtained by taking vectors from a fixed shell of the \(E_6\) lattice and normalizing them to lie on the unit sphere.
+  Spherical code whose codewords are the vectors of one or more shells of the \(E_6\) lattice, normalized to lie on the unit sphere.
 
   The minimal shell of the lattice yields the \((6,72,1)\) code, whose codewords form the vertices of the \(1_{22}\) polytope and the rectified Hessian polyhedron.
 
@@ -18,9 +18,11 @@ description: |
 relations:
   parents:
     - code_id: lattice_shell
+    - code_id: spherical_design
+      detail: 'Every nonempty shell of the \(E_6\) lattice forms a spherical 5-design \cite{preset:Venkov01}. Every union of shells is also a spherical 5-design.'
   cousins:
     - code_id: esix
-      detail: 'The \(E_6\) lattice-shell code is obtained from a shell of the \(E_6\) lattice.'
+      detail: 'The \(E_6\) lattice-shell code is obtained from one or more shells of the \(E_6\) lattice.'
     - code_id: delsarte_optimal
       detail: 'The 36 antipodal pairs of the smallest \(E_6\) lattice shell form a sharp configuration in \(\mathbb{R}P^5\) \cite{arxiv:math/0607446}.'
     - code_id: t-designs
@@ -33,6 +35,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

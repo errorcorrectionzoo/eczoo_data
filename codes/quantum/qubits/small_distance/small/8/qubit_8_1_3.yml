@@ -7,33 +7,49 @@ code_id: qubit_8_1_3
 physical: qubits
 logical: qubits
 
-name: '\(((8,2,3))\) Plenio-Vedral-Knight CE code'
+name: '\([[8,1,3]]\) Plenio-Vedral-Knight CE code'
 introduced: '\cite{arxiv:quant-ph/9603022}'
 
 description: |
-  An eight-qubit single-error-correcting code that is the first CE code.
+  An eight-qubit single-error-correcting stabilizer code that is the first CE code.
   Each logical state is a superposition of computational basis states with four excitations.
 
-  Admits codewords of the form
+  Admits codewords of the form \cite[Eqs. (7-8)]{arxiv:quant-ph/9603022}
   \begin{align}
   \begin{split}
-    |\overline{0}\rangle&=(|00001111\rangle+|11101000\rangle−|10010110\rangle−|01110001\rangle\\&+|11010100\rangle+|00110011\rangle+|01001101\rangle+|10101010\rangle)/\sqrt{8}\\
-    |\overline{1}\rangle&=X^{\otimes8}|\overline{0}\rangle~.
+    |\overline{0}\rangle&=(|00001111\rangle+|11101000\rangle-|10010110\rangle-|01110001\rangle\\&+|11010100\rangle+|00110011\rangle+|01001101\rangle+|10101010\rangle)/\sqrt{8}\\
+    |\overline{1}\rangle&=(|11110000\rangle-|00010111\rangle+|01101001\rangle-|10001110\rangle\\&-|00101011\rangle+|11001100\rangle+|10110010\rangle-|01010101\rangle)/\sqrt{8}~.
   \end{split}
   \end{align}
+
+  A stabilizer tableau for the code is
+  \begin{align}
+  \begin{array}{cccccccc}
+    Z & I & I & I & I & I & I & Z \\
+    I & Z & I & I & I & I & Z & I \\
+    I & I & Z & I & I & Z & I & I \\
+    I & I & I & Z & Z & I & I & I \\
+    I & X & I & I & I & Z & X & Z \\
+    X & I & I & X & Y & I & Z & Y \\
+    X & I & X & I & Z & X & I & X
+  \end{array}~,
+  \end{align}
+  which is equivalent to \cite[ID 140]{preset:qiskit}.
 
 
 
 relations:
   parents:
-    - code_id: qubits_into_qubits
+    - code_id: small_distance_qubit_stabilizer
+      detail: 'Both PVK codewords are uniform superpositions over cosets of one three-dimensional binary linear code with quadratic-form signs, so the code is an \([[8,1,3]]\) stabilizer code.'
     - code_id: constant_excitation
-    - code_id: small_distance_quantum
 
 
 # Begin Entry Meta Information
 _meta:
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert
