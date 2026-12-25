@@ -8,7 +8,7 @@ physical: galois
 logical: galois
 
 name: 'Galois-qudit stabilizer code'
-introduced: '\cite{doi:10.1109/18.959288}'
+introduced: '\cite{arxiv:quant-ph/0005008}'
 
 description: |
   An \(((n,K,d))_q\) Galois-qudit code whose logical subspace is the joint eigenspace of commuting Galois-qudit Pauli operators forming the code's stabilizer group \(\mathsf{S}\). Traditionally, the logical subspace is the joint \(+1\) eigenspace, and the stabilizer group does not contain \(e^{i \phi} I\) for any \(\phi \neq 0\). The distance \(d\) is the minimum weight of a Galois-qudit Pauli string that implements a nontrivial logical operation in the code.
@@ -41,7 +41,7 @@ description: |
 
   The sets of \(\mathbb{F}_{q^2}\)-represented vectors for all generators yield a trace-alternating self-orthogonal additive code over \(\mathbb{F}_{q^2}\).
 
-  Recalling that \(q=p^m\), Galois-qudit stabilizer codes can also be treated as prime-qudit stabilizer codes on \(mn\) qudits, giving \(k=nm-r\) \cite{doi:10.1109/18.959288}.
+  Recalling that \(q=p^m\), Galois-qudit stabilizer codes can also be treated as prime-qudit stabilizer codes on \(mn\) qudits, giving \(k=nm-r\) \cite{arxiv:quant-ph/0005008}.
   In principle, Galois-qudit stabilizer states can be expressed in terms of linear and quadratic functions over \(\mathbb{Z}_p^{mn}\) \cite{arxiv:quant-ph/0408190}.
   Such states correspond to the set of states with positive Wigner functions \cite{arxiv:quant-ph/0602001,arxiv:quant-ph/0702004}.
 
@@ -70,7 +70,7 @@ features:
   encoders:
     - 'Encoder with \(O(n^2)\) gates can be determined in classical runtime of \hyperref[topic:asymptotics]{order} \(O(n^3)\) \cite{arxiv:quant-ph/0211014}.'
   general_gates:
-    - 'As opposed to modular qudits for composite \(q\), Galois qudits inherit most of the properties of the prime-qudit Clifford group due to the correspondence between a \(q=p^m\) Galois qudit and \(m\) prime qudits of dimension \(p\) \cite{doi:10.1109/18.959288}.'
+    - 'As opposed to modular qudits for composite \(q\), Galois qudits inherit most of the properties of the prime-qudit Clifford group due to the correspondence between a \(q=p^m\) Galois qudit and \(m\) prime qudits of dimension \(p\) \cite{arxiv:quant-ph/0005008}.'
   decoders:
     - 'Syndrome extraction and computation based on classical additive codes \cite{doi:10.1103/PhysRevA.103.042420}.'
 
@@ -90,11 +90,11 @@ relations:
     - code_id: galois_cws
       detail: 'Galois-qudit CWS codes whose underlying classical code is a linear \(q\)-ary code are Galois-qudit stabilizer codes containing a cluster-state codeword.'
     - code_id: qudit_stabilizer
-      detail: 'Recalling that \(q=p^m\), Galois-qudit stabilizer codes can also be treated as prime-qudit stabilizer codes on \(mn\) qudits, giving \(k=nm-r\) \cite{doi:10.1109/18.959288}. The case \(m=1\) reduces to conventional prime-qudit stabilizer codes on \(n\) qudits. A modular-qudit stabilizer code with composite dimension \(q\) contains a subcode that is isomorphic to a \(p\)-dimensional prime-qudit stabilizer code for every prime factor \(p\) of \(q\), and the distance of the full stabilizer code is bounded by the distance of this subcode \cite{manual:{M. Grassl, private communication, 2024}}.'
+      detail: 'Recalling that \(q=p^m\), Galois-qudit stabilizer codes can also be treated as prime-qudit stabilizer codes on \(mn\) qudits, giving \(k=nm-r\) \cite{arxiv:quant-ph/0005008}. The case \(m=1\) reduces to conventional prime-qudit stabilizer codes on \(n\) qudits. A modular-qudit stabilizer code with composite dimension \(q\) contains a subcode that is isomorphic to a \(p\)-dimensional prime-qudit stabilizer code for every prime factor \(p\) of \(q\), and the distance of the full stabilizer code is bounded by the distance of this subcode \cite{manual:{M. Grassl, private communication, 2024}}.'
     - code_id: q-ary_additive
       detail: 'Galois-qudit stabilizer codes are the closest quantum analogues of additive codes over \(\mathbb{F}_q\) because addition in the field corresponds to multiplication of stabilizers in the quantum case.'
     - code_id: dual_additive
-      detail: 'Galois-qudit stabilizer codes are in one-to-one correspondence with trace-symplectic self-orthogonal additive codes of length \(2n\) over \(\mathbb{F}_q\) via the \hyperref[topic:galois-symplectic-representation]{Galois symplectic representation} \cite{doi:10.1109/18.959288}.
+      detail: 'Galois-qudit stabilizer codes are in one-to-one correspondence with trace-symplectic self-orthogonal additive codes of length \(2n\) over \(\mathbb{F}_q\) via the \hyperref[topic:galois-symplectic-representation]{Galois symplectic representation} \cite{arxiv:quant-ph/0005008}.
         They are also in one-to-one correspondence with trace-alternating self-orthogonal additive codes of length \(n\) over \(\mathbb{F}_{q^2}\) via the \hyperref[topic:gfqsq-representation]{\(\mathbb{F}_{q^2}\) representation}.'
     - code_id: t-designs
       detail: 'Stabilizer states on \(n\) Galois qudits of dimension \(q=p^m\) form 2-designs on the complex projective space \(\mathbb{C}P^{q^n-1}\) \cite{arxiv:quant-ph/0405016}.'
