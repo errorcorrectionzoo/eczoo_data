@@ -186,6 +186,13 @@ entry where the form adds something. E.g. `qubit_css` takes `qubit_stabilizer`
 as its parent and keeps `cpc` as a cousin. Otherwise a normal-form entry would
 have to parent every subfamily of the family it normalizes.
 
+**17. No distance-one parameters.** No entry, code list or PR description gives
+code parameters whose distance is one, such as \([n,n,1]\), \([[n,k,1]]\) or
+\(((n,K,1))\), or states that a code has distance one. Describe such a code in
+words instead, e.g., the full space \(\mathbb{F}_2^n\), or a code that does not
+detect every single-qubit error. Jump-code parameters \(((n,K,t))_w\), whose
+last entry counts correctable jumps, are not distance parameters.
+
 ## Relation semantics
 
 - Relations are declared on the CHILD, in its `relations.parents` list; the
