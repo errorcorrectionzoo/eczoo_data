@@ -27,10 +27,12 @@ relations:
   parents:
     - code_id: qubit_stabilizer
     - code_id: random_stabilizer
-      detail: 'Log-depth \hyperref[topic:clifford]{Clifford circuits} on a 1D geometry yield approximate codes whose encoding rate achieves the hashing bound for Pauli noise and the channel capacity for erasure errors \cite{arxiv:2503.17759,arxiv:2602.20900}.'
+      detail: 'Log-depth geometrically local Clifford-circuit codes are random stabilizer codes whose random Clifford encoder is restricted to circuits of depth of \hyperref[topic:asymptotics]{order} \(O(\log n)\) on a 1D chain \cite{arxiv:2311.17985}.'
+    - code_id: random_circuit
+      detail: 'Log-depth geometrically local Clifford-circuit codes sample their encoders from random Clifford circuits of depth \(O(\log n)\) on a 1D chain \cite{arxiv:2311.17985}.'
   cousins:
     - code_id: 1d_stabilizer
-      detail: 'Log-depth \hyperref[topic:clifford]{Clifford circuits} on a 1D geometry yield approximate codes whose encoding rate achieves the hashing bound for Pauli noise and the channel capacity for erasure errors \cite{arxiv:2503.17759,arxiv:2602.20900}.'
+      detail: 'Log-depth geometrically local Clifford-circuit codes have 1D local encoders, so their stabilizer generators can be supported on \hyperref[topic:asymptotics]{order} \(O(\log n)\) contiguous qubits rather than a constant number.'
     # Not QLDPC so not a child
 
 
@@ -38,6 +40,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert
