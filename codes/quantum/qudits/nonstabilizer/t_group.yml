@@ -4,7 +4,7 @@
 #######################################################
 
 code_id: t_group
-physical: spins
+physical: qudits
 logical: qudits
 
 name: 'Twisted \(1\)-group code'
@@ -27,11 +27,13 @@ notes:
 
 relations:
   parents:
+    - code_id: qudits_into_qudits
+      detail: 'Twisted \(1\)-group codes are block codes on \(n\) qudits of dimension \(q\), on which a finite group \(\mathcal{G}\subset U(q)\) acts transversally.'
     - code_id: spins_into_spins
     - code_id: group_representation
       detail: 'Twisted \(1\)-group codes are group-representation codes with \(G\) being a twisted \(1\)-group.'
     - code_id: small_distance_quantum
-      detail: 'All twisted \(1\)-group codes have a distance \(d \geq 2\).'
+      detail: 'All twisted \(1\)-group codes have a distance \(d \geq 2\) \cite{arxiv:2402.01638}. The constructed examples have \(d\in\{2,3\}\) \cite{arxiv:2402.01638,arxiv:2403.08999}. They include \(2I\) qubit codes of distance three for all odd \(n\geq 7\) and \(\Sigma(360\phi)\) qutrit codes of distance two for all \(n\geq 5\) not divisible by three \cite{arxiv:2402.01638}.'
   cousins:
     - code_id: permutation_invariant
       detail: 'Twisted \(1\)-group codes lying in the symmetric subspace, such as the \(((7,2,3))\) Pollatsek-Ruskai code, are PI codes \cite{arxiv:2402.01638}.'
@@ -45,6 +47,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-10-29'
     - user_id: VictorVAlbert

@@ -12,11 +12,11 @@ short_name: 'BP'
 introduced: '\cite{arxiv:2012.09271}'
 
 description: |
-  Family of CSS quantum codes obtained from two classical-code chain complexes that share a common group symmetry.
+  Family of CSS quantum codes obtained from two chain complexes, typically those of classical codes, that share a common group symmetry.
   The balanced product can be understood as taking the usual tensor or hypergraph product and then quotienting by the shared symmetry action.
   This can reduce the overall number of physical qubits \(n\) while, in favorable cases, preserving the number of encoded qubits and the code distance, thereby improving the encoding rate \(k/n\) and normalized distance \(d/n\) compared to the underlying tensor or hypergraph product.
 
-  For trivial group action, the construction reduces to a hypergraph product code.
+  For trivial group action, the construction reduces to a homological product code, which is a hypergraph product code when both complexes come from classical codes.
   For cyclic groups, it overlaps with fiber-bundle and lifted-product constructions \cite{arxiv:2012.09271}.
 
 protection: ''
@@ -35,7 +35,7 @@ relations:
   parents:
     - code_id: galois_css
     - code_id: generalized_homological_product_css
-      detail: 'Balanced product codes result from a tensor product of two classical-code chain complexes, followed by a factoring out of certain symmetries.'
+      detail: 'Balanced product codes result from a tensor product of two chain complexes, typically those of classical codes, followed by a factoring out of certain symmetries.'
   cousins:
     - code_id: qubit_subsystem_stabilizer
       detail: 'The original explicit balanced-product family is first constructed as a horizontal subsystem balanced-product code built from expander codes and cyclic repetition codes \cite{arxiv:2012.09271}.'
@@ -47,6 +47,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

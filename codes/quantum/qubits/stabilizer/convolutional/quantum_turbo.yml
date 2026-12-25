@@ -26,17 +26,23 @@ features:
 
 relations:
   parents:
-    - code_id: quantum_convolutional
+    - code_id: qubit_stabilizer
+      detail: 'Quantum turbo codes are qubit stabilizer codes whose Clifford encoder is an interleaved serial concatenation of \hyperref[code:quantum_convolutional]{quantum convolutional} encoders \cite[Def. 30]{arxiv:0712.2888}.'
     - code_id: qubit_concatenated
+      detail: 'A quantum turbo code is a serial concatenation of two quantum convolutional codes with an interleaver permuting the qubits between them \cite[Def. 30]{arxiv:0712.2888}.'
   cousins:
     - code_id: turbo
       detail: 'Quantum turbo codes are quantum analogues of turbo codes.'
+    - code_id: quantum_convolutional
+      detail: 'Quantum turbo codes are obtained from an interleaved serial concatenation of quantum convolutional codes \cite[Def. 30]{arxiv:0712.2888}.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert
