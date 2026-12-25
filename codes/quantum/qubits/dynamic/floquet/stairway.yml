@@ -1,0 +1,59 @@
+#######################################################
+## This is a code entry in the error correction zoo. ##
+##       https://github.com/errorcorrectionzoo       ##
+#######################################################
+
+code_id: stairway
+physical: qubits
+logical: qubits
+
+name: 'Stairway code'
+introduced: '\cite{arxiv:2303.08829,arxiv:2603.00228,arxiv:2607.27521}'
+
+description: |
+  Floquet code obtained by Floquetifying a qubit Abelian 2BGA code.
+  Its periodic schedule uses only two-qubit \(XX\) and \(ZZ\) measurements and requires no ancilla qubits \cite{arxiv:2603.00228}.
+  Stairway codes generalize the \hyperref[code:floquet_color]{Floquet color code} \cite{arxiv:2303.08829}.
+
+  The syndrome-extraction circuit of the Abelian 2BGA code is represented as a foliated ZX-calculus network on a \((w-1)\)-dimensional lattice.
+  Rotating the time direction of this network turns its spatial edges into qubit worldlines \cite[Sec. III]{arxiv:2603.00228}.
+  Individual stairway codes are specified by periodicity vectors orthogonal to the new time direction.
+  The examples studied are derived from weight-eight BB codes.
+  The same construction applied to \hyperref[code:multivariate_multicycle]{MM codes} yields Floquet MM codes \cite{arxiv:2607.27521}.
+
+protection: |
+  Examples have embedded parameters \([[192,16,4]]\), \([[192,8,6]]\), and \([[288,14,9\leq d\leq 10]]\) \cite[Table I]{arxiv:2603.00228}.
+  Floquet MM codes include examples with embedded parameters \([[108,6,5]]\), \([[144,6,8]]\), and \([[324,6,10]]\) \cite[Table III]{arxiv:2607.27521}.
+
+features:
+  decoders:
+    - 'Tesseract decoder \cite{arxiv:2603.00228}.'
+    - 'Telescoping decoder \cite{arxiv:2607.28795}, which gives a lower logical error rate than the Tesseract decoder \cite[Sec. IV B]{arxiv:2603.00228}.'
+    - '\href{https://x.com/ShohamJacoby/status/2131264338115850675}{Guided-frontier decoder}.'
+  fault_tolerance:
+    - 'The measurement schedule has a period of eight time steps, comprising 16 measurement substeps \cite[Sec. III C]{arxiv:2603.00228}.'
+  threshold:
+    - 'EM3 circuit-level noise: \hyperref[topic:pseudo-threshold]{pseudo-thresholds} between \(0.4\%\) and \(0.5\%\) \cite[Table I]{arxiv:2603.00228}.'
+    - 'EM3 circuit-level noise: \hyperref[topic:pseudo-threshold]{pseudo-threshold} of about \(1.2\%\) for Floquet MM codes \cite[Sec. VI B]{arxiv:2607.27521}.'
+
+relations:
+  parents:
+    - code_id: floquet
+      detail: 'Stairway codes are Floquet codes derived from rotated foliated ZX-calculus networks \cite{arxiv:2603.00228}.'
+  cousins:
+    - code_id: abelian_2bga
+      detail: 'Stairway codes are obtained by Floquetifying qubit Abelian 2BGA codes \cite{arxiv:2603.00228}.'
+    - code_id: multivariate_multicycle
+      detail: 'Applying the stairway construction to MM codes with \(t=4\) yields Floquet MM codes \cite{arxiv:2607.27521}.'
+    - code_id: qcga
+      detail: 'The stairway code examples are obtained by Floquetifying weight-eight BB codes \cite{arxiv:2603.00228}.'
+    - code_id: floquet_color
+      detail: 'Stairway codes generalize the Floquet color code, which is obtained from the \(w=4\) case \cite{arxiv:2303.08829,arxiv:2603.00228}.'
+
+
+# Begin Entry Meta Information
+_meta:
+  # Change log - most recent first
+  changelog:
+    - user_id: ShohamJacoby
+      date: '2026-12-17'
