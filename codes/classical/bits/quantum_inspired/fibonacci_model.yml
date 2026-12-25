@@ -27,8 +27,13 @@ features:
 
 relations:
   parents:
-    - code_id: binary_linear
+    - code_id: ldpc
+      detail: 'Each parity check of the Fibonacci code involves four neighboring bits, and each bit enters four checks, so the parity-check matrix stays sparse as \(L\) grows.'
     - code_id: quantum_inspired
+    - code_id: group
+      detail: 'The Fibonacci code is an Abelian group-algebra code for \(G=\mathbb{Z}_L\times\mathbb{Z}_{L/2}\) because its parity checks are all translates of one pattern on the periodic lattice.'
+    - code_id: geometrically_local_classical
+      detail: 'The Fibonacci code lives on a periodic two-dimensional lattice, and each of its parity checks acts on four sites within a \(3\times 2\) block \cite{arxiv:1302.6248}.'
   cousins:
     - code_id: haah_cubic
       detail: 'The Fibonacci code is designed to mimic the fractal properties of (quantum) Haah cubic code so that studying the former can help us toward the development of an efficient algorithm for the latter \cite{arxiv:2002.11738}.'
@@ -38,6 +43,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: YiTingRickTu

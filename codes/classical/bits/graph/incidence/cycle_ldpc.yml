@@ -26,17 +26,23 @@ realizations:
 
 relations:
   parents:
-    - code_id: qc_ldpc
-      detail: 'Cycle LDPC codes form a class of regular QC LDPC codes \cite{doi:10.1109/TIT.2004.838370}.'
-    - code_id: regular_ldpc
-      detail: 'Cycle LDPC codes form a class of regular QC LDPC codes \cite{doi:10.1109/TIT.2004.838370}.'
     - code_id: homological_classical
+      detail: 'Cycle LDPC codes are cycle codes of graphs with bounded vertex degrees, so that the incidence matrix serving as the parity-check matrix is sparse.'
+    - code_id: ldpc
+      detail: 'Cycle LDPC codes are LDPC codes whose parity-check columns all have weight two, so that the parity-check matrix is a graph incidence matrix.'
+  cousins:
+    - code_id: qc_ldpc
+      detail: 'Column-weight-two QC-LDPC codes are cycle LDPC codes of graphs with a cyclic symmetry \cite{doi:10.1109/TIT.2004.838370}.'
+    - code_id: regular_ldpc
+      detail: 'Cycle LDPC codes of \(k\)-regular graphs are \((2,k)\)-regular LDPC codes.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: FengxingZhu

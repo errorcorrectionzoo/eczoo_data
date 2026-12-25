@@ -32,6 +32,8 @@ relations:
   parents:
     - code_id: q-ary_linear
       detail: 'Columns of the generator matrix of a projective linear \([n,k]_q\) code correspond to distinct nonzero points in projective space. In general, linear codes admit repeating columns or columns proportional to each other. In that case, the columns correspond to a multiset of non-distinct nonzero points, and multisets are in one-to-one correspondence to arcs in projective space \cite[Thm. 1.1]{doi:10.1007/978-1-4613-0283-4_14}.'
+    - code_id: orthogonal_array
+      detail: 'Any two generator-matrix columns of a projective code are linearly independent, so its codewords form an orthogonal array of strength two.'
   cousins:
     - code_id: q-ary_cyclic
       detail: 'Every projective linear code is a punctured code of a special cyclic code \cite[Thm. 2.3.6]{preset:HKScyclic}.'
@@ -43,19 +45,11 @@ relations:
     - code_id: narrow_sense_reed_solomon
       detail: 'Columns of parity-check matrices of doubly extended narrow-sense RS codes consist of points of a normal rational curve \cite[Def. 14.2.6]{preset:HKSprojective}.'
     - code_id: griesmer
-      detail: >-
-        Arcs corresponding to Griesmer codes are called Griesmer arcs
-        \cite[pg. 248]{doi:10.1007/978-1-4613-0283-4_14}. There is a one-to-one
-        correspondence between Griesmer codes and minihypers
-        \cite{doi:10.1016/0378-3758(89)90098-0,manual:{N. Hamada,
-        Characterization of minihypers in a finite projective geometry and its
-        applications to error-correcting codes, Bull. Osaka Women's University 24
-        (1987), 1-24}}; see \cite[Sec. 14.2.4]{preset:HKSprojective}
-        \cite{doi:10.1007/978-1-4613-0283-4_13} for more details.
+      detail: 'Arcs corresponding to Griesmer codes are called Griesmer arcs \cite[pg. 248]{doi:10.1007/978-1-4613-0283-4_14}. There is a one-to-one correspondence between Griesmer codes and minihypers \cite{doi:10.1016/0378-3758(89)90098-0,manual:{N. Hamada, Characterization of minihypers in a finite projective geometry and its applications to error-correcting codes, Bull. Osaka Women''s University 24 (1987), 1-24}}; see \cite[Sec. 14.2.4]{preset:HKSprojective} \cite{doi:10.1007/978-1-4613-0283-4_13} for more details.'
     - code_id: anticode
       detail: 'There is a relation between anticodes and minihypers \cite[pg. 295]{doi:10.1201/9781315371993}.'
     - code_id: finite_grassmann
-      detail: 'The projective plane \(PG(k-1,q)\) is a special case of the finite-field Grassmannian \cite{doi:10.1007/978-1-4939-3082-1}.'
+      detail: 'The projective space \(PG(k-1,q)\) containing the columns of a projective code is the finite-field Grassmannian of one-dimensional subspaces of \(\mathbb{F}_q^k\) \cite{doi:10.1007/978-1-4939-3082-1}.'
 
 
 # May be related to AG; check algebraic geometric codes: basic notions
@@ -69,6 +63,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

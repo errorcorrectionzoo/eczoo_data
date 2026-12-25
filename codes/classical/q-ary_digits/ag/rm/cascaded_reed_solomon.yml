@@ -14,7 +14,7 @@ alternative_names:
   - 'Hyperbolic cascaded RS code'
 
 description: |
-  An evaluation code over polynomials in two variables. 
+  An evaluation code over polynomials in several variables, originally two, whose monomials are selected by a hyperbolic condition on their exponents. 
   Generator matrices are determined in Ref. \cite{doi:10.1007/3-540-45624-4_17} following initial formulations of the codes as generalized concatenations of RS codes \cite{doi:10.1007/3-540-56686-4_51,doi:10.1109/18.476241}; see \cite[Exam. 4.26]{preset:HPAlgCodes}. 
 
 protection: |
@@ -24,7 +24,9 @@ protection: |
 relations:
   parents:
     - code_id: evaluation_polynomial
-      detail: 'A hyperbolic evaluation code is an evaluation code over polynomials in two variables.'
+      detail: 'Hyperbolic evaluation codes are polynomial evaluation codes whose monomials obey a hyperbolic condition on their exponents.'
+    - code_id: generalized_concatenated
+      detail: 'Hyperbolic evaluation codes are generalized concatenated codes whose nested outer codes evaluate the allowed monomials in all but one variable and whose inner code evaluates the last variable \cite{doi:10.1109/18.476241}.'
   cousins:
     - code_id: reed_solomon
       detail: 'Hyperbolic evaluation codes were initially formulated as generalized concatenations (a.k.a. cascades) of RS codes \cite{doi:10.1007/3-540-56686-4_51,doi:10.1109/18.476241}.'
@@ -34,6 +36,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

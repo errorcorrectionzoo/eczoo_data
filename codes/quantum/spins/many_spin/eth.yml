@@ -4,7 +4,7 @@
 #######################################################
 
 code_id: eth
-physical: qubits
+physical: spins
 logical: qubits
 
 name: 'Eigenstate thermalization hypothesis (ETH) code'
@@ -16,9 +16,9 @@ alternative_names:
 # \cite{arxiv:1902.07714}
 
 description: |
-  An \(n\)-qubit approximate code whose codespace is formed by eigenstates of a translationally-invariant quantum many-body system which satisfies the Eigenstate Thermalization Hypothesis (ETH).
+  An \(n\)-spin approximate code whose codespace is formed by eigenstates of a translationally-invariant quantum many-body system which satisfies the Eigenstate Thermalization Hypothesis (ETH).
   ETH ensures that codewords cannot be locally distinguished in the thermodynamic limit.
-  Relevant many-body systems include 1D non-interacting spin chains or frustration-free systems such as Motzkin chains and Heisenberg models.
+  Relevant many-body systems include 1D non-interacting spin chains or frustration-free systems such as spin-\(1\) Motzkin chains and spin-\(1/2\) Heisenberg models \cite{arxiv:1710.04631}.
 
   ETH requires that for ordered energy eigenstates \(|E_l\rangle\) and any local observable \(O\),
   \begin{align}
@@ -45,19 +45,21 @@ features:
 
 relations:
   parents:
-    - code_id: qubits_into_qubits
-      detail: 'ETH codewords are eigenstates of a local Hamiltonian whose eigenstates satisfy ETH.'
+    - code_id: spins_into_spins
+      detail: 'ETH codes are defined on \(n\) spins of a translation-invariant many-body system. Relevant many-body systems housing ETH codes include 1D non-interacting spin chains or frustration-free systems such as spin-\(1\) Motzkin chains and spin-\(1/2\) Heisenberg models \cite{arxiv:1710.04631}.'
     - code_id: hamiltonian
       detail: 'ETH codewords are eigenstates of a local Hamiltonian whose eigenstates satisfy ETH, and many example codes are eigenstates of frustration-free Hamiltonians.'
     - code_id: approximate_qecc
       detail: 'ETH codes approximately protect against erasures in the thermodynamic limit. There is a link between ETH and approximate QEC, with fluctuations of the infinite-time average of certain observables expressible in terms of code error \cite{arxiv:2510.26758}.'
+    - code_id: qecc_finite
+      detail: 'ETH codes live in the finite-dimensional Hilbert space of \(n\) spins.'
+    - code_id: block_quantum
+      detail: 'ETH codes are block quantum codes on \(n\) identical spins.'
   cousins:
     - code_id: topological
       detail: 'ETH codewords, like topological codewords, are locally indistinguishable.'
     - code_id: qubit_permutation_invariant
       detail: 'Several instances of ETH codes contain PI qubit codewords.'
-    - code_id: spins_into_spins
-      detail: 'Relevant many-body systems housing ETH codes include 1D non-interacting spin chains or frustration-free systems such as Motzkin chains and Heisenberg models.'
     - code_id: frustration_free
       detail: 'ETH codewords are eigenstates of a local Hamiltonian whose eigenstates satisfy ETH, and many example codes are eigenstates of frustration-free Hamiltonians.'
 
@@ -66,6 +68,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert
