@@ -21,11 +21,11 @@ description: |
 
   An FDRM code on \(\mathcal{F}\) with dimension \(k\) and minimum rank distance \(\delta\) is denoted \([\mathcal{F},k,\delta]_q\).
   The diagram is written \([\gamma_0,\ldots,\gamma_{n-1}]\) by its column lengths.
-  A standard construction restricts the \(i\)th information symbol of a systematic MRD code with generator matrix \((I_\kappa|A)\), \(\kappa=n-\delta+1\), to the span of the first \(\gamma_i\) elements of an \(\mathbb{F}_q\)-basis of \(\mathbb{F}_{q^m}\) \cite{doi:10.1109/TIT.2016.2522971}.
-  This confines the first \(\kappa\) columns of each codeword to the diagram while keeping rank distance at least \(\delta\), and the subcode is an FDRM code when the rightmost columns are long enough \cite{doi:10.1109/TIT.2016.2522971,arxiv:1804.00624}.
+  A standard construction restricts the \(i\)th information symbol of a systematic MRD code with generator matrix \((I_\kappa|A)\), \(\kappa=n-\delta+1\), to the span of the first \(\gamma_i\) elements of an \(\mathbb{F}_q\)-basis of \(\mathbb{F}_{q^m}\) \cite{arxiv:1405.1885}.
+  This confines the first \(\kappa\) columns of each codeword to the diagram while keeping rank distance at least \(\delta\), and the subcode is an FDRM code when the rightmost columns are long enough \cite{arxiv:1405.1885,arxiv:1804.00624}.
   Not every optimal FDRM code is a subcode of an MRD code \cite{arxiv:1804.00624}.
 
-  Optimal codes on additional diagram families are obtained as subcodes of MRD codes with explicit systematic generator matrices, from systematic MRD codes extended by columns that copy their leading information symbols, and by combining codes on disjoint subdiagrams \cite{doi:10.1109/TIT.2016.2522971,arxiv:1804.01211}\cite[Thms. 1-3 and Secs. 4 and 5]{arxiv:2609.24239}.
+  Optimal codes on additional diagram families are obtained as subcodes of MRD codes with explicit systematic generator matrices, from systematic MRD codes extended by columns that copy their leading information symbols, and by combining codes on disjoint subdiagrams \cite{arxiv:1405.1885,arxiv:1804.01211}\cite[Thms. 1-3 and Secs. 4 and 5]{arxiv:2609.24239}.
 
 protection: |
   The dimension of an \([\mathcal{F},k,\delta]_q\) code satisfies \(k \leq \min_{0\leq i\leq \delta-1} v_i\), where \(v_i\) is the number of dots of \(\mathcal{F}\) outside its first \(i\) rows and its rightmost \(\delta-1-i\) columns \cite{arxiv:0807.4846}.
@@ -33,7 +33,7 @@ protection: |
   The conjecture is false: binary codes with \(\delta=3\) on \(\mathcal{F}=[1,1,5,5,5,5]\) have maximum dimension 11, below the bound of 12, by a computational proof \cite[Thm. 1 and Cor. 6]{arxiv:2608.08478}.
   Binary counterexamples with bound 12 and maximum dimension 11 exist for every \(\delta\geq 3\) \cite[Cor. 10]{arxiv:2608.08478}.
   The conjecture holds for initially convex diagrams, i.e., those with \(\gamma_0\leq 1\) and \(\gamma_{i+1}-\gamma_i\leq 1\) \cite{arxiv:2306.16407}.
-  It also holds when each of the rightmost \(\delta-1\) columns contains at least \(n\) dots \cite{doi:10.1109/TIT.2016.2522971}.
+  It also holds when each of the rightmost \(\delta-1\) columns contains at least \(n\) dots \cite{arxiv:1405.1885}.
   Optimal \([\mathcal{F},6,7]_q\) codes exist for \(\mathcal{F}=[1,2,3,4,8,8,8,8,8]\) and all \(q\geq 7\) \cite[Rem. 2]{arxiv:2609.24239}.
   For even \(n\), a family of square \(n\times n\) diagrams admits optimal codes of dimension \(n+1\) and distance \(n/2-1\) for every \(q\) \cite[Thm. 6]{arxiv:2609.24239}.
 
@@ -43,7 +43,7 @@ relations:
       detail: 'FDRM codes are rank-metric codes whose codeword matrices vanish outside a Ferrers diagram, and they reduce to rank-metric codes for the full \(m\times n\) diagram \cite{arxiv:0807.4846}.'
   cousins:
     - code_id: maximum_rank_distance
-      detail: 'Many optimal FDRM codes are constructed as subcodes of systematic MRD codes, with information symbols restricted so that each codeword column lies in the diagram \cite{doi:10.1109/TIT.2016.2522971,arxiv:2609.24239}.'
+      detail: 'Many optimal FDRM codes are constructed as subcodes of systematic MRD codes, with information symbols restricted so that each codeword column lies in the diagram \cite{arxiv:1405.1885,arxiv:2609.24239}.'
     - code_id: finite_grassmann
       detail: 'The multilevel construction lifts an FDRM code on the echelon-form diagram of each identifying vector of a binary \hyperref[code:constant_weight]{constant-weight code} \cite{arxiv:0807.4846}. When the identifying vectors have pairwise Hamming distance at least \(2\delta\) and the FDRM codes have rank distance \(\delta\), the union of the lifted codes has subspace distance \(2\delta\) \cite{arxiv:0807.4846}.'
 
@@ -52,6 +52,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-20'
     - user_id: VictorVAlbert
       date: '2026-12-03'
     - user_id: VictorVAlbert
