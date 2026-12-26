@@ -15,13 +15,12 @@ description: |
   Can also be interpreted as a single-spin code.
   The codespace projection is a projection onto an irrep of the \textit{binary dihedral group} \( \mathsf{BD}_{2N} = \langle -iX, \text{diag} ( \omega^{-1}, \omega) \rangle \) of order \(8N\), where \( \omega = e^{i\pi/(2N)} \) \cite[Sec. II-D]{arxiv:2310.17652}.
 
-  The construction includes three families and a handful of particular codes.
+  The construction includes three families.
   The first family has parameters \(((2m+3,2,3))\) for \(m\) not of the form \(2^r\) or \(3\cdot 2^r\).
   Its codes realize \(\mathsf{BD}_{2m}\) transversally if three does not divide \(m\), and \(\mathsf{BD}_{2m/3}\) otherwise, which is not possible in any qubit stabilizer code \cite[Prop. 1 and Sec. IV-B]{arxiv:2310.17652}.
-  The second family is the case \(m=2^{r-1}\) with \(r\geq 3\), corresponding to \(((2^r+3,2,3))\) codes.
-  These codes realize transversally the group \(\mathsf{BD}_{2^r}\), which is contained in the \(r\)th level of the \term{Clifford hierarchy} \cite[Sec. IV-B]{arxiv:2310.17652}.
+  The second family is the case \(m=2^{r-1}\), \(r\geq 3\), giving \(((2^r+3,2,3))\) codes that realize \(\mathsf{BD}_{2^r}\), a group contained in the \(r\)th level of the \term{Clifford hierarchy}, transversally \cite[Secs. II-D and IV-B]{arxiv:2310.17652}.
   The third family, conjectured to exist for all odd \(d\), consists of \(((n,2,d))\) codes with \(n = \frac{1}{4}(3d^2+6d-7+2(d\text{ mod }8) )\), realizing \(S\) and \(T\) gates transversally \cite[Sec. IV-C]{arxiv:2310.17652}.
-  The handful of codes are numerically constructed members of the third family with distance 5 (7, 9, 11, 13), which encode in 27 (49, 73, 107, 147) qubits \cite[App. D]{arxiv:2310.17652}.
+  Members of the third family with distance 5 (7, 9, 11, 13) and 27 (49, 73, 107, 147) qubits have been constructed numerically \cite[App. D]{arxiv:2310.17652}.
 
 features:
   transversal_gates:
@@ -41,7 +40,7 @@ relations:
     - code_id: xp_stabilizer
       detail: 'Binary dihedral permutation invariant codewords form error spaces of XP stabilizer codes.'
     - code_id: diagonal_clifford
-      detail: 'The \(((2^{r-1}+3,2,3))\) family of binary dihedral PI codes realizes the same (strongly) transversal gates as the \([[2^r-1,1,3]]\) quantum RM codes, but require fewer qubits in almost all cases.'
+      detail: 'The \(((2^r+3,2,3))\) binary dihedral PI codes, \(r\geq 3\), realize the same (strongly) transversal gates as the \([[2^{r+1}-1,1,3]]\) simplex codes with fewer qubits \cite[Sec. IV-B]{arxiv:2310.17652}.'
     - code_id: stab_49_1_5
       detail: 'The \(((27,2,5))\) binary dihedral PI code realizes the \(T\) gate (strongly) transversally, but requires fewer qubits than the \([[49,1,5]]\) triorthogonal code.'
     - code_id: quantum_triorthogonal

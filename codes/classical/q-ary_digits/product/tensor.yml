@@ -17,19 +17,18 @@ alternative_names:
 
 description: |
   A code \(C_A \otimes C_B\) whose codewords are matrices, constructed out of two linear binary or \(q\)-ary codes \(C_A,C_B\) in an outer-product construction. 
-  Its dual is the \textit{check-product} code \(C_{A}^{\perp}\boxplus C_{B}^{\perp}\) of the dual codes.
+  Its dual is the \textit{check-product} code \(C_{A}^{\perp}\boxplus C_{B}^{\perp}\) \cite{doi:10.1109/TIT.1973.1055085}\cite[Sec. 2]{arxiv:2206.09973}.
 
   Codewords are those matrices whose column vectors are in \(C_A=[n_A,k_A,d_A]\) and whose row vectors are in \(C_B=[n_B,k_B,d_B]\).
   Listing the entries of each matrix as a string of length \(n_A n_B\) makes \(C_A\otimes C_B\) a linear \(q\)-ary code whose distance counts differing entries \cite[Ch. 18, Sec. 2]{preset:MacSlo}.
-  Codewords \(c\) of a tensor code are the matrices satisfying both parity-check equations \(H_A c = 0\) and \(c H^{\text{T}}_B = 0\).
 
-  The check-product code \(C_{A}\boxplus C_{B}\) is the matrix subspace dual to the tensor-product code \(C_{A}^{\perp}\otimes C_{B}^{\perp}\),
+  The check-product code is
   \begin{align}
   \label{eq:dual-tensor}
     C_{A}\boxplus C_{B}=C_A \otimes \mathbb{F}_q^{n_B} + \mathbb{F}_q^{n_A} \otimes C_B~.
   \end{align}
   The parity-check matrix of this code is \(H_A \otimes H_B\), where \(H_{A,B}\) is the parity-check matrix of \(C_{A,B}\) \cite[Lemma 3.3]{arxiv:2209.11405}.
-  Its codewords are thus the matrices satisfying the single equation \(H_A c H^{\text{T}}_B = 0\).
+  Its codewords are thus the matrices \(c\) satisfying the single equation \(H_A c H^{\text{T}}_B = 0\).
 
 protection: |
   For linear codes \(C_A=[n_A,k_A,d_A]\) and \(C_B=[n_B,k_B,d_B]\), the resulting tensor code is \(C_A \otimes C_B=[n_A n_B,k_A k_B,d_A d_B]\).
@@ -37,7 +36,7 @@ protection: |
 
   Many (but not all \cite{doi:10.1007/11538462_40}) tensor codes are \textit{robustly testable} \cite{arxiv:cs/0408066,doi:10.1007/11830924_29,doi:10.1007/978-3-540-85363-3_24}, a property useful for constructing LTCs \cite{doi:10.1145/1236457.1236459}, including a family of \(c^3\)-LTCs \cite{arxiv:2111.04808}.
   For component codes of non-vanishing relative distance, robust testability of \(C_A\otimes C_B\) is equivalent to \(\kappa\)\textit{-product expansion} of \((C_A,C_B)\) \cite{arxiv:2206.09973}.
-  The \(\kappa\)-product expansion is a strong form of the earlier product expansion of Ref. \cite{arxiv:2111.03654}.
+  The \(\kappa\)-product expansion is a strong form of the earlier product expansion of Ref. \cite{arxiv:2111.03654} \cite[App. C]{arxiv:2206.09973}.
   For check-product codes, this property means that every codeword \(c \in C_{A}\boxplus C_{B}\) admits at least one decomposition \(c = c_1 + c_2\) according to \eqref{eq:dual-tensor} such that
   \begin{align}
     \kappa\left(\frac{\|c_{1}\|_{A}}{n_{B}}+\frac{\|c_{2}\|_{B}}{n_{A}}\right)\leq\frac{|c|}{n_{A}n_{B}}~,
