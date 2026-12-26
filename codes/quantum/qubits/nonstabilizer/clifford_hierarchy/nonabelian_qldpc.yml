@@ -15,8 +15,8 @@ alternative_names:
   - 'Gauged QLDPC code'
 
 description: |
-  Clifford stabilizer code with sparse checks obtained by gauging an order-two transversal Clifford gate of one or more QLDPC codes \cite{arxiv:2601.06736,arxiv:2602.12228,arxiv:2610.03920}.
-  Gauging adds a block of gauge qubits whose dressed \(X\)-type checks multiply to the gauged gate, and dresses the input codes' checks with Clifford gates controlled by the gauge qubits \cite[Sec. III.C.4]{arxiv:2601.06736}\cite[Sec. III.D]{arxiv:2602.12228}.
+  Clifford stabilizer code with sparse checks obtained by \hyperref[topic:gauging]{gauging} an order-two transversal Clifford gate of one or more QLDPC codes \cite{arxiv:2601.06736,arxiv:2602.12228,arxiv:2610.03920}.
+  Gauging dresses the input codes' checks with Clifford gates controlled by added gauge qubits \cite[Sec. III.C.4]{arxiv:2601.06736}\cite[Sec. III.D]{arxiv:2602.12228}.
 
   The gauged gate can be a \(CZ\) or CNOT gate between two CSS codes \cite{arxiv:2601.06736,arxiv:2602.12228}\cite[Sec. V.B.3]{arxiv:2610.03920} or an \(XS\) or fold-transversal gate within one code \cite[Secs. V.A, V.B.2, and V.D]{arxiv:2610.03920}.
   The codes realize a QLDPC analogue of non-Abelian topological order \cite[Sec. V]{arxiv:2601.06736}\cite[Sec. V.B]{arxiv:2602.12228}.
@@ -25,6 +25,35 @@ description: |
   Each \(X\)-type check gains \(CZ\) gates on those qubit pairs from the other two blocks whose cells have a nonzero triple cup product with its cell \cite[Sec. III.C.1]{arxiv:2601.06736}.
   \textit{Graph gauging} instead places the gauge qubits on the edges of an ancilla graph whose vertices are disjoint groups of input qubits, each carrying one local factor of the gauged gate \cite[Sec. III.D]{arxiv:2602.12228}\cite[Secs. II.A and II.B]{arxiv:2610.03920}.
   It can gauge any transversal gate of order two, such as \(\mathrm{SWAP}\) between two copies of a code \cite[Sec. III.D]{arxiv:2602.12228}\cite[Thm. II.10]{arxiv:2610.03920}.
+
+  \subsection{Gauging}
+
+  \begin{defterm}{Gauging}
+  \label{topic:gauging}
+  Gauging adds gauge qudits that make a global symmetry \(U\) a product of local stabilizers, mapping the \(U=+1\) subspace isomorphically onto a \textit{gauged code} \cite[Def. II.2, Lemma III.8, and Cor. III.9]{arxiv:2610.03920}.
+  Here, \(U=\bigotimes_v U_v\) is a product of commuting unitaries on disjoint constant-size sets of qudits, with \(U^p=1\) \cite[Def. II.1 and Sec. II.A]{arxiv:2610.03920}.
+  A \(p\)-dimensional gauge qudit in the state \(|0\rangle\) is placed on each edge \(e\in E\) of a connected graph whose vertices \(v\) label the factors \(U_v\) \cite[Sec. II.A and Def. II.3]{arxiv:2610.03920}.
+  The Gauss-law operators \(A_v=U_v\prod_{e\ni v}X_e^{\pm 1}\) multiply to \(U\), so measuring them measures \(U\), with outcome given by the product of their outcomes \cite[Eq. (5) and Lemma II.4]{arxiv:2610.03920}.
+  \end{defterm}
+
+  The gauged code has stabilizers \(A_v\), flux operators \(\prod_{e\in f}Z_e^{\pm 1}\) on a cycle basis of the graph, and input stabilizers dressed by operators controlled by the gauge qudits, after symmetrization under \(U\) when \(p>2\) \cite[Sec. II.A and Thms. II.10 and II.12]{arxiv:2610.03920}.
+  \textit{Ungauging} measures the gauge qudits in the \(Z\) basis and applies a correction built from the \(U_v\), returning the input code projected onto an eigenspace of \(U\) \cite[Sec. II.F]{arxiv:2610.03920}.
+  For a non-Pauli logical Clifford operator, the gauged code has non-Pauli stabilizers that are guaranteed to commute only within its codespace \cite[Sec. I.A and Cor. II.11]{arxiv:2610.03920}.
+
+  For an on-site symmetry of a lattice Hamiltonian or state, the graph is the lattice and the dressing is minimal coupling \cite{doi:10.1103/RevModPhys.51.659}\cite[Sec. III]{arxiv:1202.3120}.
+  Such gauging dualities are variants of the correspondence between Ising models and \(\mathbb{Z}_2\) lattice gauge theory \cite{doi:10.1063/1.1665530,doi:10.1103/RevModPhys.51.659}\cite[Sec. IV]{arxiv:1202.3120}.
+  For a finite or compact group \(G\), each gauge degree of freedom has basis \(\{|g\rangle\}_{g\in G}\), and gauging projects \(|\psi\rangle\otimes|1\rangle^{\otimes|E|}\) onto the Gauss-law constraints \cite[Eq. (3)]{arxiv:1407.1025}\cite[Def. 3.1]{arxiv:2108.11402}.
+  Gauging global, higher-form, subsystem, or fractal \(X\)-type symmetries that commute with local \(Z\)-type constraints places a gauge qubit on each constraint, turning the graph into a hypergraph \cite[Secs. III.A and III.B]{arxiv:1603.05182}\cite[Sec. I]{arxiv:1603.04442}\cite[Sec. 3.1]{arxiv:1806.08679}\cite[Rem. 3]{arxiv:2410.02213}.
+  Gauging a classical code with local redundancies yields a gauge theory whose pure-gauge limit is a CSS code with Gauss-law \(X\)-type checks and flux \(Z\)-type checks \cite[Secs. IV.C and VI.A]{arxiv:2310.16032}.
+  Conversely, ungauging the \(Z\)-type stabilizers of a CSS code yields a model whose emergent symmetries arise from relations among its \(X\)-type stabilizers \cite[Secs. II.B and II.F]{arxiv:1805.01836}\cite[Sec. III.E]{arxiv:1603.05182}.
+  Gauging fermion parity maps fermionic lattice models to bosonic spin models in 2D and 3D \cite[Sec. II]{arxiv:2002.12026}.
+  In 2+1D state sums and string nets, it yields a bosonic shadow theory, from which gauging a fermionic 1-form symmetry recovers the fermionic theory \cite[Secs. 1, 2.1, and 2.4]{arxiv:1605.01640}.
+
+  Gauging by adaptive circuits was developed for topological codes \cite{arxiv:2007.07894,arxiv:2112.01519,arxiv:2112.03061,arxiv:2209.06202}\cite[Secs. I.C and II.A]{arxiv:2610.03920}.
+  Gauging measurements of logical operators were introduced in Ref. \cite{arxiv:2410.02213}, which proved them fault tolerant for logical Pauli operators, whose gauged codes are Pauli stabilizer codes \cite[Thms. 1 and 4 and Lemma 1]{arxiv:2410.02213}.
+  A simultaneous homological measurement covers CSS codes \cite{arxiv:2410.02753}\cite[Sec. I.C]{arxiv:2610.03920}.
+  Fault tolerance was proven for a class of Clifford gauging measurements on 2D topological codes \cite[Secs. III.E and VII]{arxiv:2503.15751}.
+  For order-two transversal Clifford gates of qubit QLDPC codes, gauged codes were constructed in Refs. \cite{arxiv:2601.06736,arxiv:2602.12228,arxiv:2610.03920}, and their gauging measurement was proven fault tolerant \cite[Thm. IV.37]{arxiv:2610.03920}.
 
 protection: |
   Gauging a transversal Clifford gate of a distance-\(d\) QLDPC code yields distance at least \(d/\nu\) \cite[Thm. III.11]{arxiv:2610.03920}.
@@ -80,6 +109,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-12-16'
     - user_id: VictorVAlbert
