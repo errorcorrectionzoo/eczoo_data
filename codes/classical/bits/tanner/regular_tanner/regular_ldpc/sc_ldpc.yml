@@ -10,20 +10,20 @@ logical: bits
 
 name: 'Spatially coupled LDPC (SC-LDPC) code'
 short_name: 'SC-LDPC'
-introduced: '\cite{doi:10.1109/18.782171,preset:Engdahl99,doi:10.1023/A:1013815115684,doi:10.1109/TIT.2010.2095072,doi:10.1109/TIT.2013.2280915}'
+introduced: '\cite{doi:10.1109/18.782171,preset:Engdahl99,doi:10.1023/A:1013815115684,arxiv:1001.1826,arxiv:1201.2999}'
 
 description: |
   An LDPC code whose parity-check matrix is constructed by "spatially" coupling several copies of a regular LDPC parity-check matrix in chain-like fashion (or, more generally, in grid-like fashion) to yield a band matrix.
   A finite-length chain is then capped by imposing either open boundary conditions (yielding \textit{non-tail-biting} SC-LDPC codes) or periodic boundary conditions (yielding \textit{tail-biting} SC-LDPC codes); sometimes extra \textit{terminating vertices} are added to the ends of the chain.
   Matrices corresponding to translationally invariant chains are called \textit{time-invariant}, and otherwise are called \textit{time-varying}.
-  These codes can be constructed, e.g., using the \hyperref[topic:lifting]{lifting} procedure or using edge-cutting vectors \cite{doi:10.1109/TCOMM.2018.2867493}.
+  These codes can be constructed, e.g., using the \hyperref[topic:lifting]{lifting} procedure or using edge-cutting vectors \cite{arxiv:1802.06481}.
   Spatial coupling can also be applied to MN-LDPC and HA-LDPC protographs, yielding bounded-density SC-MN and SC-HA families \cite{arxiv:1102.4612}.
 
 protection: |
   SC-LDPCs sometimes outperform other LDPC constructions \cite{doi:10.1109/ISTC.2012.6325232,doi:10.1109/ITA.2007.4357569}.
 
 features:
-  rate: 'Spatial coupling of LDPC codes can increase the achievable rate against BEC, coming close to the capacity \cite{doi:10.1109/18.782171,doi:10.1109/TIT.2010.2095072,arxiv:cs/0508030}. SC-LDPC codes achieve capacity of the binary memoryless symmetric (BMS) channel \cite{arxiv:1201.2999,arxiv:1309.7543}. Spatial coupling of MN-LDPC and HA-LDPC codes yields bounded-density SC-MN and SC-HA families whose BEC BP thresholds are empirically close to the Shannon limit \cite{arxiv:1102.4612}. In multidimensional SC-LDPC codes built from \((d_v,d_c)\)-regular LDPC codes with \(3\leq d_v<d_c\), shortening a bounded hypercube of positions on a torus suffices for threshold saturation on the BEC \cite[Thm. 1.1]{arxiv:2609.24568}.'
+  rate: 'Spatial coupling of LDPC codes can increase the achievable rate against BEC, coming close to the capacity \cite{doi:10.1109/18.782171,arxiv:1001.1826,arxiv:cs/0508030}. SC-LDPC codes achieve capacity of the binary memoryless symmetric (BMS) channel \cite{arxiv:1201.2999,arxiv:1309.7543}. Spatial coupling of MN-LDPC and HA-LDPC codes yields bounded-density SC-MN and SC-HA families whose BEC BP thresholds are empirically close to the Shannon limit \cite{arxiv:1102.4612}. In multidimensional SC-LDPC codes built from \((d_v,d_c)\)-regular LDPC codes with \(3\leq d_v<d_c\), shortening a bounded hypercube of positions on a torus suffices for threshold saturation on the BEC \cite[Thm. 1.1]{arxiv:2609.24568}.'
 
 relations:
   parents:
@@ -42,6 +42,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-20'
     - user_id: VictorVAlbert
       date: '2026-11-18'
     - user_id: VictorVAlbert
