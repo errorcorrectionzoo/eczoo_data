@@ -26,6 +26,20 @@ description: |
   Exchanging the two blocks while inverting the group element of each qubit therefore maps the \(X\)-type stabilizer space onto the \(Z\)-type one \cite[Sec. 3.2]{arxiv:2407.03973}.
   This duality is fixed-point-free and involutory, so each such code is the \hyperref[topic:symplectic-doubling]{symplectic double} of a stabilizer code on \(|G|\) qubits \cite[Thm. 3.5]{arxiv:2406.09951}.
 
+  Trivariate qubit Abelian 2BGA codes use a third, dependent variable \(z=xy\) in addition to the two variables of a \hyperref[code:qcga]{BB code} \cite{arxiv:2406.19151}.
+  Such codes with check weight at most six admit bi-planar (thickness-two) Tanner graphs, and there is a criterion for determining whether a code admits a toric layout \cite{arxiv:2406.19151}.
+  Weight-five examples, such as a \([[30,4,5]]\) code, admit bi-planar toric layouts with a single long-range connection per check and depth-seven syndrome-extraction circuits, whereas weight-four codes can instead admit tangled toric layouts \cite{arxiv:2406.19151}.
+
+features:
+  rate: 'Qubit Abelian 2BGA families with fixed check weight and polynomially growing distance have vanishing rate \cite{arxiv:2607.21160}.'
+  transversal_gates:
+    - 'Several qubit Abelian 2BGA codes admit fault-tolerant logical circuits implemented via transversal operations combined with qubit permutations, obtained from code automorphism groups \cite{arxiv:2406.19151}.'
+  general_gates:
+    - |
+      Certain qubit Abelian 2BGA codes admit a constant-depth inter-code logical \(CZ\) gate between two copies of the code via the 2-copy-cup gate \cite{arxiv:2602.23307}.
+      The gate exists when the check polynomials satisfy a pre-orientation condition equivalent to a graph perfect-matching problem \cite{arxiv:2602.23307}.
+      Examples include the \hyperref[code:copycup_16_6_4]{\([[16,6,4]]\) copy-cup code} and check-weight-six codes such as \([[72,8,6]]\), \([[108,12,6]]\), and \([[144,16,6]]\) \cite{arxiv:2602.23307}.
+
 relations:
   parents:
     - code_id: qubit_generalized_homological_product_css
@@ -36,6 +50,9 @@ relations:
       detail: 'Abelian 2BGA codes reduce to qubit Abelian 2BGA codes for \(q=2\), where the sign in \(H_Z=(B^T|-A^T)\) drops out.'
     - code_id: mirror
       detail: 'Qubit Abelian 2BGA codes over \(G\) are equivalent to mirror codes on \(\mathbb{Z}_2\times G\) via Hadamard gates on one block and a qubit permutation \cite[Prop. 3.21]{arxiv:2603.05496}.'
+  cousins:
+    - code_id: translationally_invariant_stabilizer
+      detail: 'Qubit Abelian 2BGA codes admitting a toric layout have translationally invariant checks on a torus whose dimension is the number of independent variables \cite{arxiv:2406.19151}.'
 
 
 # Begin Entry Meta Information
