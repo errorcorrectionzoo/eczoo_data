@@ -11,17 +11,21 @@ name: 'Quantum tensor-product code'
 introduced: '\cite{arxiv:quant-ph/0703181,arxiv:1605.09598}'
 
 description: |
-  CSS code constructed from a tensor code. In some cases, only one of the classical codes forming the tensor code needs to be self-orthogonal. 
+  Qubit stabilizer code constructed from a binary tensor code via the CSS construction or from a quaternary tensor code via the Hermitian construction \cite{arxiv:1605.09598}. In some cases, only one of the classical codes forming the tensor code needs to be self-orthogonal. 
 
 protection: |
   If one of the classical codes forming the tensor code protects against burst errors, the resulting quantum code does also \cite{arxiv:1605.09598}.
 
 relations:
   parents:
-    - code_id: qubit_css
+    - code_id: qubit_stabilizer
   cousins:
+    - code_id: qubit_css
+      detail: 'Quantum tensor-product codes constructed from binary tensor codes are CSS codes whose classical component codes are tensor codes \cite{arxiv:1605.09598}.'
+    - code_id: stabilizer_over_gf4
+      detail: 'Quantum tensor-product codes constructed from quaternary tensor codes via the Hermitian construction are Hermitian qubit codes \cite{arxiv:1605.09598}.'
     - code_id: tensor
-      detail: 'Quantum tensor-product codes are constructed from tensor-product codes via the CSS construction.'
+      detail: 'Quantum tensor-product codes are constructed from binary tensor-product codes via the CSS construction or from quaternary tensor-product codes via the Hermitian construction \cite{arxiv:1605.09598}.'
     - code_id: reversible
       detail: 'Reversible cyclic codes can be used to construct quantum tensor-product codes \cite{arxiv:1605.09598}.'
     - code_id: q-ary_cyclic
@@ -36,6 +40,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-12-16'
     - user_id: VictorVAlbert
