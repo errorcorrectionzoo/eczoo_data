@@ -8,14 +8,15 @@ physical: qubits
 logical: qubits
 
 name: 'Twist-defect color code'
-introduced: '\cite{arxiv:1004.1838,arxiv:1006.5260,arxiv:1306.1538}'
+introduced: '\cite{arxiv:1006.5260,arxiv:1306.1538}'
 
 alternative_names:
   - 'Color code with a twist'
 
 description: |
-  A non-CSS extension of the 2D color code whose non-CSS stabilizer generators are associated with twist defects of the associated lattice.
+  A generally non-CSS extension of the 2D color code whose modified stabilizer generators are associated with twist defects of the associated lattice.
   These twists terminate domain walls that permute color labels, Pauli labels, or interchange the two.
+  Some color-permuting twists, such as those of stellated color codes, yield CSS codes \cite{arxiv:1806.02820}.
 
   For lattices with dislocations and rotational disclinations, twist-defect stabilizer generators are placed at the location of the dislocations.
   Logical dimension is determined by the genus of the underlying surface (for closed surfaces), types of boundaries (for open surfaces), and any twist defects present.
@@ -26,9 +27,7 @@ protection: |
 
 features:
   general_gates:
-    - |
-      \hyperref[topic:clifford]{Clifford gates} can be implemented via twist-based lattice surgery \cite{arxiv:1709.02318} or braiding twist defects
-      \cite{arxiv:2104.03669}.
+    - '\hyperref[topic:clifford]{Clifford gates} can be implemented by braiding twist defects that permute Pauli labels \cite{arxiv:2104.03669}.'
     - 'Domino twists \cite{arxiv:2411.05402}.'
 
 relations:
@@ -47,6 +46,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-10-13'
     - user_id: VictorVAlbert

@@ -9,22 +9,22 @@ logical: qudits
 
 # assumed to be LATTICE CODE for now, diff from code_id:color, as motivated by paper
 name: 'Modular-qudit lattice color code'
-introduced: '\cite{arxiv:1503.08800}'
+introduced: '\cite{doi:10.1109/CIG.2010.5592860,arxiv:1503.08800}'
 
 description: |
   Extension of the color code to lattices of modular qudits.
   Codes are defined analogously to qubit color codes on suitable lattices of any spatial dimension, but a directionality is required in order to make the modular-qudit stabilizers commute.
-  This can be done by puncturing a hyperspherical lattice \cite{arxiv:1311.0879} or constructing a star-bipartition; see \cite[Sec. III]{arxiv:1503.08800}.
+
+  The required directionality comes from a star-bipartition of the lattice vertices, with Pauli operators on one of the two vertex sets replaced by their complex conjugates \cite[Sec. III]{arxiv:1503.08800}.
+  Puncturing a hyperspherical lattice \cite{arxiv:1311.0879} or cutting out a block with suitable boundaries yields codes encoding a single logical qudit \cite[Sec. III]{arxiv:1503.08800}.
   Logical dimension is determined by the genus of the underlying surface (for closed surfaces), types of boundaries (for open surfaces), and/or any twist defects present.
 
 features:
   transversal_gates:
-    - 'Some modular-qudit lattice color codes on \(D\)-dimensional lattices can transversally implement a gate at the \((D-1)\)st level of the \hyperref[topic:qudit-clifford-hierarchy]{qudit Clifford hierarchy} \cite{arxiv:1503.08800}.'
+    - 'On \(D\)-dimensional lattices, codes whose \(X\)-type stabilizers lie on \(\nu\)-cells support transversal gates in the \(\nu\)th level of the \hyperref[topic:qudit-clifford-hierarchy]{qudit Clifford hierarchy} if \(\nu! \neq 0\) modulo the qudit dimension, saturating the \hyperref[topic:bk-bound]{Bravyi-Koenig bound} for \(\nu=D\) \cite[Thm. 1]{arxiv:1503.08800}.
+      In particular, 3D modular-qudit color codes admit transversal non-Clifford gates in the third level of the hierarchy for every qudit dimension \cite[Thm. 2]{arxiv:1503.08800}.'
 
   general_gates:
-    - 'Modular-qudit lattice color codes whose \(X\)-type stabilizers are placed on cells of dimension \(\nu\) support transversal gates in the \(\nu\)th level of the \hyperref[topic:qudit-clifford-hierarchy]{qudit Clifford hierarchy} as long as \(\nu! \neq 0\) modulo the qudit dimension \cite[Thm. 1]{arxiv:1503.08800}.
-      These codes saturate the \hyperref[topic:bk-bound]{Bravyi-Koenig bound}.
-      In particular, 3D modular-qudit color codes admit a transversal modular-qudit \(T\) gate.'
     - 'For odd prime qudit dimension, charge-and-color-permuting twist defects can be used to implement generalized \hyperref[topic:clifford]{Clifford gates} \cite{arxiv:2110.08680}.'
 
   decoders:
@@ -49,6 +49,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-12-16'
     - user_id: VictorVAlbert

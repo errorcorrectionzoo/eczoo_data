@@ -37,11 +37,11 @@ features:
   encoders:
     - 'Quadratic algorithm: This technique works for all linear block codes and encodes using matrix multiplication \cite{doi:10.1145/258533.258575}.'
     - 'Using the non-Abelian Fast Fourier Transform and exploiting the symmetry of the underlying graph, an encoding algorithm that requires \(O(n^{4/3})\) has been devised in \cite{doi:10.1145/258533.258575}.'
-    - 'A modified construction yields codes that may be encoded in linear time yet maintain similar performance \cite{doi:10.1109/18.556668}.'
+    - 'A recursive construction from error-reduction codes yields asymptotically good codes that are encodable and decodable in linear time but correct fewer errors on average than expander codes of similar rate \cite{doi:10.1109/18.556668}. A variant matches the average-case error correction of expander codes at the cost of worst-case error correction \cite[Sec. VII]{doi:10.1109/18.556668}.'
 
   decoders:
-    - 'Parallel decoding algorithm corrects a fraction \(\delta_0^2/48\) of errors for Tanner codes \cite{doi:10.1109/18.556667}. A modification of said algorithm improves the fraction to \(\delta_0^2/4\) with no extra cost to complexity \cite{doi:10.1109/18.910593}.'
-    - 'Soft-decision linear-time decoder correcting errors almost up to half of the Blokh-Zyablov bound \cite{doi:10.1109/TIT.2005.846392}.'
+    - 'Parallel decoding algorithm corrects a fraction \(\delta_0^2/48\) of errors for Tanner codes \cite{doi:10.1109/18.556667}. For bipartite \(G\), a modification of said algorithm with the same complexity corrects a fraction of errors that approaches \(\delta_0^2/4\) as the ratio of the second-largest eigenvalue of \(G\) to the minimum distance of \(C_0\) goes to zero \cite[Thm. 2]{doi:10.1109/18.910593}.'
+    - 'Soft-decision linear-time decoder that corrects a fraction of errors up to almost half of the Zyablov bound for a modified expander-code construction \cite[Thm. 14]{doi:10.1109/TIT.2005.846392}.'
 
 
 realizations:
@@ -58,6 +58,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert
