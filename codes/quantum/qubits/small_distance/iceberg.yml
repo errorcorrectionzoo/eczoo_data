@@ -35,7 +35,7 @@ features:
     - 'Adaptive constant-depth circuit with geometrically local gates and measurements throughout \cite{arxiv:1906.08890,arxiv:2112.03061}.'
 
   transversal_gates:
-    - 'Transversal CNOT gates between two code blocks perform logical CNOT gates between all pairs of corresponding logical qubits \cite[Sec. VII]{arxiv:quant-ph/9702029}. Gates between selected logical qubits, e.g., two in the same block, are performed after teleporting these qubits into otherwise empty blocks and swapping them into corresponding positions \cite[Sec. VII]{arxiv:quant-ph/9702029}.'
+    - 'Logical gates between selected logical qubits, e.g., two in the same block, are performed by teleporting them into otherwise empty blocks, swapping them into corresponding positions, and applying transversal gates \cite[Sec. VII]{arxiv:quant-ph/9702029}.'
     - 'For \(2m\) being a multiple of four, this code houses a transversal representation of the single-qubit Clifford group \cite[Sec. 3.1]{arxiv:1609.08172}. Its \(n\)-block version houses a transversal representation of the \(n\)-qubit Clifford group \cite[Secs. 3.1 and 3.4]{arxiv:1609.08172}. The commutant of transversal representations of the Clifford group contains qubit permutations and projections onto the \([[2m,2m-2,2]]\) error-detecting code \cite{arxiv:2504.12263}.'
   general_gates:
     - 'Logical SWAP gates can be performed fault tolerantly using an ancilla qubit \cite[Sec. VII]{arxiv:quant-ph/9702029}.'
@@ -60,7 +60,6 @@ notes:
   - 'The code solves \cite{arxiv:1701.01828} the mean king''s measurement problem \cite{doi:10.1103/PhysRevLett.58.1385}.'
   - 'The code is useful for entanglement distillation \cite{arxiv:2408.15936}.'
   - 'The code is used in a partially fault-tolerant implementation of the QAOA algorithm \cite{arxiv:2409.12104}.'
-  - 'Concatenating the \([[4,2,2]]\) code (\(m=2\)) with the \([[6,2,2]]\) \(C_6\) code yields a single-error-correcting code for \(SU(2)\) lattice gauge theory truncated at \(j_{\max}=1/2\) that is locally the \([[12,2,4]]\) carbon code \cite[Sec. VI]{arxiv:2511.13721}.'
 
 
 relations:
@@ -88,8 +87,6 @@ relations:
       detail: 'The \([[2m,2m-2,2]]\) error-detecting code for \(m=4\) is a color code defined on a single octagon of the 4.8.8 tiling.'
     - code_id: ampdamp
       detail: 'The \([[2m,2m-2,2]]\) error-detecting code \cite{arxiv:quant-ph/0402067} and its relative with single stabilizer \(XX\cdots X\) \cite[Sec. III]{arxiv:quant-ph/0302006} admit continuous QEC against detected \hyperref[topic:ad]{AD} errors (i.e., spontaneous emissions) via Markovian feedback and a driving Hamiltonian. The time and location of each emission must be known from continuous monitoring of the environment.'
-    - code_id: gauss_law
-      detail: 'For \(m=2\), the codespace of the \([[2m,2m-2,2]]\) error-detecting code is spanned by four-qubit representations of the gauge-invariant states at a three-link vertex of \(SU(2)\) lattice gauge theory truncated at \(j_{\max}=1/2\) \cite[Sec. VI]{arxiv:2511.13721}. Its stabilizers thus impose Gauss'' law at the vertex, as the checks of the Gauss'' law code do for a fermionic \(\mathbb{Z}_2\) gauge theory.'
 
 
 # Begin Entry Meta Information
