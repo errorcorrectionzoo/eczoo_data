@@ -12,13 +12,16 @@ short_name: 'BW'
 introduced: '\cite{doi:10.1017/S1446788700025064,doi:10.24033/asens.1241}'
 
 description: |
-  Member of a family of \(2^{m+1}\)-dimensional lattices, denoted as BW\(_{2^{m+1}}\), that are the densest lattices known.
+  Member of a family of \(2^{m+1}\)-dimensional lattices, denoted as BW\(_{2^{m+1}}\), that includes the densest lattices known in dimensions 4, 8, and 16 \cite{doi:10.1109/18.21245}.
   Members include the integer square lattice \(\mathbb{Z}^2\), \(D_4\), the Gosset \(E_8\) lattice, and the \(\Lambda_{16}\) lattice, corresponding to \(m\in\{0,1,2,3\}\), respectively.
 
-  Its automorphism group is the \hyperref[topic:clifford]{real Clifford group} \cite{arxiv:math/0001038,arxiv:0712.1939,arxiv:2404.17677}.
+  Its automorphism group is an index-two subgroup of the \hyperref[topic:clifford]{real Clifford group} in all dimensions except eight \cite[Sec. 5]{arxiv:math/0001038}\cite[Sec. 5]{arxiv:0712.1939} (see Ref. \cite[Thm. II.9]{doi:10.24033/asens.1241} for dimensions 16 and higher).
+  In dimension eight, it is the Weyl group \(W(E_8)\), which contains an index-two subgroup of the real Clifford group with index 270 \cite[Table 1]{arxiv:0712.1939}\cite[Sec. 5]{arxiv:math/0001038}.
+  The full real Clifford group is the automorphism group of the balanced BW lattice, a lattice over \(\mathbb{Z}[\sqrt{2}]\) whose rational part is the BW lattice \cite[Sec. 5]{arxiv:math/0001038}\cite[App. A]{arxiv:2404.17677}.
 
 protection: |
   BW lattices in dimension \(2^{m+1}\) have a nominal coding gain of \(2^{m/2}\).
+  Because this gain grows only as the square root of the dimension, BW lattices are not the densest lattices in sufficiently large dimensions \cite[Sec. 6]{doi:10.1017/S1446788700025064}.
   Their kissing number is \(K_{\text{min}} = \prod_{i=1}^{m+1} (2^i + 2)\).
 
 relations:
@@ -34,7 +37,7 @@ relations:
       detail: 'Stabilizer states can be mapped into the first lattice shell of a BW lattice over a cyclotomic field, while the \hyperref[topic:clifford]{Clifford group} is related to the symmetry group of the lattice \cite{arxiv:2404.17677}.'
     # also in clifford_group
     - code_id: qudit_stabilizer
-      detail: 'Modular-qudit stabilizer states can be mapped into the first lattice shell of a BW lattice over a cyclotomic field, while the modular-qudit Clifford group is related to the symmetry group of the lattice \cite{arxiv:2404.17677}.'
+      detail: 'For one and two qutrits and one five-dimensional qudit, analogues of BW lattices over cyclotomic fields have stabilizer states as minimal vectors and the modular-qudit Clifford group, up to phases, as automorphism group \cite[App. A]{arxiv:2404.17677}. Unlike for BW lattices, the two-qutrit lattice is not the tensor square of the one-qutrit lattice \cite[App. A]{arxiv:2404.17677}.'
     - code_id: t-designs
       detail: 'BW lattices support Grassmannian 6-designs \cite{arXiv:0712.1939}.'
     - code_id: grassmannian
@@ -45,6 +48,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert
