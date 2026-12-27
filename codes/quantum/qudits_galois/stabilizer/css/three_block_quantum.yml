@@ -11,7 +11,7 @@ name: 'Three-block CSS code'
 introduced: '\cite{arxiv:2506.16910,arxiv:2508.10714}'
 
 description: |
-  Galois-qudit CSS code constructed from three pairwise commuting square matrices \(A\), \(B\), and \(C\); the case \(t=3\) of \hyperref[code:multi_block_quantum]{multi-block CSS codes}. The four-term chain complex underlying the code provides a complete set of metachecks in one basis, given by explicit closed-form check matrices.
+  Galois-qudit CSS code constructed from three pairwise commuting square matrices \(A\), \(B\), and \(C\); the case \(t=3\) of \hyperref[code:multi_block_quantum]{multi-block CSS codes}. The four-term chain complex underlying the code provides metachecks in one basis, given by explicit closed-form check matrices.
 
   The complex \(\text{mbc}(A,B,C)\) has boundary matrices \cite{arxiv:2506.16910}
   \begin{align}
@@ -29,7 +29,9 @@ description: |
   \end{align}
   which satisfy \(Q_1 Q_2 = 0\) and \(Q_2 Q_3 = 0\) whenever the three blocks commute.
   The level-one code \(\text{CSS}(Q_1,Q_2^T)\) has \(H_X = Q_1\) and \(H_Z = Q_2^T\), with qudits arranged in three blocks.
-  The matrix \(M_Z = Q_3^T\) satisfies \(M_Z H_Z = 0\) and provides a complete set of \(Z\)-type metachecks; the mirror level-two code \(\text{CSS}(Q_2,Q_3^T)\) instead admits \(X\)-type metachecks provided by \(Q_1\).
+  The matrix \(M_Z = Q_3^T\) satisfies \(M_Z H_Z = 0\) and provides \(Z\)-type metachecks.
+  Adding homologically nontrivial relations among the \(Z\)-type checks as further metachecks can increase the single-shot distance \cite[Sec. III.E]{arxiv:2506.16910}.
+  The mirror level-two code \(\text{CSS}(Q_2,Q_3^T)\) instead admits \(X\)-type metachecks provided by \(Q_1\).
 
   For qubit codes, minus signs can be dropped, and the level-one code can be written as \cite{arxiv:2508.10714}
   \begin{align}
@@ -59,5 +61,7 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-07-18'
