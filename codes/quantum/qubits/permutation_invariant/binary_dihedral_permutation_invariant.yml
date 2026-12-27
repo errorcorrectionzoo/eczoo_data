@@ -13,13 +13,14 @@ introduced: '\cite{arxiv:2310.17652}'
 description: |
   Multi-qubit PI code designed to realize gates from the binary dihedral group transversally.
   Can also be interpreted as a single-spin code.
-  The codespace projection is a projection onto an irrep of the \textit{binary dihedral group} \( \mathsf{BD}_{2N} = \langle\omega I, X, P\rangle \) of order \(8N\), where \( \omega \) is a \( 2N \)th root of unity, and \( P = \text{diag} ( 1, \omega^2) \).
+  The codespace projection is a projection onto an irrep of the \textit{binary dihedral group} \( \mathsf{BD}_{2N} = \langle -iX, \text{diag} ( \omega^{-1}, \omega) \rangle \) of order \(8N\), where \( \omega = e^{i\pi/(2N)} \) \cite[Sec. II-D]{arxiv:2310.17652}.
 
-  The construction includes three families and a handful of particular codes.
-  The first family has parameters \(((2m+3,2,3))\) for \(m\) not a power of two, realizing binary dihedral transversal gates that are not possible to realize in any qubit stabilizer code \cite[Prop. 1]{arxiv:2310.17652}.
-  The second family is the case of \(m\) being a power of two, corresponding to \(((2^{m-1}+3,2,3))\) codes, each realizing a member of the \term{Clifford hierarchy} transversally.
-  The third family consists of \(((n,2,d))\) codes with \(n = \frac{1}{4}(3d^2+6d-7+2(d\text{ mod }8) )\), realizing \(S\) and \(T\) gates transversally.
-  The handful of codes have distance 5 (7, 9, 11, 13) and encode in 27 (49, 73, 107, 147) qubits, all realizing transversal \(T\) gates.
+  The construction includes three families.
+  The first family has parameters \(((2m+3,2,3))\) for \(m\) not of the form \(2^r\) or \(3\cdot 2^r\).
+  Its codes realize \(\mathsf{BD}_{2m}\) transversally if three does not divide \(m\), and \(\mathsf{BD}_{2m/3}\) otherwise, which is not possible in any qubit stabilizer code \cite[Prop. 1 and Sec. IV-B]{arxiv:2310.17652}.
+  The second family is the case \(m=2^{r-1}\), \(r\geq 3\), giving \(((2^r+3,2,3))\) codes that realize \(\mathsf{BD}_{2^r}\), a group contained in the \(r\)th level of the \term{Clifford hierarchy}, transversally \cite[Secs. II-D and IV-B]{arxiv:2310.17652}.
+  The third family, conjectured to exist for all odd \(d\), consists of \(((n,2,d))\) codes with \(n = \frac{1}{4}(3d^2+6d-7+2(d\text{ mod }8) )\), realizing \(S\) and \(T\) gates transversally \cite[Sec. IV-C]{arxiv:2310.17652}.
+  Members of the third family with distance 5 (7, 9, 11, 13) and 27 (49, 73, 107, 147) qubits have been constructed numerically \cite[App. D]{arxiv:2310.17652}.
 
 features:
   transversal_gates:
@@ -35,15 +36,15 @@ relations:
     - code_id: small_distance_quantum
       detail: 'The first and second families of binary dihedral PI codes have distance three, and the third family has the member \(((27,2,5))\).'
     - code_id: combinatorial_permutation_invariant
-      detail: 'The \(Q_{3,1,2m-4,+}\) and \(Q_{3,1,2^m-4,+}\) combinatorial PI codes reduce to the \(((2m+3,2,3))\) and \(((2^{m-1}+3,2,3))\) binary dihedral PI codes, respectively \cite[Prop. 5.6]{arxiv:2310.05358} (see also \cite{arxiv:2411.13142}).'
+      detail: 'The \(Q_{3,1,2m-4,+}\) and \(Q_{3,1,2^r-4,+}\) combinatorial PI codes reduce to the \(((2m+3,2,3))\) and \(((2^r+3,2,3))\) binary dihedral PI codes, respectively, with \(r\geq 3\) \cite[Prop. 5.6]{arxiv:2310.05358} (see also \cite{arxiv:2411.13142}).'
     - code_id: xp_stabilizer
       detail: 'Binary dihedral permutation invariant codewords form error spaces of XP stabilizer codes.'
     - code_id: diagonal_clifford
-      detail: 'The \(((2^{r-1}+3,2,3))\) family of binary dihedral PI codes realizes the same (strongly) transversal gates as the \([[2^r-1,1,3]]\) quantum RM codes, but require fewer qubits in almost all cases.'
+      detail: 'The \(((2^r+3,2,3))\) binary dihedral PI codes, \(r\geq 3\), realize the same (strongly) transversal gates as the \([[2^{r+1}-1,1,3]]\) simplex codes with fewer qubits \cite[Sec. IV-B]{arxiv:2310.17652}.'
     - code_id: stab_49_1_5
       detail: 'The \(((27,2,5))\) binary dihedral PI code realizes the \(T\) gate (strongly) transversally, but requires fewer qubits than the \([[49,1,5]]\) triorthogonal code.'
     - code_id: quantum_triorthogonal
-      detail: 'There exist binary dihedral PI codes that have distance 5 (7, 9, 11, 13) and encode in 27 (49, 73, 107, 147) qubits, all realizing transversal \(T\) gates.'
+      detail: 'Numerically constructed binary dihedral PI codes have distance 5 (7, 9, 11, 13) and encode in 27 (49, 73, 107, 147) qubits, all realizing transversal \(T\) gates \cite[Sec. IV-C]{arxiv:2310.17652}.'
     - code_id: j_gross
       detail: 'Binary dihedral PI codes can be interpreted as Clifford single-spin codes via the \hyperref[topic:dicke]{Dicke-state mapping}.'
 
@@ -52,6 +53,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-12-16'
     - user_id: VictorVAlbert
