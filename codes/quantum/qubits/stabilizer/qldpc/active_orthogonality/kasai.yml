@@ -21,9 +21,11 @@ description: |
 
   Co-designed Kasai codes for reconfigurable qubit arrays additionally require every syndrome-extraction transition permutation to commute with a fixed reference affine permutation \cite{arxiv:2604.16209}.
   In the qubit ordering along the orbits of the reference permutation, each transition is a cyclic shift within the orbits plus a permutation between them.
-  Each qubit-permutation step of syndrome extraction therefore compiles into a few global cyclic shifts \cite{arxiv:2604.16209}.
+  These shifts need not coincide across orbits \cite{arxiv:2604.16209}.
   These codes require girth at least six rather than the girth eight of the original construction.
   Instances include \([[1152,580,\leq 12]]\), \([[2304,1156,\leq 14]]\), and the movement-compatible \([[2304,1156,\leq 16]]\) and \([[4608,2308,\leq 22]]\) \cite{arxiv:2604.16209}.
+  In these instances, the reductions of the affine permutations modulo \(P/3\) generate an Abelian group of order \(P/3\) \cite{arxiv:2604.16209}.
+  Each qubit-permutation step of syndrome extraction then compiles into a few global cyclic shifts, up to a small row permutation \cite{arxiv:2604.16209}.
 
   The original instance is a \((3,12)\)-regular, girth-eight \([[9216,4612,\leq 24]]\) code with \(P=768\) and rate approximately \(0.5004\) \cite{arxiv:2601.08824}\cite[Table 3]{arxiv:2604.15307}.
   It attains a frame error rate of \(10^{-8}\) on the depolarizing channel at physical error rate \(4\%\) under BP decoding with post-processing \cite{arxiv:2601.08824}.
@@ -56,6 +58,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-12-05'
     - user_id: VictorVAlbert
