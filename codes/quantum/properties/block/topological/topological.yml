@@ -22,7 +22,7 @@ description: |
   \subsection{2D topological codes}
 
   The physical Hilbert space of 2D topological codes consists of \(n\) subsystems which lie on edges, vertices, or faces of a tessellation of a 2D surface \(\Sigma^2\).
-  2D topological order requires weight-four (four-body) Hamiltonian terms, i.e., it cannot be stabilized via weight-two (two-body) or weight-three (three-body) terms on nearly Euclidean geometries of qubits or qutrits \cite{arxiv:quant-ph/0308021,arxiv:1102.0770,arxiv:1803.02213}.
+  For commuting Hamiltonians on nearly Euclidean geometries of qubits or qutrits, 2D topological order requires weight-four (four-body) terms, i.e., it cannot be stabilized via weight-two (two-body) or weight-three (three-body) terms \cite{arxiv:quant-ph/0308021,arxiv:1102.0770,arxiv:1803.02213}.
 
   For subsystems with finite local dimension, topologically ordered phases are defined by their \textit{anyons} \cite{doi:10.1007/BF02727953,doi:10.1063/1.524510,doi:10.1103/PhysRevLett.49.957,doi:10.1063/1.2810672}, which are local bulk excitations of the code Hamiltonian defined on a lattice; see Refs. \cite{doi:10.1007/BF01877742,doi:10.1007/BF01646454,arxiv:1804.03203} for more rigorous formulations.
 
@@ -61,7 +61,8 @@ description: |
   Other functions of code states extract the topological \(S\)-matrix \cite{arxiv:1111.2342,arxiv:1407.2926} and the chiral central charge \(c_-\) \cite{arxiv:2110.06932}.
   No observable can distinguish topological order from product states \cite[Appx. I]{arxiv:2106.12627}.
 
-  There is no 1D bosonic topological order at nonzero temperature \cite{arxiv:1804.05457,arxiv:2511.14699}, and no commuting-projector model with nontrivial 2D topological order at nonzero temperature \cite{arxiv:1106.6026} (see also Ref. \cite{arxiv:0904.4492}). 
+  There is no 1D bosonic topological order at zero temperature \cite{arxiv:2511.14699} or at nonzero temperature \cite{arxiv:1609.06636,arxiv:2609.35973}.
+  There is no commuting-projector model with nontrivial 2D topological order at nonzero temperature \cite{arxiv:1106.6026} (see also Ref. \cite{arxiv:0904.4492}).
   General thermal states are separable above a sufficiently high temperature \cite{arxiv:2403.16850}.
 
   \subsection{3D and higher-dimensional topological codes}
@@ -74,7 +75,7 @@ description: |
   This data is in one-to-one correspondence with pointed fusion two-categories \cite{arxiv:1704.04221}.
 
   Phases with fermionic point-like excitations are examples of \textit{beyond-group-cohomology phases} \cite{arxiv:1403.1467}.
-  They have been classified \cite{arxiv:1801.08530}, and some of them can be described by a two-gauge theory \cite{arxiv:2110.14644}.
+  They have been classified \cite{arxiv:1801.08530}, and some of them can be described by a two-gauge theory \cite{arxiv:1808.09394}.
 
   The classification of 4D \cite{arxiv:2104.04534} and higher-dimensional \cite{arxiv:1405.5858,arxiv:1702.00673,arxiv:2003.06663} topological phases is ongoing.
 
@@ -84,8 +85,9 @@ description: |
 
 
 protection: |
-  Geometrically local 2D commuting-projector topological code Hamiltonians satisfy the two \hyperref[topic:tqo]{topological quantum order (TQO) conditions}, TQO-1 and TQO-2 \cite{arxiv:1001.4363,arxiv:1001.0344,arxiv:1810.02428,arxiv:2010.15337}.
-  For geometrically local frustration-free Hamiltonians, LTQO generalizes the TQO conditions, and LTQO together with the Local-Gap condition yields stability of the spectral gap under sufficiently weak quasi-local perturbations \cite{arxiv:1109.1588,arxiv:2110.11194}.
+  Geometrically local commuting-projector code Hamiltonians that satisfy the two \hyperref[topic:tqo]{topological quantum order (TQO) conditions}, TQO-1 and TQO-2, have a spectral gap that is stable under sufficiently weak short-range perturbations \cite{arxiv:1001.0344,arxiv:1001.4363}.
+  The toric-code Hamiltonian satisfies both conditions, while a modified local commuting Hamiltonian with the same ground space satisfies only TQO-1 and has an unstable gap \cite{arxiv:1001.0344}.
+  For geometrically local frustration-free Hamiltonians, LTQO generalizes the TQO conditions, and LTQO together with the Local-Gap condition yields stability of the spectral gap under sufficiently weak quasi-local perturbations \cite{arxiv:1109.1588,arxiv:1810.02428,arxiv:2010.15337}.
 
   \begin{defterm}{TQO conditions}
   \label{topic:tqo}
@@ -99,7 +101,8 @@ protection: |
   This condition implies that any operator supported solely on \(X\) cannot distinguish the global projector from the local one \cite{arxiv:1001.4363,arxiv:2405.19412}.
   \end{defterm}
 
-  A notion of topological order generalizing both the \hyperref[topic:cleaning-lemma]{cleaning lemma} and the \hyperref[topic:tqo]{TQO conditions} is \textit{homogeneous topological order} \cite{arxiv:2009.13551}.
+  \textit{Homogeneous topological order} requires every region whose distance-\(a\) neighborhood, for a fixed microscopic length \(a\), lies in a union of disjoint balls to be correctable, i.e., logical operators can be \hyperref[topic:cleaning-lemma]{cleaned} off any such region \cite{arxiv:2009.13551}.
+  Its requirement of indistinguishability up to the system size is stronger than that of the \hyperref[topic:tqo]{TQO conditions} \cite[Sec. 4]{arxiv:2009.13551}.
   Related topological order definitions include equivalence under coarse-graining (i.e., renormalization group) \cite{arxiv:1406.5090,arxiv:1407.8203}.
   See \cite[Sec. 4]{arxiv:2009.13551} for a discussion.
 
@@ -141,7 +144,7 @@ relations:
       detail: |
         Codespace of a topological code is typically the ground-state or low-energy subspace of a geometrically local Hamiltonian admitting a topological phase.
         Logical qubits can also be created via lattice defects or by appropriately scheduling measurements of gauge generators (see Floquet codes).
-        Geometrically local frustration-free code Hamiltonians on Euclidean manifolds are stable with respect to sufficiently weak quasi-local perturbations when they satisfy local topological quantum order together with the Local-Gap condition \cite{arxiv:1109.1588,arxiv:2110.11194}.
+        Geometrically local frustration-free code Hamiltonians on Euclidean manifolds are stable with respect to sufficiently weak quasi-local perturbations when they satisfy local topological quantum order together with the Local-Gap condition \cite{arxiv:1109.1588}.
   cousins:
     - code_id: cluster_state
       detail: 'There exist necessary and sufficient conditions for a family of cluster states to exhibit the TQO-1 property \cite{arxiv:2112.02502}.'
