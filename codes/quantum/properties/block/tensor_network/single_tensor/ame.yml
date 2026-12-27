@@ -10,7 +10,7 @@ name: 'Perfect-tensor code'
 
 alternative_names:
   - 'Absolutely maximally entangled (AME) code'
-  - 'Perfect maximally multipartite entangled state (MMES) code'
+  - 'Perfect MMES code'
 
 description: |
   Block quantum code encoding one subsystem into an odd number \(n\) subsystems whose encoding isometry is a perfect tensor.
@@ -51,6 +51,7 @@ notes:
   - '\(d\)-uniform states are useful for masking quantum information \cite{arxiv:2009.12497}.'
   - 'Quantum simulation of approximately \(d\)-uniform states is similar to that with random-state inputs in terms of Trotter error \cite{arxiv:2406.02379}.'
   - 'See Ref. \cite{arxiv:2508.04777} for a review.'
+  - 'AME states can be found numerically by optimizing neural-network state ansatzes \cite{arxiv:1806.08781} or with graph-based optimizers such as PyTheus \cite{arxiv:2210.09980}.'
 
 
 relations:
@@ -62,6 +63,7 @@ relations:
       detail: |
         \hyperref[topic:ame]{AME states} for even \(n\) are examples of quantum MDS codes with no logical qubits \cite{arxiv:quant-ph/0310137,arxiv:1701.03359,arxiv:1907.11253}.
         Quantum MDS \([[n,1,(n+1)/2]]_q\) codes, which exist for any prime power \(q\) and odd \(3\leq n\leq q\) \cite{arxiv:quant-ph/0312164}, are perfect-tensor codes.
+        Conversely, every finite-dimensional perfect-tensor code \(((n,q,(n+1)/2))\) saturates the quantum Singleton bound \(K\leq q^{n-2(d-1)}\) and is therefore quantum MDS.
     - code_id: combinatorial_design
       detail: |
         Combinatorial designs and \(d\)-uniform quantum states are related \cite{arxiv:1506.08857,arxiv:1708.05946,arxiv:2111.04055}.
@@ -80,8 +82,6 @@ relations:
       detail: 'Perfect tensors are useful for quantum secret sharing and open-destination multi-party teleportation \cite{arxiv:1204.2289,arxiv:1306.2536,doi:10.1007/s11128-022-03723-2}.'
     - code_id: qubit_stabilizer
       detail: 'The codespace of a qubit stabilizer code with \hyperref[topic:quantum-weight-enumerator]{pure distance} \(d_{\textnormal{pure}}\) is a \((d_{\textnormal{pure}}-1)\)-uniform space.'
-    - code_id: reinforcement_learning
-      detail: 'AME states can be found by optimizing a neural-network state ansatz with artificial bee colonization followed by pattern and gradient search \cite{arxiv:1806.08781} or by graph-based optimizers like PyTheus \cite{arxiv:2210.09980}.'
     - code_id: cws
       detail: 'CWS codes can be constructed from \((d-1)\)-uniform states \cite{arxiv:2405.06142}.'
     - code_id: covariant
