@@ -19,12 +19,13 @@ description: |
   There exists an invariant that can be computed to uniquely characterize the anyons of a state in an Abelian quantum-double topological phase \cite{arxiv:1407.2926}.
 
 protection: |
-  Error-correcting properties established in Ref. \cite{arxiv:1804.03203} using operator algebra theory.
-  Correcting the maximum number of correctable errors is \(NP\)-complete \cite{arxiv:2404.08552}.
+  On the infinite plane, the anyon superselection structure of the Abelian quantum double model is braided tensor equivalent to the representation category of the quantum double \(D(G)\) \cite[Sec. 5]{arxiv:1804.03203}.
+  This structure is stable under sufficiently local, translation-invariant perturbations that do not close the gap, assuming a finite-energy criterion on the excitations \cite[Sec. 5]{arxiv:1804.03203}.
+  Correcting the maximum number of correctable errors is \(NP\)-complete in general, but can be done in polynomial time for the \(G=\mathbb{Z}_2\) toric code using minimum-weight perfect matching \cite[Sec. 8]{arxiv:2404.08552}.
 
 features:
   encoders:
-    - 'Any geometrically local unitary circuit connecting two quantum double models whose groups are not isomorphic must have depth at least linear in \(n\) \cite{arxiv:1407.2926}.'
+    - 'Any geometrically local unitary circuit connecting ground states of two quantum double models with non-isomorphic Abelian groups has depth at least linear in the system diameter \cite[Thm. 4.2]{arxiv:1407.2926}. On an \(L\times L\) lattice with \(n=\Theta(L^2)\), this depth is of \hyperref[topic:asymptotics]{order} \(\Omega(\sqrt{n})\).'
   decoders:
     - 'Efficient decoder correcting below the code distance \cite{arxiv:2404.08552}.'
 
