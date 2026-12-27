@@ -19,7 +19,7 @@ description: |
   Codewords for a qubit code (\(q=2\)) consist of a coherent state \(|\alpha\rangle\) projected onto a subspace of Fock state number modulo \(2(S+1)\). The logical state \(|\overline{0}\rangle\) is in the \(\{|0\rangle , |2(S+1)\rangle , |4(S+1)\rangle \cdots \}\) Fock-state subspace, while \(|\overline{1}\rangle\) is in the \(\{|(S+1)\rangle, |3(S+1)\rangle , |5(S+1)\rangle , |7(S+1)\rangle \cdots \}\) subspace.
   These projected coherent states make up generalized cat states \cite{doi:10.1016/0031-8914(74)90215-8,doi:10.1007/BF02581033}.
 
-  The \textit{truncated four-component cat (T4C) code} is an approximate version of the \(S=1\) cat code whose codewords are supported on the odd Fock states \(\{|1\rangle,|5\rangle\}\) and \(\{|3\rangle,|7\rangle\}\) \cite{arxiv:2004.09322}.
+  The \textit{truncated four-component cat (T4C) code} is an approximate odd-parity counterpart of the \(S=1\) cat code, with codewords supported on Fock states \(\{|1\rangle,|5\rangle\}\) and \(\{|3\rangle,|7\rangle\}\) \cite{arxiv:2004.09322}.
 
 protection: 'Due to the spacing between sets of Fock states, the distance between two distinct logical states is \(d=S+1\). Hence, this code is able to detect up to \(S\) \hyperref[topic:ad]{photon-loss} errors.'
 #In addition, the codewords have \(Z_{S+1}\) rotational symmetry in phase space, and rotation errors up to angle \(\frac{\pi}{S+1}\) are correctable.'
@@ -37,7 +37,7 @@ features:
 
   decoders:
     - 'Measuring the Fock-state number modulo \(S+1\) can be used to determine if \hyperref[topic:ad]{photon-loss} or excitation errors occurred. For \(S=1\), this is the occupation number parity \cite{arxiv:1901.08071}.'
-    - 'All-optical decoder for the \(S=1\) code that corrects single \hyperref[topic:ad]{photon losses} \cite{arxiv:2108.12225} based on Knill error correction (see also telecorrection \cite{arxiv:quant-ph/0601066}), which is based on teleportation \cite{arxiv:quant-ph/0410199,arxiv:quant-ph/0312190}.'
+    - 'All-optical decoder for the \(S=1\) code that corrects single \hyperref[topic:ad]{photon losses} \cite{arxiv:2108.12225} based on Knill error correction, which is based on teleportation \cite{arxiv:quant-ph/0410199,arxiv:quant-ph/0312190}.'
 
   fault_tolerance:
     - 'Universal set of error-corrected operations tolerating a single \hyperref[topic:ad]{photon loss} and an arbitrary ancilla fault \cite{arxiv:2310.20578}.'
