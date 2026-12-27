@@ -18,17 +18,17 @@ alternative_names:
 description: |
   A single-error-detecting fermion-into-qubit encoding defined on a 2D qubit lattice whose stabilizers are associated with loops in the lattice.
   For the square-lattice edge ordering used in Ref. \cite{arxiv:2201.05153}, the BKSF logical operators coincide with exact 2D bosonization on the dual lattice after relabeling \(X\) and \(Y\).
-  The code can be generalized to a single error-correcting code (i.e., with distance three) on graphs of degree \(\geq 6\) \cite{arxiv:1810.05274}.
+  The code can be generalized to a single-error-correcting code on certain graphs of even vertex degree at least six \cite{arxiv:1810.05274}.
 
 protection: |
   The code can detect single-qubit errors \cite{arxiv:1812.08190}.
-  A generalized BKSF code has distance 3 on a graph with degree \(\geq 6\) \cite{arxiv:1810.05274}.
+  A generalized BKSF code corrects all single-qubit errors on 3-connected graphs whose vertices all have even degree at least six and whose vertex pairs share at most two edges \cite{arxiv:1810.05274}.
   The original BKSF code cannot correct all single-qubit errors on regular graphs of degree at most six, regardless of the edge ordering \cite{arxiv:1810.05274}.
 
 relations:
   parents:
     - code_id: mlsc
-      detail: 'The BKSF code can be thought of as a particular MLSC \cite{arxiv:1812.08190}.'
+      detail: 'The BKSF code can be thought of as a particular MLSC \cite{arxiv:1812.08190}. Unlike the square-lattice MLSC of Ref. \cite{arxiv:1812.08190}, which corrects all single-qubit errors, the original BKSF code cannot correct all single-qubit errors on regular graphs of degree at most six \cite{arxiv:1810.05274}.'
 # cousins:
 #   - code_id: triangular_color
 #     detail: 'The square-lattice BKSF encoding \cite{arxiv:1810.05274} has the excitation structure as one of the toric codes underlying the 2D color code \cite{manual:{Compact fermion to qubit mappings for quantum simulation}}.'
