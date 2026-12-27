@@ -24,7 +24,7 @@ description: |
     \end{split}
   \end{align}
   showing that the phase-flip code stores information in the total parity of the qubits.
-  For example, an early code realized in devices is the 2-qubit phase-flip code \cite{arxiv:quant-ph/0006088}, whose \(\pm\)-basis codewords are the Bell states \(\left(|00\rangle+|11\rangle\right)/\sqrt{2}\) and \(\left(|01\rangle+|10\rangle\right)/\sqrt{2}\).
+  For example, an early code realized in devices is the 2-qubit phase-flip code \cite{arxiv:quant-ph/9811068}, whose \(\pm\)-basis codewords are the Bell states \(\left(|00\rangle+|11\rangle\right)/\sqrt{2}\) and \(\left(|01\rangle+|10\rangle\right)/\sqrt{2}\).
 
 
 protection: |
@@ -32,15 +32,16 @@ protection: |
   Phase-flip code corrects phase-flip errors \(Z\) on \(\left\lfloor (n-1)/2\right\rfloor\) qubits and does not detect any bit-flip errors \(X\).
 
   Because they protect against only one type of noise, both codes can be thought of as a classical \([n,1,n]\) repetition code embedded in a quantum system.
-  Nevertheless, the phase-flip code can offer some degree of protection in particular physical systems based on superconducting circuits \cite{arxiv:1205.1836,arxiv:2303.17810}.
+  Nevertheless, the phase-flip code can offer some degree of protection in particular physical systems based on superconducting circuits \cite{arxiv:1205.1836}.
+  Under relaxation and dephasing, the bit-flip code cannot beat the break-even point, while the phase-flip code can beat it only in dephasing-limited systems (\(T_1 > 2T_2^*\)) with sufficiently small gate errors \cite{arxiv:2303.17810}.
 
 features:
   encoders:
     - 'Non-deterministic encoders for various specific states of the 2-qubit phase-flip code \cite{arxiv:quant-ph/0408064}.'
     - 'Fault-tolerant GHZ-state preparation with small qubit registers \cite{arxiv:0709.4539}.'
-    - 'Unitary circuit of depth logarithmic in \(n\) \cite{arxiv:1807.05572}. Any circuit has to have range \(n\) because GHZ states are locally indistinguishable \cite{arxiv:1910.08980}.'
+    - 'Unitary circuit of depth logarithmic in \(n\) \cite{arxiv:1807.05572}. On a line, \(\mathbb{Z}_2\)-symmetric circuits preparing an \(n\)-qubit GHZ state from \(|+\rangle^{\otimes n}\) require range at least \((n-1)/2\), which suffices for odd \(n\) \cite{arxiv:1910.08980}.'
     - 'Adaptive constant-depth circuit with geometrically local gates and measurements throughout \cite{arxiv:1906.08890,arxiv:2112.03061}.'
-    - 'Lindbladian-based dissipative encoding and autonomous QEC passively protecting against bit flips \cite{arxiv:quant-ph/0110111,arxiv:1702.08673}.'
+    - 'Lindbladian-based dissipative encoding and autonomous QEC passively protecting against bit flips \cite{arxiv:1702.08673}.'
     - 'Error-corrected GHZ state distillation for Steane error correction \cite{arxiv:2210.14143}.'
     - 'Approximate Hamiltonian-based encoding of GHZ states \cite{arxiv:2406.10336}.'
   general_gates:
@@ -50,45 +51,47 @@ features:
       Applying the circuit to the encoded \(|+\rangle\) state and decoding yields a \(T\)-state distillation protocol whose rotation supports, after conjugation by the decoding circuit, form a triorthogonal matrix with one row per qubit \cite[Sec. III.D]{arxiv:2606.07734}.'
   decoders:
     - 'Fault-tolerant syndrome detection \cite{arxiv:quant-ph/0412168}.'
+    - 'Continuous QEC of the 3-qubit bit-flip code using weak stabilizer measurements and Hamiltonian feedback based on a state estimate \cite{arxiv:quant-ph/0110111}.'
     - 'Autonomous QEC for the 3-qubit bit-flip code \cite{arxiv:quant-ph/0501049,arxiv:1409.6759}.'
-    - 'Machine learning algorithm to implement autonomous QEC for the three-qubit quantum repetition code \cite{arxiv:2110.10378}.'
+    - 'Machine learning algorithm to implement continuous QEC for the three-qubit quantum repetition code \cite{arxiv:2110.10378}.'
     - 'Quantum cellular automata for majority voting and two-line voting \cite{arxiv:2309.03608}.'
     - 'Quantum version of the Tsirelson local automaton decoder \cite{arxiv:2412.19803}.'
     - 'Planar decoder designed to work under circuit-level noise \cite{arxiv:2501.03582}.'
-    - 'Single-rule and shearing-rule local automaton decoders \cite{arxiv:2505.10162}.'
+    - 'Signal-rule and shearing-rule local automaton decoders \cite{arxiv:2505.10162}.'
 
   fault_tolerance:
     - 'Fault-tolerant syndrome detection \cite{arxiv:quant-ph/0412168}.'
-    - 'An \(m\)-qubit GHZ state, i.e., qubit cat state, can serve as an ancilla for fault-tolerant measurement of a weight-\(m\) Pauli operator by coupling each ancilla qubit to one data qubit, applying Hadamards to the ancilla, and reading out the parity of the measurement outcomes \cite{preset:GottesmanBook}.'
+    - 'An \(m\)-qubit GHZ state, i.e., qubit cat state, can serve as an ancilla for measurement of a weight-\(m\) Pauli operator by coupling each ancilla qubit to one data qubit, applying Hadamards to the ancilla, and reading out the parity of the measurement outcomes \cite[Sec. 12.1.2]{preset:GottesmanBook}.
+      Checked cat states and a majority vote over \(2t+1\) repetitions, interspersed with fault-tolerant error correction, make the measurement fault tolerant for a code correcting \(t\) errors \cite[Sec. 12.1]{preset:GottesmanBook}.'
     - 'Toffoli magic-state preparation protocol \cite{arxiv:2012.04108}.'
   code_capacity_threshold:
     - 'Independent \(X\) noise: \(50\%\) for quantum repetition code arranged on a 1D or 2D lattice \cite{arxiv:1708.09286}.'
-    - 'A nonzero threshold exists under the single-rule local automaton decoders \cite{arxiv:2505.10162}.'
+    - 'A nonzero threshold exists under the asymmetric signal-rule local automaton decoder \cite[Thm. 1]{arxiv:2505.10162}.'
   threshold:
     - 'Phenomenological noise: an upper bound of \(11\%\) in 1D and a lower bound of \(17.2\%\) in 2D. The latter is achieved with an RG decoder \cite[Table I]{arxiv:1708.09286}.'
     - 'Threshold under real-time geometrically local decoder based on introducing an ancillary buffer and confining spacetime interactions between anyons  \cite{arxiv:2510.08056}.'
 
 
 realizations:
-  - 'NMR: 2-qubit phase-flip code \cite{arxiv:quant-ph/9811068,arxiv:cs/0012017}; 3-qubit bit-flip code \cite{arxiv:quant-ph/0004030}; 3-qubit phase-flip code \cite{arxiv:quant-ph/9802018,arxiv:1108.4842}, with up to two rounds of error correction in liquid-state NMR \cite{arxiv:1109.4821}. Such codes were used to characterize noise \cite{arxiv:quant-ph/0610038}.'
+  - 'NMR: 2-qubit phase-flip code \cite{arxiv:quant-ph/9811068,arxiv:cs/0012017}; 3-qubit bit-flip code \cite{arxiv:quant-ph/0004030}; 3-qubit phase-flip code in liquid-state NMR \cite{arxiv:quant-ph/9802018,arxiv:1109.4821}, and with up to two rounds of error correction in solid-state NMR \cite{arxiv:1108.4842}. Such codes were used to characterize noise \cite{arxiv:quant-ph/0610038}.'
   - 'Linear optics: 2-qubit phase-flip code \cite{arxiv:quant-ph/0502042}.'
   - |
     Trapped ions: 3-qubit bit-flip code by Wineland group \cite{doi:10.1038/nature03074}, and 3-qubit phase-flip algorithm implemented in 3 cycles on high fidelity gate operations \cite{doi:10.1126/science.1203329}.
     Both phase- and bit-flip codes for 31 qubits and their stabilizer measurements have been realized by Quantinuum \cite{arxiv:2305.03828}.
     Multiple rounds of Steane error correction \cite{arxiv:2312.09745}.
   - |
-    Superconducting circuits: 3-qubit phase-flip and bit-flip code by Schoelkopf group \cite{arxiv:1004.4324,arxiv:1109.4948}; 3-qubit bit-flip code \cite{arxiv:1411.5542}; 3-qubit phase-flip code up to 3 cycles of error correction \cite{arxiv:1508.01388}; IBM 15-qubit device \cite{arxiv:1709.00990}; IBM Rochester device using 43-qubit code \cite{arxiv:2004.11037}; Google system performing up to 8 error-correction cycles on 5 and 9 qubits \cite{arxiv:1411.7403}; Google Quantum AI Sycamore utilizing up to 11 physical qubits and running 50 correction rounds \cite{arxiv:2102.06132}; Google Quantum AI Sycamore utilizing up to 25 qubits for comparison of logical error scaling with a quantum code \cite{arxiv:2207.06431} (see also \cite{arxiv:2211.04728}). 
+    Superconducting circuits: 3-qubit phase-flip and bit-flip code by Schoelkopf group \cite{arxiv:1004.4324,arxiv:1109.4948}; 3-qubit bit-flip code \cite{arxiv:1411.5542}; IBM 16-qubit device utilizing up to 15 qubits \cite{arxiv:1709.00990}; IBM Rochester device utilizing codes of distance up to 22 on up to 43 physical qubits \cite{arxiv:2004.11037}; Google system performing up to 8 error-correction cycles on 5 and 9 qubits \cite{arxiv:1411.7403}; Google Quantum AI Sycamore utilizing codes of distance up to 11 on up to 21 physical qubits and running 50 correction rounds \cite{arxiv:2102.06132}; Google Quantum AI Sycamore utilizing codes of distance up to 25 on up to 49 physical qubits for comparison of logical error scaling with a quantum code \cite{arxiv:2207.06431} (see also \cite{arxiv:2211.04728}). 
     Google Quantum AI follow-up experiment on codes up to (classical) distance 29, demonstrating exponential suppression to an error floor of \(10^{-10}\) \cite{arxiv:2408.13687}. 
     Ising-model Nishimori phase transition realized for GHZ states on 54 qubits on a 127 qubit IBM device \cite{arxiv:2309.02863}. 
     GHZ state on 75 qubits made on an IBM device \cite{arxiv:2411.14638}. 
     Implementation of planar decoder for codes with distances between 3 and 11 on 72-qubit superconducting device \cite{arxiv:2501.03582}.
     Lattice surgery on the surface-17 code has been realized by splitting the code into two repetition codes by the Wallraff group \cite{arxiv:2501.04612}.
     2-qubit bit-flip code error detection realized with one ancilla by the Simakov group \cite{arxiv:2506.20529}. GHZ state of 120 qubits realized on IBM device \cite{arxiv:2510.09520}.
-  - 'Autonomous QEC protocols have been implemented on a 3-qubit superconducting qubit device \cite{arxiv:2107.11398}.'
-  - 'Semiconductor spin-qubit devices: 3-qubit devices at RIKEN \cite{arxiv:2201.08581} and Delft \cite{arxiv:2202.11530}.'
-  - 'Nitrogen-vacancy centers in diamond: 3-qubit phase-flip code \cite{arxiv:1309.6424,doi:10.1038/s42005-022-00875-6} (see also Ref. \cite{arxiv:1309.5452}).'
-  - 'Repetition codes are used in quantum annealing protocols \cite{arxiv:quant-ph/0512170,arxiv:1307.8190,arxiv:1408.4382}.'
-  - 'Neutral atom arrays: 41 rounds of syndrome extraction and heralded logical Bell state preparation by Atom Computing and Microsoft Quantum \cite{arxiv:2506.09936}. Distance-3 and 7 codes run for up to 95 cycles with atom replacement by Atom Computing and Microsoft Quantum \cite{arxiv:2606.04079}. Logical lifetimes of 44(1) s and 225(33) s exceed the atom lifetime, with 0.5 s of idling per cycle \cite{arxiv:2606.04079}.'
+  - 'Superconducting circuits: continuous QEC of the 3-qubit bit-flip code using direct parity measurements and active feedback, without ancilla qubits \cite{arxiv:2107.11398}.'
+  - 'Semiconductor spin-qubit devices: 3-qubit phase-flip code on a 3-qubit silicon device at RIKEN \cite{arxiv:2201.08581}, and 2- and 3-qubit phase-flip codes on a 4-qubit germanium device at Delft \cite{arxiv:2202.11530}.'
+  - 'Nitrogen-vacancy centers in diamond: 3-qubit phase-flip code \cite{arxiv:1309.6424,doi:10.1038/s42005-022-00875-6} (see also Ref. \cite{arxiv:1309.5452}). Three rounds of error correction, the last by majority voting \cite{arxiv:1508.01388}.'
+  - 'Repetition codes are used in quantum annealing protocols \cite{arxiv:1307.8190,arxiv:1408.4382}.'
+  - 'Neutral atom arrays: 41 rounds of syndrome extraction on codes of distance 5 to 9, with ancilla reuse and replacement of lost atoms, by Atom Computing and Microsoft Quantum \cite{arxiv:2506.09936}. Distance-3 and 7 codes run for up to 95 cycles with atom replacement by Atom Computing and Microsoft Quantum \cite{arxiv:2606.04079}. Logical lifetimes of 44(1) s and 225(33) s exceed the atom lifetime, with 0.5 s of idling per cycle \cite{arxiv:2606.04079}.'
 
 #  - 'See \cite[Table S6 in]{arxiv:2102.06132} for a history of earlier implementations.'
 #  - 'Molecular spin qubits: 3-qubit molecule \cite{doi:10.1039/d0sc03107k}.'
