@@ -16,7 +16,6 @@ description: |
 
   The above circuit elements act on nearest-neighbor qubits arranged in a line, i.e., a 1D geometry (\(D=1\)); codes for higher-dimensional geometries require \(O(n^{1/D})\)-depth circuits \cite{arxiv:1208.0692}.
   For random Clifford circuits at the erasure threshold, numerics indicate that 1D circuits require \(O(\sqrt{n})\) depth, while \(D \geq 2\) circuits are conjectured to retain \(O(\log n)\) depth \cite{arxiv:2010.09775}.
-  Under depolarizing noise, 1D random Clifford circuits of depth \(O(\log n)\) numerically yield codes with thresholds close to the hashing bound for rates up to about \(1/3\) \cite{arxiv:2212.05071}.
 
 protection: |
   In a 1D geometry, the local Haar-random circuit qubit code approximately detects any error with support on a segment of length \(\leq n/4\), with deviations exponentially suppressed in \(n\) \cite{arxiv:1208.0692}.
@@ -26,8 +25,6 @@ features:
   encoders:
     - 'Random local circuit of depth proportional to \(n^{\alpha}\), with \(\alpha\) depending on system geometry.'
 #  decoders:
-  fault_tolerance:
-    - 'Under noise of rate \(p\) after each encoding layer, numerics on all-to-all Haar-random and 2D random Clifford brickwork circuits show an error-correction phase transition at a critical depth of \hyperref[topic:asymptotics]{order} \(O(1/p)\) \cite{arxiv:2510.07512}. For constant encoding rate, any noisy circuit provably loses the encoded information above a depth of this order \cite{arxiv:2510.07512}.'
 #realizations:
 
 relations:
