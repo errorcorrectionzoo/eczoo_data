@@ -34,7 +34,7 @@ description: |
   A \(Z\) error on a welded qubit excites an \(X\)-type stabilizer in every code meeting there, so \(X\)-type excitations split at each weld \cite{arxiv:1208.3496}.
   The string-like \(Z\)-type logical operator becomes a branching string whose energy barrier is lower bounded by that of the Ising model on the lattice \cite{arxiv:1208.3496}.
   The welded surface code does not satisfy homogeneous topological order \cite{arxiv:2009.13551}.
-  In the rectified picture, three 3D surface codes can be supported on the same rectified cubic lattice, and the corresponding cubic-lattice realization is a gauge choice of the 3D Bacon-Shor code \cite{arxiv:1801.04255}.
+  In the rectified picture, three 3D surface codes can be supported on the same rectified cubic lattice \cite{arxiv:1801.04255}.
 
   Related models \cite{arxiv:cond-mat/0607736} on lattices with certain colorability are equivalent to several copies of the 3D surface code \cite{arxiv:1908.08049}.
 
@@ -60,8 +60,8 @@ features:
   decoders:
     - 'Flip decoder and its modification p-flip \cite{arxiv:2212.06985}.'
     - 'Tensor-network decoder \cite{arxiv:2310.10722}.'
-    - 'Local decoder based on Toom''s rule for bit-flip errors and MWPM decoder for phase-flip errors in the 3D toric code, with extensions to welded surface codes \cite{arxiv:1808.03092}.'
-    - 'Generalization of linear-time ML erasure decoder \cite{arxiv:1703.01517} to 3D surface codes \cite{arxiv:1808.03092}.'
+    - 'Local decoder based on Toom''s rule for bit-flip errors and MWPM decoder for phase-flip errors in the 3D toric code \cite{arxiv:1808.03092}.'
+    - 'Generalization of linear-time ML erasure decoder \cite{arxiv:1703.01517} to 3D surface codes \cite{arxiv:1808.03092}. An erasure decoder for welded surface codes uses it as a component \cite{arxiv:1808.03092}.'
     - 'Equivariant machine learning decoder \cite{arxiv:2409.04300}.'
   general_gates:
     - 'The circuit \((-1)^{\int a\cup a\cup a}\) acts as a logical \(CZ\) on the 3D surface code on a Klein bottle \(\times S^1\) \cite{arxiv:2211.11764}, and as a logical Pauli on every closed orientable 3-manifold \cite[Prop. 4.16]{arxiv:2611.09538}.'
@@ -71,7 +71,7 @@ features:
     - '3D and Hybrid 2D-3D surface code computation using lattice surgery and without magic-state distillation \cite{arxiv:1801.04255}.'
     - 'Fault-tolerant Hadamard gate using teleportation and error correction \cite{arxiv:1801.04255}.'
     - 'Three distance-\(d\) 3D surface/toric codes with open boundaries and cyclically permuted lattice axes admit a logical \(CCZ\) gate via transversal physical \(CCZ\) gates. Concatenating each supporting qubit triple with an \([[8,3,2]]\) block yields a \([[8n,3,2d]]\) 3D toric/color family whose smallest member has parameters \([[72,3,4]]\) \cite{arxiv:2404.19005}.'
-    - 'Various inter-code \(CZ\) and \(CCZ\) gates implemented via constant-depth circuits on stacks or coupled collections of 3D surface/toric codes \cite{arxiv:1503.02065,arxiv:1801.04255,arxiv:2106.05274,arxiv:2108.00018,arxiv:2310.16982,arxiv:2312.09111,arxiv:2404.05033}, with \(CZ\) gates formulated in terms of the slant product \cite{arxiv:1509.03626,arxiv:2208.07367} or cup product \cite{arxiv:2410.16250} structures.'
+    - 'Various inter-code \(CZ\) and \(CCZ\) gates implemented via constant-depth circuits on stacks or coupled collections of 3D surface/toric codes \cite{arxiv:1503.02065,arxiv:1801.04255,arxiv:2108.00018,arxiv:2310.16982,arxiv:2312.09111,arxiv:2404.05033}. \(CZ\) gates can be formulated in terms of the slant product \cite{arxiv:1509.03626,arxiv:2208.07367}, and \(CCZ\) gates in terms of the cup product \cite{arxiv:2410.16250}, with cup products on hypercubic lattices defined in Ref. \cite{arxiv:2106.05274}.'
     # 2410.16250 explains the above 
   fault_tolerance:
     - 'Fault-tolerant Hadamard gate using teleportation and error correction \cite{arxiv:1801.04255}.'
@@ -98,7 +98,7 @@ relations:
       detail: 'On a 3D cubic lattice, the 3D surface code has \(Z\)-type generators of weight four on plaquettes and \(X\)-type generators of weight six on vertices \cite{arxiv:1404.4618}.'
   cousins:
     - code_id: bacon_shor
-      detail: 'In the rectified-cubic construction, the resulting cubic-lattice 3D surface codes are particular gauge choices of the 3D Bacon-Shor code \cite{arxiv:1801.04255}.'
+      detail: 'In the rectified picture, a cubic lattice with qubits on vertices and four-colored cubes supports four 3D surface codes \cite{arxiv:1801.04255}. Each of them is a particular gauge choice of the 3D Bacon-Shor code \cite{arxiv:1801.04255}.'
     - code_id: chamon
       detail: 'The 3D planar and toric code on a cubic lattice can be obtained from a hypergraph product of three repetition codes \cite[Exam. A.1]{arxiv:2311.01328}\cite{arxiv:1810.01519}. The Chamon code is an XYZ product of three repetition codes \cite[Sec. 3.4]{arxiv:2011.09746}.'
     - code_id: rotated_surface
@@ -115,6 +115,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-12-16'
     - user_id: VictorVAlbert

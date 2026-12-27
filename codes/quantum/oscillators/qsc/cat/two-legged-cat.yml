@@ -19,13 +19,16 @@ description: |
   \end{align}
   for any complex \(\alpha\).
 
-  A closely related approximate cat code is called \textit{T4C code} \cite{arxiv:2004.09322}.
-
-protection: 'Two-component cat codes for large \(\alpha\) provide protection against modal dephasing, i.e., diffusion of the angular degree of freedom of the mode. A single \hyperref[topic:ad]{photon loss} event maps the even and odd cat states approximately into each other and therefore acts as a logical bit flip rather than being corrected by the code. There exist modifications based on sign alternation \cite{arxiv:1901.05358}, squeezing (yielding squeezed cat codes) \cite{arxiv:2201.02570,arxiv:2210.13406,arxiv:2210.13359}, detuning \cite{arxiv:2211.03689}, and addition of higher-order nonlinearities \cite{arxiv:2503.11624} that can add such protection.'
+protection: |
+  Two-component cat codes for large \(\alpha\) provide protection against modal dephasing, i.e., diffusion of the angular degree of freedom of the mode.
+  A single \hyperref[topic:ad]{photon loss} event maps the even and odd cat states \(|\overline{\pm}\rangle\) approximately into each other and therefore acts as a logical phase flip rather than being corrected by the code \cite{arxiv:1905.00450}.
+  Modifications based on sign alteration \cite{arxiv:1901.05358} and squeezing (yielding squeezed cat codes) \cite{arxiv:2201.02570,arxiv:2210.13406,arxiv:2210.13359} can add approximate protection against photon loss.
+  Detuning the two-photon drive of a Kerr-cat encoding by an even multiple of the Kerr strength instead strengthens the suppression of bit flips, while loss-induced phase flips remain \cite{arxiv:2211.03689}.
+  Higher-order nonlinearities yield chiral cat codes, which detect and correct bit flips even under large dephasing, while loss-induced phase flips remain \cite{arxiv:2503.11624}.
 
 features:
   encoders:
-    - 'Lindbladian-based dissipative encoding and autonomous QEC \cite{arxiv:1312.2017} utilizing two-photon absorption \cite{doi:10.1103/PhysRevLett.60.1836,doi:10.1103/PhysRevA.50.4330,doi:10.1103/PhysRevA.49.490,doi:10.1103/PhysRevA.49.2785,arxiv:atom-ph/9603002}. Encoding passively protects against cavity dephasing, suppressing dephasing noise exponentially with \(|\alpha|^2\) \cite{arxiv:1312.2017}. See Refs. \cite{arxiv:2012.04108,arxiv:2407.17299} for analyses using displaced Fock states \cite{doi:10.1088/0954-8998/3/6/005,arxiv:1311.1920}. The Keldysh formalism yields non-perturbative bit-flip rates under various types of noise \cite{arxiv:2507.18714}.'
+    - 'Lindbladian-based dissipative encoding and autonomous QEC \cite{arxiv:1312.2017} utilizing two-photon absorption \cite{doi:10.1103/PhysRevLett.60.1836,doi:10.1103/PhysRevA.50.4330,doi:10.1103/PhysRevA.49.490,doi:10.1103/PhysRevA.49.2785,arxiv:atom-ph/9603002}. Encoding passively protects against cavity dephasing, suppressing dephasing noise exponentially with \(|\alpha|^2\) \cite{arxiv:1312.2017}. See Ref. \cite{arxiv:2012.04108} for an analysis using displaced Fock states \cite{doi:10.1088/0954-8998/3/6/005,arxiv:1311.1920}, and Ref. \cite{arxiv:2407.17299} for a second-order perturbation theory of bit-flip rates using eigenstates of the Kerr Hamiltonian. The Keldysh formalism yields non-perturbative bit-flip rates under various types of noise \cite{arxiv:2507.18714}.'
     - 'Hamiltonian-based ''Kerr-cat'' encoding utilizing the Kerr-effect Hamiltonian \cite{arxiv:1605.09408} (see also Ref. \cite{arxiv:1510.02566}).'
     - 'Colored dissipation \cite{arxiv:2107.09198}.'
     - 'Combined dissipative and Hamiltonian-based encoding utilizing two-photon exchange with an ancillary qubit \cite{arxiv:2112.05545}.'
@@ -33,20 +36,16 @@ features:
 
   general_gates:
     - 'Universal gates in the quantum optical setting can be performed using teleportation, Bell measurements, displacements, and rotations \cite{arxiv:quant-ph/0306004}. An earlier protocol requires a nonlinear interaction and uses state teleportation \cite{arxiv:quant-ph/0109077}.'
-    - 'Universal gates in the microwave setting can be performed using displacement operators and a rotation based on the Kerr nonlinearity \cite{arxiv:1312.2017}. Kerr nonlinearity converts coherent states into Yurke-Stoler states \cite{doi:10.1103/PhysRevLett.57.13}.'
+    - 'Universal gates in the microwave setting can be performed using weak displacement drives and a weak two-mode beam-splitter interaction under two-photon dissipation (via quantum Zeno dynamics), along with a rotation based on the Kerr nonlinearity \cite{arxiv:1312.2017}. Kerr nonlinearity converts coherent states into Yurke-Stoler states \cite{doi:10.1103/PhysRevLett.57.13}.'
     - 'Bias-preserving \(X\), CNOT, and Toffoli gates \cite{arxiv:1904.09474,arxiv:1905.00450}. A bias-preserving SWAP gate has also been proposed \cite{arxiv:2009.10756}.'
     - 'Cat-transmon entangling gate using an ancillary qubit \cite{arxiv:2410.23363}.'
-
-  decoders:
-    - 'All-optical decoder \cite{arxiv:2108.12225} based on Knill error correction (a.k.a. telecorrection \cite{arxiv:quant-ph/0601066}), which is based on teleportation \cite{arxiv:quant-ph/0410199,arxiv:quant-ph/0312190}.'
 
   fault_tolerance:
     - 'Fault-tolerant error-correction procedure using small amplitude coherent states \cite{arxiv:0707.0327}.'
     - 'Bias-preserving \(X\), CNOT, and Toffoli gates \cite{arxiv:1904.09474,arxiv:1905.00450}. A bias-preserving SWAP gate has also been proposed \cite{arxiv:2009.10756}.'
 
 realizations:
-  - 'Lindbladian-based dissipative \cite{arxiv:1412.4633,arxiv:1705.02401} and Hamiltonian-based ''Kerr-cat'' \cite{arxiv:1907.12131} encodings have been achieved in superconducting circuit devices by the Devoret group; Ref. \cite{arxiv:1705.02401} also demonstrated a displacement-based gate. The Lindbladian-based scheme has further achieved a suppression of bit-flip errors that is exponential in the average photon number up to a bit-flip time of 1ms \cite{arxiv:1907.11729}. A bit-flip time of up to 10s has been achieved for the two-component cat code in the classical-bit regime \cite{arxiv:2204.09128,arxiv:2307.06617,arxiv:2307.06761}. A holonomic gate has been repurposed as a logical measurement \cite{arxiv:1503.00194}. The ''Kerr-cat'' encoding and a \(\pi/2\) gate have been realized with the help of a band-block filter, yielding a bit-flip lifetime of 1 ms in the 10-photon regime \cite{arxiv:2404.16697} (see also Ref. \cite{arxiv:2209.03934}). Lindblad-based encoding achieved in a 2D cavity by AWS \cite{arxiv:2409.17556}.'
-  - 'T4C code realized in a superconducting circuit device by the Wang group \cite{arxiv:2004.09322}.'
+  - 'Lindbladian-based dissipative \cite{arxiv:1412.4633,arxiv:1705.02401} and Hamiltonian-based ''Kerr-cat'' \cite{arxiv:1907.12131} encodings have been achieved in superconducting circuit devices by the Devoret group; Ref. \cite{arxiv:1705.02401} also demonstrated a displacement-based gate. The Lindbladian-based scheme has further achieved a suppression of bit-flip errors that is exponential in the average photon number up to a bit-flip time of 1ms \cite{arxiv:1907.11729}. A bit-flip time of order 100 s has been achieved in the classical-bit regime, where single-photon loss dominates two-photon dissipation \cite{arxiv:2204.09128}. Bit-flip times exceeding 10 s have been achieved while preparing, imaging, and rotating quantum superpositions \cite{arxiv:2307.06617}. An autoparametric circuit without a parametric pump has reached bit-flip times of up to 0.3 s and performed a \(Z\) gate in 28 ns \cite{arxiv:2307.06761}. A holonomic gate \cite{arxiv:1503.00194} has been repurposed as a logical measurement \cite{arxiv:2307.06617}. The ''Kerr-cat'' encoding and a \(\pi/2\) gate have been realized with the help of a band-block filter, yielding a bit-flip lifetime of 1 ms in the 10-photon regime \cite{arxiv:2404.16697} (see also Ref. \cite{arxiv:2209.03934}). Lindblad-based encoding achieved in a 2D cavity by AWS \cite{arxiv:2409.17556}.'
 #  - 'Approximate ("kitten") optical realization of the odd cat state \cite{doi:10.1126/science.1122858}.'
 
 notes:

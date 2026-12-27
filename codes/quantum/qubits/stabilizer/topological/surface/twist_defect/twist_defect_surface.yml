@@ -24,6 +24,7 @@ description: |
   Logical dimension is determined by the genus of the underlying surface (for closed surfaces), types of boundaries (for open surfaces), and any twist defects present.
 
   A simple example is a surface code on a lattice with a single lattice dislocation which hosts a weight-five non-CSS twist-defect stabilizer generator \cite[Fig. 2]{arxiv:1004.1838}.
+  Equivalently, the twist defect terminates a domain wall across which electric and magnetic anyons are exchanged \cite[Sec. 2]{arxiv:1104.5047}.
   More generally, given a graph embedded in a 2D manifold that is flat away from a bounded number of points, qubits are placed on vertices, stabilizers on faces, and twist defects are associated to odd-degree vertices.
 
 
@@ -36,7 +37,7 @@ features:
   general_gates:
     - |
       \hyperref[topic:clifford]{Clifford gates} can be implemented via twist-based lattice surgery \cite{arxiv:2201.05678} or braiding twist defects
-      \cite{arxiv:0704.2540,arxiv:1004.1838,arxiv:1104.5047,arxiv:1208.0928,arxiv:1508.04166,arxiv:1609.04673,arxiv:2103.08381}.
+      \cite{arxiv:1004.1838,arxiv:1508.04166,arxiv:1609.04673}.
     - 'State injection protocols yield arbitrary logical rotations \cite{arxiv:1408.3379}.'
     - '\hyperref[topic:symplectic-doubling]{Symplectic doubles} of codes yield fault-tolerant \hyperref[topic:clifford]{Clifford gates} performed via Dehn twists \cite{arxiv:2406.09951}.'
 
@@ -44,7 +45,7 @@ features:
     - 'The gauge-operator measurement schedule of Ref. \cite{arxiv:2605.30455} keeps twist defects decodable by minimum-weight perfect matching, unlike earlier nearest-neighbor schedules that give up matching-based decoding \cite{arxiv:2307.10147}.'
 
   fault_tolerance:
-    - 'The weight-five twist-defect stabilizer generators can be measured indirectly, by measuring lower-weight gauge operators that commute with the stabilizer group but anticommute with each other and taking the parity of two outcomes \cite{arxiv:2605.30455}. This yields a six-layer cycle needing only degree-three connectivity. Earlier twist-defect circuits required at least seven layers and degree-six connectivity \cite{arxiv:1709.02318,arxiv:2201.05678}, or halved the distance along the domain wall \cite{arxiv:2307.10147}.'
+    - 'The weight-five twist-defect stabilizer generators can be measured indirectly, by measuring lower-weight gauge operators that commute with the stabilizer group but anticommute with each other and taking the parity of two outcomes \cite{arxiv:2605.30455}. This yields a six-layer cycle needing only degree-three connectivity. Earlier twist-defect circuits required at least seven layers and qubit degree of at least five \cite{arxiv:1709.02318,arxiv:2201.05678}, or halved the distance along the domain wall \cite{arxiv:2307.10147}.'
     - 'Fault-tolerant measurement of defects \cite{arxiv:1408.3379}.'
     - '\hyperref[topic:symplectic-doubling]{Twisted double covers} of codes yield fault-tolerant \hyperref[topic:clifford]{Clifford gates} performed via Dehn twists \cite{arxiv:2406.09951}.'
 
@@ -71,6 +72,8 @@ relations:
 # Begin Entry Meta Information
 _meta:
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-12-16'
     - user_id: VictorVAlbert
