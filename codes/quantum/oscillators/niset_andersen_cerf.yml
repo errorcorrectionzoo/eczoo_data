@@ -5,17 +5,16 @@
 
 code_id: niset_andersen_cerf
 physical: oscillators
-logical: reals
+logical: oscillators
 
 name: 'Niset-Andersen-Cerf code'
 introduced: '\cite{arxiv:0710.4858}'
 
 description: |
-  Bosonic c-q code encoding two-mode coherent states \(\{|\alpha\rangle, |\beta\rangle\}\) into four modes such that the complex values \((\alpha,\beta)\) are recoverable after a single-mode erasure.
+  Four-mode oscillator code encoding two modes that recovers from a single-mode erasure at a known location, with recovery becoming perfect in the limit of infinite squeezing \cite{arxiv:0710.4858}.
   There are two variations of the storage procedure: a deterministic protocol that offers recovery against a single-mode erasure, and a probabilistic one that can protect against multiple errors with post-selection.
 
-  The code is a continuous-variable version of the \hyperref[code:stab_4_2_2]{\([[4,2,2]]\) code}, obtained by translating that code's encoding circuit to continuous variables \cite{arxiv:0710.4858}.
-  It also applies to squeezed-state inputs \cite{arxiv:0710.4858}.
+  The code was designed to protect coherent states of light, and it also applies to squeezed-state inputs \cite{arxiv:0710.4858}.
 
 protection: 'The deterministic protocol protects against a single erasure error on a known mode. This recovers one state perfectly and the other state with fidelity \(F = \frac{1}{1 + e^{-2 r}}\) for an initial EPR pair squeezed with variance \(e^{-2r}\). The probabilistic protocol utilizes post-selection to protect against multiple erasures with state-dependent fidelity.'
 
@@ -32,11 +31,14 @@ realizations:
   - 'Realized in Ref. \cite{arxiv:1006.3941} in an optical system with 3 beam splitters. The fidelity peaked around \(0.57\) for the deterministic approach, and was around \(0.82\) for the probabilistic approach (with a 25\% chance of erasure).'
 
 
-# Whether NAC code is a modulation scheme is debatable
 relations:
   parents:
-    - code_id: bosonic_classical_into_quantum
+    - code_id: oscillators_into_oscillators
   cousins:
+    - code_id: stab_4_2_2
+      detail: 'The Niset-Andersen-Cerf code is a continuous-variable version of the \([[4,2,2]]\) code, obtained by translating that code''s encoding circuit to continuous-variable CNOT gates acting on the two input modes and an EPR pair \cite{arxiv:0710.4858}.'
+    - code_id: analog_stabilizer
+      detail: 'Recovery from the Niset-Andersen-Cerf code becomes perfect in the limit of infinite squeezing \cite{arxiv:0710.4858}, where the code is an analog stabilizer code, the continuous-variable analogue of the \([[4,2,2]]\) code.'
     - code_id: coherent_state_c-q
       detail: 'The Niset-Andersen-Cerf code takes coherent states as inputs, but its encoder entangles them with a squeezed EPR pair, so its codewords are not coherent states as in coherent-state c-q codes. The Niset-Andersen-Cerf code functions as an erasure-protection code rather than as a modulation format.'
 
