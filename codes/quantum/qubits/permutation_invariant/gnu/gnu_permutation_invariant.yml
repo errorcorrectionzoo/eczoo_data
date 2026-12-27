@@ -18,9 +18,9 @@ description: |
   \begin{align}
   |\overline{\pm}\rangle = \sum_{\ell=0}^{m} \frac{(\pm 1)^\ell}{\sqrt{2^m}} \sqrt{m \choose \ell} |D^n_{g \ell}\rangle~.
   \end{align}
-  Here, \(n\) is the number of particles used for encoding \(1\) qubit, and \(g, m \leq n\) are arbitrary positive integers.
+  Here, \(n\) is the number of particles used for encoding \(1\) qubit, and \(g\) and \(m\) are positive integers satisfying \(gm \leq n\).
   Codes with higher logical dimension are developed in Ref. \cite{arxiv:1512.02469}.
-  Each Dicke state in the code can be \textit{shifted} by adding a shift \(s\) to both \(n\) and \(g\).
+  Each Dicke state in the code can be \textit{shifted} by adding \(s\) to both the number of particles and the weight, \(|D^n_{g\ell}\rangle \to |D^{n+s}_{g\ell+s}\rangle\).
 
 
 protection: 'Depends on the family. One family which is completely symmetrized versions of Bacon-Shor codes (parameterized by \(t\)) protects against arbitrary weight-\(t\) spin errors. Additionally, codes with large enough length \((t+1)(3t+1)+t\) can approximately correct \(t\) spontaneous decay errors.'
@@ -31,7 +31,7 @@ features:
     - 'Syndrome extraction protocol for insertion errors \cite{arxiv:2509.03413}.'
 
 notes:
-  - 'The degree of entanglement in (non-concatenated) GNU codes scales at most logarithmically in their distance \cite[Appx. D]{arxiv:2405.01332}.'
+  - 'For odd \(d\geq 3\), the geometric entanglement measure of the logical state \(|\overline{+}\rangle\) of the (non-concatenated) GNU code with \(g=m=d\) and \(n=d^2\) is \(O(\log d)\) (using \hyperref[topic:asymptotics]{asymptotic notation}) \cite[Appx. E]{arxiv:2405.01332}.'
 
 
 relations:
@@ -59,6 +59,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert
