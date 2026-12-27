@@ -31,8 +31,9 @@ protection: |
 features:
   rate: 'If the input classical-code family has asymptotically constant rate, then the resulting Campbell double homological product family also has asymptotically constant rate because both \(k_Q\) and \(n_Q\) scale as \(n^4\) \cite{arxiv:1805.09271}.'
   decoders:
-    - 'The minimum-weight decoder optimizes the recovery operation \( E_{\text{rec}} \) to minimize the residual error \( E_{\text{rec}} \cdot E \) given a noisy syndrome \( s = \sigma(E) + u \). The decoder''s performance is intrinsically tied to the code''s soundness: when the code is \((t, f)\)-sound, the minimum-weight decoder guarantees that the residual error''s min-weight scales as \( f(2|u|) \) for measurement errors \( |u| < t/2 \) \cite{arxiv:1805.09271}. This property is particularly robust in double homological product codes, where soundness follows a cubic scaling (\( f(x) \sim x^3 \)).'
-    - 'A meta-check-based decoder operates through a two-stage process: first, it identifies a minimal correction \( s_{\text{rec}} \) to the syndrome \( s \) such that the repaired syndrome \( s + s_{\text{rec}} \) satisfies all metachecks (\( H(s + s_{\text{rec}}) = 0 \)). Second, it computes a minimal-weight physical error \( E_{\text{rec}} \) consistent with the repaired syndrome. This approach uniquely tolerates up to \( \lfloor (d_{\textit{ss}} - 1)/2 \rfloor \) measurement errors in a single round (where \(d_{\textit{ss}}\) is the single-shot distance), eliminating the need for repeated syndrome measurements.'
+    - |
+      Minimum-weight decoder that, given a noisy syndrome \(s=\sigma(E)+u\), first finds a minimum-weight correction \(s_{\text{rec}}\) such that \(s+s_{\text{rec}}\) passes all metachecks and then a minimum-weight error \(E_{\text{rec}}\) with syndrome \(s+s_{\text{rec}}\) \cite[Def. 6]{arxiv:1805.09271}.
+      For a \((t,f)\)-sound code of distance \(d_Q\), the residual error \(E_{\text{rec}}\cdot E\) is equivalent up to stabilizers to an error of weight at most \(f(2|u|)\) whenever \(|u|<\min(d_{\text{ss}},t)/2\) and \(f(2|u|)+\text{wt}(E)<d_Q/2\) \cite[Lem. 2]{arxiv:1805.09271}.
 
 
 relations:
@@ -47,6 +48,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-12-16'
     - user_id: VictorVAlbert
