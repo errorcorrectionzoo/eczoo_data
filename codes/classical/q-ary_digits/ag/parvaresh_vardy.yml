@@ -15,7 +15,7 @@ alternative_names:
   - 'Correlated RS code'
 
 description: |
-  A code, generally nonlinear, consisting of the IRS codewords whose polynomials \(\{f^{(j)}\}_{j=1}^{t}\) satisfy additional algebraic relations (a.k.a. correlations) \(f^{(j+1)}=(f^{(1)})^{a_j} \bmod E(x)\) for an irreducible polynomial \(E\) and suitably chosen integers \(a_1<\cdots<a_{t-1}\) \cite{doi:10.1109/SFCS.2005.29}. These relations allow polynomial-time list decoding beyond the Guruswami-Sudan radius at low rates \cite{doi:10.1109/SFCS.2005.29}, though not up to list-decoding capacity \cite[Sec. 1.1]{arxiv:cs/0511072}.
+  A code, generally nonlinear, consisting of the IRS codewords whose polynomials \(\{f^{(j)}\}_{j=1}^{t}\) satisfy additional algebraic relations (a.k.a. correlations) \cite{doi:10.1109/SFCS.2005.29}. The relations are \(f^{(j+1)}=(f^{(1)})^{a_j} \bmod E(x)\) for an irreducible polynomial \(E\) and suitably chosen integers \(a_1<\cdots<a_{t-1}\) \cite{doi:10.1109/SFCS.2005.29}. These relations yield a polynomial-time list decoder that exceeds the Guruswami-Sudan radius at low rates \cite{doi:10.1109/SFCS.2005.29} but does not approach list-decoding capacity \cite[Sec. 1.1]{arxiv:cs/0511072}.
 
   PV codes are also defined with the iterated relations \(f^{(j+1)}=(f^{(j)})^{h} \bmod E(x)\), i.e., with \(a_j=h^j\) \cite[Sec. 2.3]{arxiv:cs/0511072}.
 
@@ -29,7 +29,7 @@ relations:
       detail: 'PV codes evaluate a message polynomial \(f\) together with the polynomials \(f^{a_j} \bmod E(x)\) on points of the affine line, giving codes that are not \(\mathbb{F}_q\)-linear unless each map \(f\mapsto f^{a_j} \bmod E(x)\) is a power of the Frobenius map \(f\mapsto f^q \bmod E(x)\).'
   cousins:
     - code_id: folded_reed_solomon
-      detail: 'The specific relations imposed on the polynomials of PV codes allow for them to be expressed in a similar way as FRS codes, but with more redundancy. Folded RS codes can be list-decoded up to a higher fraction of errors.'
+      detail: 'FRS codes with primitive \(\gamma\) are PV codes with \(E(x)=x^{q-1}-\gamma\) and \(a_j=q^j\), evaluated at \(1,\gamma^m,\gamma^{2m},\ldots\) \cite[Sec. 2.3]{arxiv:cs/0511072}. FRS codes carry the same information as order-two PV codes at a higher rate, so they are list-decodable up to a higher fraction of errors \cite[Sec. 2.3]{arxiv:cs/0511072}.'
     - code_id: interleaved_reed_solomon
       detail: 'PV codes are subsets of IRS codes whose polynomials satisfy \(f^{(j+1)}=(f^{(1)})^{a_j} \bmod E(x)\) for an irreducible polynomial \(E\) and suitably chosen integers \(a_1<\cdots<a_{t-1}\) \cite{doi:10.1109/SFCS.2005.29}.'
 # detail is from Wikipedia
