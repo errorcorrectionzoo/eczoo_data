@@ -17,7 +17,7 @@ alternative_names:
 description: |
   A three-dimensional cluster-state code defined on the bcc lattice (i.e., a cubic lattice with qubits on edges and faces).
 
-  The MBQC version of the code is defined as the unique ground state of a certain code Hamiltonian. This state is the resource state used in the first MBQC scheme \cite{arxiv:quant-ph/0510135,arxiv:quant-ph/0610082}.
+  The MBQC version of the code is defined as the unique ground state of a certain code Hamiltonian. This state is the resource state used in a topologically fault-tolerant MBQC scheme \cite{arxiv:quant-ph/0510135,arxiv:quant-ph/0610082}.
   It encodes the temporal gate operations on the surface code into a third spatial dimension.
 
   Addition of certain boundary Hamiltonians yields a degenerate ground-state space that serves as an example of a symmetry-protected self-correcting memory \cite{arxiv:1805.01474}.
@@ -28,8 +28,8 @@ protection: |
 features:
   general_gates:
     - 'The computation is encoded in a pre-determined fashion via topological features of the lattice, such as boundaries, defects, or twists.
-      For example, qubits may be encoded in 2D defects along slices of the surface code, and \hyperref[topic:clifford]{Clifford gates} are encoded by spatially braiding the defects along the 3rd dimension.
-      Non-Clifford gates are performed by inserting \hyperref[topic:clifford]{non-Clifford} states into particular \textit{singular} qubits.
+      For example, qubits may be encoded in 2D defects along slices of the surface code, and CNOT gates are encoded by spatially braiding the defects along the 3rd dimension \cite{arxiv:quant-ph/0703143}.
+      The remaining \hyperref[topic:clifford]{Clifford gates} \(\exp(i\frac{\pi}{4}Z)\) and \(\exp(i\frac{\pi}{4}X)\) and the \hyperref[topic:clifford]{non-Clifford} gate \(\exp(i\frac{\pi}{8}Z)\) use \(|Y\rangle\) and \(|A\rangle\) states that are injected at particular \textit{singular} qubits and then distilled \cite{arxiv:quant-ph/0703143}.
 
       To perform the computation, qubits along the extra dimension are measured, e.g., along one two-dimensional slice per time step.
       This effectively teleports the logical information into the remaining unmeasured portion of the cluster state.'
@@ -40,7 +40,7 @@ features:
 
   threshold:
     - 'For the topological 3D cluster-state scheme of Raussendorf-Harrington-Goyal, the reported threshold is \(1.4\%\) for local depolarizing noise and \(0.11\%\) per location in a circuit-level model with preparation, gate, storage, and measurement errors \cite{arxiv:quant-ph/0510135}.'
-    - 'Various thresholds for optical quantum computing schemes with RBH codes \cite{arxiv:quant-ph/0509060,arxiv:1005.2915}.'
+    - 'Various thresholds for optical quantum computing schemes with RBH codes \cite{arxiv:1005.2915}.'
     - '\(0.75\%\) for preparation, gate, storage, and measurement errors \cite{arxiv:quant-ph/0610082}.'
     - '\(24.9\%\) under erasure noise \cite{arxiv:1005.2456}.'
     - 'Concatenation of the RBH code with small codes such as the \([[2,1]]\) repetition code, \([[4,1,1,2]]\) subsystem code, or Steane code can improve thresholds \cite{arxiv:2209.09390}.'
@@ -81,6 +81,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-12-16'
     - user_id: VictorVAlbert

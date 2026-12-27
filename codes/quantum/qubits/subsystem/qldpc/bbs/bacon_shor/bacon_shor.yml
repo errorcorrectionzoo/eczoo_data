@@ -32,14 +32,13 @@ description: |
 
 protection: |
   The \([[m_1 m_2,1,\min(m_1,m_2)]]\) variant has distance \(d=\min(m_1,m_2)\).
-  The \hyperref[code:3d_bacon_shor]{3D Bacon-Shor code} on an \(L\times L\times L\) cubic lattice has parameters \([[L^3,1,L]]\).
   Bacon-Shor code parameters can be optimized by changing the block geometry, yielding good performance against biased noise \cite{arxiv:1209.0794}.
 
 features:
   rate: 'A non-LDPC family of Bacon-Shor codes achieves a distance of \hyperref[topic:asymptotics]{order} \(\Omega(n^{1-\epsilon})\) with sparse gauge operators.'
   transversal_gates:
     - 'Logical Hadamard is transversal in symmetric Bacon-Shor codes up to a qubit permutation \cite{arxiv:quant-ph/0610063} and can be implemented with teleportation \cite{arxiv:quant-ph/0002039}.'
-    - 'Bacon-Shor codes on an \(m \times m^k\) lattice admit transversal \(k\)-qubit-controlled \(Z\) gates \cite{arxiv:1705.01686}.'
+    - 'Bacon-Shor codes on an \(m \times m^k\) lattice admit transversal \(k\)-qubit-controlled \(Z\) gates when fixed in the \(Z\)-gauge \cite{arxiv:1705.01686}.'
   general_gates:
     - 'Pieceably fault-tolerant circuits can be employed to construct non-transversal gates effectively \cite{preset:Yoder18}.'
     - 'Subsystem lattice surgery \cite{arxiv:1609.08062}.'
@@ -51,17 +50,16 @@ features:
     - 'The number of check operators scales sublinearly with system size, so the Bacon-Shor codes alone do not exhibit a topological threshold in the \(m_1,m_2 \to \infty\) limit \cite{arxiv:1903.03937}.
       However, a threshold can be obtained from concatenated Bacon-Shor codes that are further restricted to planar geometries, whose recovery circuit is a subset of a circuit used by a larger bona-fide Bacon-Shor code \cite{arxiv:2305.12046}.
       This threshold differs from a \hyperref[topic:computational-threshold]{concatenated threshold} in that there are no long-range connectivity requirements.'
-    - 'Lower bounds for the \hyperref[topic:computational-threshold]{concatenated threshold} of various small Bacon-Shor codes are tabulated in \cite[Table I]{arxiv:quant-ph/0610063}.'
   threshold:
+    - 'Adversarial stochastic noise: rigorous lower bounds on the \hyperref[topic:computational-threshold]{concatenated threshold} of small Bacon-Shor codes, up to \(1.94\times 10^{-4}\) for the concatenated \([[25,1,5]]\) code, are tabulated in \cite[Table I]{arxiv:quant-ph/0610063}.'
     - 'The Bacon-Shor code has a \hyperref[topic:measurement-threshold]{measurement threshold} of zero \cite{arxiv:2402.00145}.'
     - 'Applying a period-four measurement schedule to the original Bacon-Shor code yields a numerical threshold under circuit-level noise \cite{arxiv:2504.02749}.'
   decoders:
     - 'Majority-voting decoder \cite{arxiv:0711.1556}.'
     - 'Steane error correction can outperform Shor error correction for this code \cite{arxiv:2312.10851,arxiv:2403.01659}.'
     - 'Utilizing the mapping of the effect of the noise to a statistical mechanical model \cite{arxiv:quant-ph/0110143,arxiv:2002.11733} yields several copies of the 1D Ising model \cite[Sec. V.B]{arxiv:0908.4246}.'
-    - 'While check operators are few-body, stabilizer weights scale with the number of qubits, and stabilizer expectation values are obtained by taking products of gauge-operator expectation values.
-      It is thus not clear how to extract stabilizer values in a fault-tolerant manner \cite{arxiv:2009.03921,arxiv:2107.02194}.
-      Stabilizers can instead be measured directly and fault tolerantly with a single bare ancilla, using circuits that follow the pattern of the gauge operators \cite{arxiv:1804.01127}.'
+    - 'Gauge-operator measurements yield the syndrome fault-tolerantly for a code of fixed size \cite{arxiv:quant-ph/0610063}. Because stabilizer weights grow with the number of qubits, it is not clear how to extract stabilizer values reliably as the code size grows \cite{arxiv:2009.03921,arxiv:2107.02194}.'
+    - 'Stabilizers can be measured directly and fault tolerantly with a single bare ancilla, using circuits that follow the pattern of the gauge operators \cite{arxiv:1804.01127}.'
     - 'Autonomous QEC \cite{arxiv:1212.3564}.'
 
 realizations:
@@ -93,6 +91,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-12-16'
     - user_id: VictorVAlbert

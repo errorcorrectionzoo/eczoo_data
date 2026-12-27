@@ -33,7 +33,7 @@ protection: |
 
   The \textit{MDS conjecture} states that a nontrivial linear \([n,k]_q\) MDS code has length \(n\leq q+1\), except that \(n\leq q+2\) for even \(q\) and \(k\in\{3,q-1\}\) \cite[Conj. 3.3.21]{preset:HKSclass}.
   For \(q\geq 3\), these lengths are attained by \hyperref[code:extended_reed_solomon]{doubly extended RS codes} and, in the exceptional cases, by \hyperref[code:hyperoval]{hyperoval codes} and their duals \cite[Ch. 11]{preset:MacSlo}\cite{arxiv:2610.28208}.
-  The conjecture has been proven for prime \(q\) \cite{doi:10.4171/JEMS/316} and for even \(q\) \cite{arxiv:2610.28208}\cite{manual:{P. Kumar, “The MDS conjecture over finite fields of even order”, report and accompanying Lean formalization, Palomar record PALOMAR-2026-10-15-000014, version 1 (2026)}}.
+  The conjecture has been proven for prime \(q\) \cite{doi:10.4171/JEMS/316}\cite[Thm. 1.7]{arxiv:1511.03623} and for even \(q\) \cite{arxiv:2610.28208}\cite{manual:{P. Kumar, “The MDS conjecture over finite fields of even order”, report and accompanying Lean formalization, Palomar record PALOMAR-2026-10-15-000014, version 1 (2026)}}.
 
 realizations:
   - 'Automatic repeat request (ARQ) data transmission protocols \cite[Ch. 7]{doi:10.1109/9780470546345}.'
@@ -61,13 +61,15 @@ relations:
       detail: 'A linear binary or \(q\)-ary \([n,k,n-k+1]\) code is MDS if and only if its dual \([n,n-k,k+1]\) is MDS \cite[Thm. 1.9.13]{preset:HKSbasics}.'
     # Repetition MDS codes have dual distance two and are not projective.
     - code_id: projective
-      detail: 'A linear code is MDS (almost MDS) if and only if columns of its parity-check matrix form an \(n\)-arc (\(n\)-track) in projective space \cite{preset:Bose47,doi:10.1109/ISIT.1994.395042,doi:10.1007/978-1-4613-0283-4_13,manual:{A. Beutelspacher and U. Rosenbaum, \emph{Projective geometry: from foundations to applications} (Cambridge University Press, 1998)}}. The dual of an MDS code is an MDS code, so MDS codes with \(k\geq 2\) are projective. All \([9,3]\) MDS codes have been tabulated \cite{doi:10.1109/18.476239} in terms of 9-arcs in the projective plane.'
+      detail: 'A linear code is MDS (almost MDS) if and only if columns of its parity-check matrix form an \(n\)-arc (\(n\)-track) in projective space \cite{preset:Bose47,doi:10.1109/ISIT.1994.395042,doi:10.1007/978-1-4613-0283-4_13,manual:{A. Beutelspacher and U. Rosenbaum, \emph{Projective geometry: from foundations to applications} (Cambridge University Press, 1998)}}. The dual of an MDS code is an MDS code, so MDS codes with \(k\geq 2\) are projective. The number of linear \([9,3]_q\) MDS codes is given by an explicit formula in \(q\), obtained by counting 9-arcs in the projective plane \cite[Thm. 1]{doi:10.1109/18.476239}.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-12-16'
     - user_id: VictorVAlbert

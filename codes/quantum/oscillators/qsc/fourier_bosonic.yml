@@ -14,7 +14,7 @@ description: |
   Two-mode non-uniform QSC encoding two logical qubits whose projection is onto a copy of an irreducible representation of the \hyperref[topic:pauli]{single-qubit Pauli group}.
   This code is an extension of the single-logical-qubit code in \cite[Eq. (10)]{arxiv:2306.11621}, storing an extra logical qubit in the multiplicity space of the Pauli group.
 
-  The code admits the following basis of codewords for complex \(\alpha > 0\), up to normalization:
+  For \(\alpha=\sqrt{p\pi/2}\) with positive integer \(p\), the code admits the following orthogonal basis of codewords, up to normalization \cite[Secs. 2.2 and 4]{arxiv:2505.16618}:
   \begin{align}
   \begin{split}
   |\overline{0,0}\rangle&\propto\left(\left|\alpha\right\rangle -\left|-\alpha\right\rangle \right)\left(\left|i\alpha\right\rangle +\left|-i\alpha\right\rangle \right)\\
@@ -31,7 +31,7 @@ features:
     - 'Kerr interactions yield some Clifford gates. There is a Hadamard gate, up to a global rotation \cite{arxiv:2505.16618}.'
     - 'A logical \(ZZ\)-gate can be performed using squeezing operators and quantum Zeno effect \cite{arxiv:2505.16618}.'
   decoders:
-    - 'The code is stabilized by the two-mode parity operator and annihilated by the operators \(\hat{a}_1^4 - \alpha^4\) and \(\hat{a}_1^2 \hat{a}_2^2 + \alpha^4\) \cite{arxiv:2505.16618}.'
+    - 'The code is stabilized by \((-1)^{\hat{n}_1+\hat{n}_2+1}\), so its total photon number is odd. It is annihilated by the operators \(\hat{a}_1^4 - \alpha^4\) and \(\hat{a}_1^2 \hat{a}_2^2 + \alpha^4\) \cite[Sec. 2.2]{arxiv:2505.16618}.'
 
 relations:
   parents:
@@ -48,6 +48,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

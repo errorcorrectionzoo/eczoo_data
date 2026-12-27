@@ -41,31 +41,32 @@ protection: |
 features:
   rate: |
     For the open-boundary tesseract family, \(k=1\) and \(n=6d^2-12d^{3/2}+10d-4\sqrt{d}+1\) because \(d=L^2\) and \(n=6L^4-12L^3+10L^2-4L+1\) \cite{arxiv:1708.09286}.
-  encoders:
-    - 'Lindbladian-based dissipative encoding, for which codespace is steady-state space of a Lindbladian \cite{arxiv:1010.2901}.'
   transversal_gates:
     - 'Only logical \hyperref[topic:clifford]{Clifford gates} can be implemented transversally when defined on a hypercubic lattice \cite{arxiv:2010.02238}.'
   general_gates:
-    - 'Logical \(S\) gate using physical \(CS\) gates via the Pontryagin square \cite{arxiv:2112.02137}.'
+    - 'A finite-depth circuit of physical \(CS\) gates, given by the Pontryagin-square operator \(i^{\int \mathcal{P}(b)}\), preserves the codespace and exchanges the magnetic and dyonic loop excitations \cite{arxiv:2112.02137}.'
     - 'On a hypercubic lattice, electromagnetic duality implements a logical Hadamard gate \cite{arxiv:2405.11719}.'
     - 'On closed 4-manifolds, the \hyperref[topic:gauging]{gauged}-SPT operator \(i^{\int \mathcal{P}(a)}\) realizes logical \(CZ\) gates on \(T^4\) and a logical \(S\) gate on \(\mathbb{CP}^2\) \cite{arxiv:2405.11719}.'
     - 'Single-shot lattice surgery for the 4D loop toric code can be formulated using the fault-complex formalism \cite{arxiv:2410.12963}.'
   decoders:
     - 'A local recovery procedure that dispenses with fast classical processing, and can even be formulated without explicit measurements, is possible when the code is realized in four or more spatial dimensions \cite{arxiv:quant-ph/0110143}.'
-    - 'Single-shot repair-syndrome decoder for the open-boundary/tesseract code, followed by RG decoding on the repaired syndrome \cite{arxiv:1708.09286}.'
+    - 'Single-shot repair-syndrome decoder for the open-boundary/tesseract code, which closes the syndrome curve by minimum-weight perfect matching and then finds a surface it bounds, e.g., with the RG decoder \cite{arxiv:1708.09286}.'
     - 'Local automaton decoder \cite{arxiv:1609.00510} based on Toom''s rule for the classical 2D repetition code \cite{preset:Toom74,preset:Toom80,doi:10.1007/978-1-4612-2168-5_18,doi:10.1147/rd.481.0005}.'
     - 'Local automaton decoder obtained from reinforcement learning \cite{arxiv:2408.09524}.'
+    - 'Lindbladian-based dissipative decoder that protects an encoded state using a local master equation based on a 4D quantum analogue of Toom''s rule \cite{arxiv:1010.2901}.'
   code_capacity_threshold:
     - 'Independent \(X,Z\) noise: \(2.117\%\) with Hastings decoder \cite{arxiv:1609.00510} and \(7.3\%\) with RG decoder for the open-boundary 4D tesseract code \cite{arxiv:1708.09286}.
       It is conjectured via a statistical-mechanical mapping that the optimal ML decoder yields a threshold of \(11.003\%\) \cite{arxiv:hep-th/0310279}.'
   threshold:
-    - 'Phenomenological noise model for the open-boundary 4D tesseract code: \(4.35\%\) with RG decoder \cite{arxiv:1708.09286}, and \(4.3\%\) under improved BP-OSD decoder \cite{arxiv:2206.03122}.'
+    - 'Phenomenological noise model: \(4.35\%\) with RG decoder for the open-boundary 4D tesseract code \cite{arxiv:1708.09286}.
+      The periodic 4D toric code has a sustainable threshold of at least \(4.3\%\) with single-stage BP-OSD decoder \cite{arxiv:2206.03122}.'
     - 'Gate-based depolarizing noise: \(0.31\%\) with RG decoder for the open-boundary 4D tesseract code \cite{arxiv:1708.09286}.'
     - '\(1.59\%\) for independent \(X,Z\) noise and faulty syndrome measurements using the Hastings decoder \cite{arxiv:1609.00510}.'
+    - 'Depolarizing noise during continuous dissipative correction: critical noise rate of about \(0.004\) times the correction rate with the 4D quantum Toom''s-rule Lindbladian decoder for the periodic 4D toric code \cite{arxiv:1010.2901}.'
 
 
 realizations:
-  - 'Trapped ions: single-shot QEC realized using a \([[33,1,4]]\) rotated version of the loop toric code on the Quantinuum H2 device \cite{arxiv:2408.08865}.'
+  - 'Trapped ions: single-shot QEC realized using the \([[33,1,4]]\) open-boundary tesseract version of the loop toric code on the Quantinuum H2 device \cite{arxiv:2408.08865}.'
 
 
 relations:
