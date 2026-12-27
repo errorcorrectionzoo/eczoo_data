@@ -17,21 +17,22 @@ alternative_names:
 description: |
   A four-qubit CSS stabilizer code that is the only qubit CSS code with such parameters.
 
-  A stabilizer tableau for the code is given by \cite[ID 6]{preset:qiskit}
+  A stabilizer tableau for the code is given by \cite{arxiv:2405.09035}
   \begin{align}
   \begin{array}{cccc}
-    X & X & I & I \\
-    I & I & X & X \\
-    Z & Z & Z & Z
+    X & X & X & X \\
+    Z & Z & I & I \\
+    I & I & Z & Z
   \end{array}~.
   \end{align}
+  Applying a Hadamard gate to every qubit yields the tableau with rows \(XXII\), \(IIXX\), and \(ZZZZ\) listed in \cite[ID 6]{preset:qiskit}.
   The code is depicted in \ref{figure:css-412-operators}.
   \begin{figure}
     \includegraphics{css_4_1_2}
     \caption{
     Stabilizer generators of the \([[4,1,2]]\) LNCY code.
     The 4 data qubits (circles) are arranged on a \(2\times 2\) rotated surface code lattice with open boundaries.
-    The bulk generator is a weight-four (four-body) \(Z\) operator and the two boundary generators are weight-two (two-body) \(X\) operators.
+    The bulk generator is a weight-four (four-body) \(X\) operator and the two boundary generators are weight-two (two-body) \(Z\) operators.
     Red regions correspond to \(X\) operators while blue regions correspond to \(Z\) operators.}
     \label{figure:css-412-operators}
   \end{figure}
@@ -57,18 +58,16 @@ protection: |
   Detects a single-qubit error or single erasure as a distance-two code.
   The code also approximately corrects a single \hyperref[topic:ad]{AD} error, with recovery fidelity \(1-5\gamma^2+O(\gamma^3)\) \cite{arxiv:quant-ph/9704002}.
   A \hyperref[topic:complementary-channel]{complementary-channel} analysis shows that the optimal worst-case entanglement-fidelity distance for this code under \hyperref[topic:ad]{AD} noise is of order \(\gamma\), improving over the uncorrected order \(\sqrt{\gamma}\), and that no recovery can improve this asymptotic scaling \cite{arxiv:0907.5391}.
-  The \(\{|\overline{01}\rangle,|\overline{11}\rangle\}\) \([[4,1,2]]\) subcode \cite{arxiv:quant-ph/0103042} also approximately corrects a single \hyperref[topic:ad]{AD} error, and is a constant-excitation code.
+  The \(\{|\overline{01}\rangle,|\overline{11}\rangle\}\) \([[4,1,2]]\) subcode is a constant-excitation code that corrects a single detected \hyperref[topic:ad]{AD} jump at a known position \cite{arxiv:quant-ph/0103042}.
 
 features:
-  fault_tolerance:
-    - 'Recursive concatenation of a \([[4,1,2]]\) error-detecting block, together with message passing across concatenation levels, yields fault-tolerant schemes; a one-dimensional nearest-neighbor architecture has a reported accuracy threshold of approximately \(10^{-5}\) per elementary operation \cite{arxiv:0902.2658,arxiv:0902.4506}.'
   decoders:
     - 'Petz recovery circuits for \hyperref[topic:ad]{AD} noise \cite{arxiv:2305.11093}.'
 
 realizations:
   - 'Linear optical networks \cite{arxiv:0804.2268,arxiv:1404.5498}.'
   - 'Superconducting-circuit devices \cite{arxiv:1912.09410,arxiv:2102.06132}.'
-  - 'Logical gates within one block \cite{arxiv:2102.13071} and between two blocks \cite{arxiv:2006.03071}, with the latter interpreted as lattice surgery between planar surface codes, were realized in superconducting circuits.'
+  - 'Logical gates within one block were realized in superconducting circuits \cite{arxiv:2102.13071}. Lattice surgery between two blocks, viewed as planar surface codes, entangled them and teleported a logical state in a trapped-ion device \cite{arxiv:2006.03071}.'
   - 'Break-even performance has been demonstrated on a superconducting IBM device using the syndrome-based Petz recovery \cite{arxiv:2510.08719}.'
   - 'Implementation of a universal logical gate set in superconducting circuits by Origin Quantum Computing \cite{arxiv:2405.09035}.'
 
@@ -80,7 +79,6 @@ relations:
       detail: |
         The \([[4,1,2]]\) LNCY code is the smallest QPC, i.e., a concatenation of a two-qubit phase-flip repetition code (inner code) with a two-qubit bit-flip repetition code (outer code), using the concatenation convention of the Zoo.
         An \([[8,1,2]]\) QPC correcting a single \hyperref[topic:ad]{AD} error is equivalent to a concatenation of its constant-excitation version with the dual-rail code \cite{arxiv:quant-ph/0103042,arxiv:quant-ph/0501184,arxiv:2010.00538}.
-        Recursive concatenation of a \([[4,1,2]]\) error-detecting block admits message-passing fault-tolerance schemes \cite{arxiv:0902.2658,arxiv:0902.4506}.
     - code_id: ampdamp_stabilizer
       detail: 'The \([[4,1,2]]\) LNCY code (approximately) corrects a single \hyperref[topic:ad]{AD} error \cite{arxiv:quant-ph/9704002} and is the smallest member of the amplitude-damping stabilizer family of Ref. \cite{arxiv:0710.1052}.'
     - code_id: jump
@@ -91,16 +89,18 @@ relations:
     - code_id: stab_4_2_2
       detail: 'The \([[4,1,2]]\) LNCY code is obtained as the \(\{|\overline{00}\rangle,|\overline{01}\rangle\}\) \([[4,1,2]]\) subcode of the \([[4,2,2]]\) four-qubit code \cite{arxiv:quant-ph/9704002}. A \(((4,3,1))_2\) jump code is a subcode of the \([[4,2,2]]\) code and contains the \([[4,1,2]]\) LNCY code as a subcode \cite{arxiv:quant-ph/0208140}.'
     - code_id: stab_4_1_2
-      detail: 'Adding \(XXII\) (\(XYZI\)) to the stabilizer group of the \([[4,2,2]]\) code yields the \([[4,1,2]]\) LNCY (twist-defect) code.'
+      detail: 'Adding \(ZZII\) (\(XYZI\)) to the stabilizer group of the \([[4,2,2]]\) code yields the \([[4,1,2]]\) LNCY (twist-defect) code.'
     - code_id: binomial
       detail: 'The \([[4,1,2]]\) LNCY code reduces to the \(0,2,4\) binomial code when the basis labels in each codeword are written as in base-ten.
         Such a mapping can be generalized \cite{manual:{L. Li, private communication, 2018}}.'
     - code_id: heavy_hex
       detail: |
-        Magic states prepared using a \([[4,1,2]]\) subcode can be injected into the heavy-hex code \cite{arxiv:2110.04285,arxiv:2305.13581}.
-        The \(d=2\) heavy-hex code is closely related to the \([[4,1,2]]\) LNCY code.
+        Magic states encoded in copies of the \([[4,1,2]]\) LNCY code can be injected into the heavy-hex code \cite{arxiv:2305.13581}.
+        The \(d=2\) heavy-hex code is closely related to the \([[4,1,2]]\) LNCY code \cite{arxiv:2110.04285}.
     - code_id: cluster_state
       detail: 'A \([[4,1,2]]\) LNCY code can be thought of as a cluster-state code \cite{arxiv:1407.2777}.'
+    - code_id: bacon_shor_4
+      detail: 'Adding the gauge operator \(ZIZI\) of the \([[4,1,1,2]]\) four-qubit subsystem code \cite[Sec. II]{arxiv:0902.2658} to its stabilizer group yields the \([[4,1,2]]\) LNCY code, up to a qubit permutation.'
     - code_id: quantum_polar
       detail: 'The \([[4,1,2]]\) LNCY code is a small quantum polar encoding \cite{manual:{K. Noh, “Leung code as quantum polar code”, 2017 \href{https://github.com/errorcorrectionzoo/eczoo_data/files/7652763/Leung_code_as_quantum_polar_code.pdf}{URL}}}.'
 
@@ -108,6 +108,8 @@ relations:
 # Begin Entry Meta Information
 _meta:
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-11-18'
     - user_id: VictorVAlbert

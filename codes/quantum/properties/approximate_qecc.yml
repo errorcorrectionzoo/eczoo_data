@@ -55,12 +55,13 @@ protection: |
   the code described by \(\mathcal{U}\) is \textit{\(\epsilon\)-correctable} if there exists
   some quantum channel \(\mathcal{D}\) such that
   \begin{align}
-    d(\mathcal{D}\mathcal{E}\mathcal{U}(\rho),\rho)\leq \epsilon
+    d(\mathcal{D}\mathcal{E}\mathcal{U},\mathrm{id})\leq \epsilon~,
   \end{align}
-  for all logical states \(\rho\)~\cite{arxiv:0907.5391}.
-  When \(\epsilon=0\) we can derive the standard \term{Knill-Laflamme conditions} \cite{arxiv:1102.3809}.
+  where \(\mathrm{id}\) is the identity channel on the logical space~\cite{arxiv:0907.5391}.
+  For \(\epsilon=0\), \(\epsilon\)-correctability is equivalent to the standard \term{Knill-Laflamme conditions} \cite{arxiv:0907.5391}.
+  For noise Kraus operators \(N_i = \delta_{0i} I + \eta F_i + O(\eta^2)\) near the identity, correction to lowest nontrivial order in \(\eta\) is possible if and only if \(I\) and \(F_{i\neq 0}\) satisfy the \term{Knill-Laflamme conditions} \cite{arxiv:1102.3809}.
 
-  Upper and lower bounds based on the average entanglement fidelity can be derived \cite[Eq. (10)]{arxiv:0907.5391}\cite[Eqs. (138-139)]{arxiv:0907.3386}\cite[Eq. (139)]{arxiv:1103.0649}.
+  Upper and lower bounds on the optimal entanglement fidelity of recovery for a fixed logical state can be derived \cite[Eq. (11)]{arxiv:0907.5391}\cite[Thm. 44]{arxiv:0907.3386}\cite[Eqs. (138)-(139)]{arxiv:1103.0649}.
   Riemannian optimization techniques can be applied to design approximate QECCs since the set of unitary encoding maps \(U\) forms a Stiefel manifold \cite{arxiv:2407.08423}.
 
   \subsection{Complementary channel formulation}
@@ -100,7 +101,8 @@ protection: |
   \end{align}
   is the output state of the complementary noise channel \(\mathcal{E}^C = \Lambda+B\), and the Bures distance \(d(\Lambda+B,\Lambda)\le\epsilon\)~\cite{arxiv:0907.5391,arxiv:2607.22995}.
   An alternative measure, the \textit{AQEC relative entropy}, measures the relative entropy between \(\Lambda + B\) and \(\Lambda\) \cite{arxiv:2312.16991}.
-  The non-correctable contributions \(B_{ij}\) can be arranged in a signature vector that is amenable to numerical optimization in the space of Stiefel manifolds \cite{arxiv:2410.07983,arxiv:2504.20847}. 
+  For exact codes, the off-diagonal coefficients \(\lambda_{ij}\) in the \term{Knill-Laflamme conditions} form a \textit{signature vector} \cite{arxiv:2410.07983}.
+  Its possible values can be explored by minimizing violations of the \term{Knill-Laflamme conditions} over a Stiefel manifold of code subspaces \cite{arxiv:2410.07983,arxiv:2504.20847}.
   The Frobenius norm of the matrix \(B_{ij}\) bounds the difference between the two \hyperref[topic:quantum-weight-enumerator]{quantum weight enumerators} \cite{arxiv:2108.04434}.
 
   In addition to the necessary and sufficient error correction conditions,
@@ -117,8 +119,8 @@ protection: |
 
   Given a subspace of a Hilbert space \(\mathsf{S}\) of dimension \(d\), noise channel \(\mathcal{E}\), and encoding \(\mathcal{U}\), we define the subspace as an \textit{\(\alpha\)-dit} with error \(\epsilon\) if, for all subspaces \(\tilde{\mathsf{S}}\) of dimension less than or equal to \(d^{\alpha}+1\),
   there exists some channel \(\tilde{\mathcal{D}}\) such that
-  \begin{align}||(\tilde{\mathcal{D}}\circ \mathcal{E}\circ \mathcal{U})|\psi\rangle-|\psi\rangle||_1\leq \epsilon\end{align}
-  for all \(|\psi\rangle\in \tilde{\mathsf{S}}\)~\cite{arxiv:1706.09434}.
+  \begin{align}\|(\tilde{\mathcal{D}}\circ \mathcal{E}\circ \mathcal{U}\otimes\mathrm{id}_{\mathsf{R}})(|\psi\rangle\langle\psi|)-|\psi\rangle\langle\psi|\|_1\leq \epsilon\end{align}
+  for all \(|\psi\rangle\in \tilde{\mathsf{S}}\otimes\mathsf{R}\), where \(\mathsf{R}\) is a reference system~\cite{arxiv:1706.09434}.
 
   Generalizing the notion of quantum information transmission and capacity of \hyperref[code:qecc_finite]{(exact) QECCs}, one can achieve an \(\alpha\)-bit transmission rate \(r\) for quantum channel \(\mathcal{E}\) iff,
   for sufficiently large \(d\) and \(n\), and for all \(\epsilon>0\), the channel \(\mathcal{E}^{\otimes n}\)
@@ -134,7 +136,7 @@ protection: |
   \item \begin{defterm}{Code space complexity}
   \label{topic:codespace-complexity}
   One can relate robustness of an approximate quantum code to the quantum \textit{circuit complexity} \cite{arxiv:1210.1281,arxiv:1402.5674,arxiv:1301.1363,arxiv:1607.05256} of creating states in the codespace.
-  For a family of block codes, scaling as \hyperref[topic:asymptotics]{order} \(O(k/n)\) of a code parameter called the \textit{subsystem variance} characterizes the transition between code subspaces with low and high circuit complexity \cite{arxiv:2310.04710}.
+  For a family of block codes, if a code parameter called the \textit{subsystem variance} lies below a threshold of roughly \hyperref[topic:asymptotics]{order} \(O(k/n)\), then every code state obeys a circuit complexity lower bound \cite{arxiv:2310.04710}.
   The Lovasz local lemma yields a trade-off between circuit complexity and local indistinguishability \cite{arxiv:2510.04453}.
   \end{defterm}
   \item \textit{Integrity} measures how well a code state \(\psi\) and an orthogonal state can be distinguished in trace distance after noise and recovery are applied \cite{arxiv:1707.09951}.
@@ -162,7 +164,8 @@ features:
     - 'Given a decoder, an encoding that yields the optimal entanglement fidelity can be obtained by solving a semi-definite program \cite{arxiv:quant-ph/0109155,arxiv:quant-ph/0307138,arxiv:0706.3400,arxiv:0708.3658}).'
     - 'Variational quantum circuit encoder \cite{arxiv:2204.03560}.'
   decoders:
-    - 'Given an encoding and a noise channel, a decoder that yields the optimal entanglement fidelity can be obtained by solving a semi-definite program \cite{arxiv:quant-ph/0109155,arxiv:quant-ph/0307138,arxiv:quant-ph/0606105,arxiv:0706.3400,arxiv:0708.3658}. This optimal decoder is robust to unexpected variations in the noise channel \cite{arxiv:0905.3838}.'
+    - 'Given an encoding and a noise channel, a decoder that yields the optimal entanglement fidelity can be obtained by solving a semi-definite program \cite{arxiv:quant-ph/0109155,arxiv:quant-ph/0307138,arxiv:0706.3400,arxiv:0708.3658}. For stabilizer codes under Pauli noise, this optimal decoder is generically robust, remaining optimal under small unexpected changes of the Pauli noise channel \cite{arxiv:0905.3838}.'
+    - 'Suboptimal decoder from a semi-definite relaxation of the worst-case fidelity optimization \cite{arxiv:quant-ph/0606105}.'
     - 'The \textit{decoupling approach} a.k.a. the \textit{Uhlmann decoder} \cite{arxiv:quant-ph/0702005,arxiv:1004.1641,arxiv:1012.6044}.'
     - 'Quantum machine-learning based decoders such as quantum convolutional neural networks \cite{arxiv:1810.03787} and quantum autoencoders \cite{arxiv:2202.00555}.'
     - 'The \textit{Leung recovery map} \cite{arxiv:quant-ph/9704002} for a noise channel whose Kraus operators \(E_j\) yield a diagonal QEC matrix, \(c_{ij}\propto\delta_{ij}\), has Kraus operators \(\Pi V_j^{\dagger}\), where \(\Pi\) is the codespace projection, and where \(V_j\) is the unitary from the polar decomposition of \(E_j \Pi\).
@@ -170,7 +173,8 @@ features:
     - 'A near-optimal recovery channel can be constructed from a saddle point in the complementary-channel optimization, achieving recovery error \(d(\widetilde{\mathcal{D}}\mathcal{E},\mathcal{M})\leq d(\mathcal{E}^C,\mathcal{E}^C\mathcal{M}^C)\) whenever \(\mathcal{M}^C\) is a projection \cite{arxiv:0907.5391}.'
     - 'The \textit{Cafaro recovery map} \cite{arxiv:1308.4582} can be obtained for noise Kraus operators if there exists a basis of error words with respect to which the uncorrectable piece in the Knill-Laflamme conditions is diagonal; see Ref. \cite{arxiv:2406.02444}.
       The map recovers information perfectly for strictly correctable noise.'
-    - 'The \textit{Petz recovery map} a.k.a. the \textit{transpose map} \cite{doi:10.1007/BF01212345,doi:10.1093/qmath/39.1.97,arxiv:1810.03150}, a quantum channel determined by the codespace and noise channel, yields an infidelity of recovery that is at most twice away from the infidelity of the best possible recovery \cite{arxiv:quant-ph/0004088}. 
+    - 'The \textit{Petz recovery map} a.k.a. the \textit{transpose map} \cite{doi:10.1007/BF01212345,doi:10.1093/qmath/39.1.97,arxiv:1810.03150} is a quantum channel determined by the codespace and noise channel.
+      For the maximally mixed logical state, its entanglement infidelity of recovery is at most twice that of the best possible recovery \cite{arxiv:quant-ph/0004088}.
       The fidelity can be expressed exactly as a function of the \term{Knill-Laflamme conditions} \cite[Thm. 1]{arxiv:2401.02022}, and it can be used to derive a generalization of the \term{Knill-Laflamme conditions} for approximate QECCs \cite{arxiv:0909.0931,arxiv:1202.5139}.
       Satisfaction of the \term{Knill-Laflamme conditions} is sufficient but not necessary for the Petz recovery map to be the optimal recovery, and a necessary and sufficient condition has been derived \cite{arxiv:2410.23622}.
       The infidelity of a modified Petz recovery map under erasure can be bounded using the conditional mutual information via the \textit{approximate Petz theorem} \cite{arxiv:1410.0664,arxiv:1509.07127,arxiv:1610.06169}.
@@ -200,6 +204,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-12-16'
     - user_id: VictorVAlbert

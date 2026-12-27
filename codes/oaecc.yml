@@ -23,27 +23,29 @@ description: |-
 
   For finite-dimensional \(\mathsf{H}\), an OAQECC is determined by a finite-dimensional \(C^*\) algebra \(\mathcal{A}\) of operators on \(\mathsf{H}\), while codes on infinite-dimensional spaces use more general operator algebras.
   This \textit{logical algebra} induces a decomposition of the Hilbert space as
-  \begin{align}\mathsf{H} = \bigoplus_\gamma \mathsf{A}_\gamma \otimes \mathsf{B}_\gamma,\end{align}
+  \begin{align}\mathsf{H} = \mathsf{C} \oplus \mathsf{C}^{\perp} = \left(\bigoplus_\gamma \mathsf{A}_\gamma \otimes \mathsf{B}_\gamma\right) \oplus \mathsf{C}^{\perp}~,\end{align}
   with respect to which \(\mathcal{A}\) takes the form
-  \begin{align}\mathcal{A} = \bigoplus_\gamma I_\gamma \otimes \mathcal{L}(\mathsf{B}_\gamma),\end{align}
-  where \(\mathcal{L}(\mathsf{B}_\gamma)\) denotes the full set of linear maps on \(\mathsf{B}_\gamma\).
+  \begin{align}\mathcal{A} = \left(\bigoplus_\gamma \mathcal{L}(\mathsf{A}_\gamma) \otimes I_\gamma\right) \oplus 0_{\mathsf{C}^{\perp}}~,\end{align}
+  where \(\mathcal{L}(\mathsf{A}_\gamma)\) denotes the full set of linear maps on \(\mathsf{A}_\gamma\), and \(I_\gamma\) is the identity on \(\mathsf{B}_\gamma\) \cite[Eq. (1)]{arxiv:0705.1574}.
+  The algebra vanishes on the orthogonal complement \(\mathsf{C}^{\perp}\) of the code space \(\mathsf{C}\).
   The \(\mathsf{A}_{\gamma}\) factors can be used to store quantum information, \(\gamma\) indexes the block structure of the code, while \(\mathsf{B}_{\gamma}\) determine its gauge structure.
   Together, the above forms the most general form of an information preserving structure \cite{arXiv:quant-ph/9908066,arxiv:quant-ph/0402056,arxiv:quant-ph/0507213,arXiv:quant-ph/0603252,arxiv:0705.4282,arxiv:1006.1358}.
-  Logical operators form the commutant of \(\mathcal{A}\) as a result of the double commutant (a.k.a. double centralizer) theorem \cite{arxiv:math-ph/9807030}.
+  Within the operators on \(\mathsf{C}\), logical operators form the algebra \(\mathcal{A}\), and gauge operators form its commutant.
+  Each of these two algebras is the commutant of the other as a result of the double commutant (a.k.a. double centralizer) theorem \cite{arxiv:math-ph/9807030}.
 
 protection: |
   Given an error operation \(\mathcal{E}\), one says that \(\mathcal{A}\) is \textit{correctable} for \(\mathcal{E}\) if there exists a recovery operation \(\mathcal{R}\) such that
   \begin{align}\Pi_{\mathcal{A}} (\mathcal{R} \circ \mathcal{E})^\dagger(X) \Pi_{\mathcal{A}} = X\end{align} for all \(X \in \mathcal{A}\), where \(\Pi_{\mathcal{A}}\) is the unit projection onto \(\mathcal{A}\).
 
-  Equivalently, \(\mathcal{A}\) is correctable for \(\mathcal{E}\) if there exists a recovery operation \(\mathcal{R}\) such that for any \(\gamma\) and density operators \(\rho_\gamma,\sigma_\gamma\) supported on \(\mathsf{A}_\gamma\) and \(\mathsf{B}_\gamma\), respectively, there exists a state \(\tau_\gamma\) supported on \(\mathsf{A}_\gamma\) such that
-  \begin{align}(\mathcal{R} \circ \mathcal{E})(\rho_\gamma \otimes \sigma_\gamma) = \tau_\gamma \otimes \sigma_\gamma.\end{align}
+  Equivalently, \(\mathcal{A}\) is correctable for \(\mathcal{E}\) if there exists a recovery operation \(\mathcal{R}\) such that for any \(\gamma\) and density operators \(\rho_\gamma,\sigma_\gamma\) supported on \(\mathsf{A}_\gamma\) and \(\mathsf{B}_\gamma\), respectively, there exists a state \(\tau_\gamma\) supported on \(\mathsf{B}_\gamma\) such that \cite[Eq. (10)]{arxiv:0705.1574}
+  \begin{align}(\mathcal{R} \circ \mathcal{E})(\rho_\gamma \otimes \sigma_\gamma) = \rho_\gamma \otimes \tau_\gamma~.\end{align}
 
   An algebraic condition for correctability can be given in terms of the Kraus operators \(E_j\) of \(\mathcal{E}\).
-  Indeed, \(\mathcal{A}\) is correctable for \(\mathcal{E}\) if \begin{align}\Pi_{\mathcal{A}} E_j^\dagger E_k \Pi_{\mathcal{A}} \in \mathcal{A}'\end{align}
-  for all \(j,k\), where \(\mathcal{A}'\) is the commutant of \(\mathcal{A}\).
+  Indeed, \(\mathcal{A}\) is correctable for \(\mathcal{E}\) if and only if \begin{align}\Pi_{\mathcal{A}} E_j^\dagger E_k \Pi_{\mathcal{A}} \in \mathcal{A}'\end{align}
+  for all \(j,k\), where \(\mathcal{A}'\) is the commutant of \(\mathcal{A}\) \cite[Thm. 9]{arxiv:0705.1574}.
 
   Conversely, a \textit{private} algebra \(\mathcal{A}\) for a channel \(\mathcal{E}\) is one which is completely decohered by the channel \cite{arxiv:quant-ph/0403161}.
-  In other words, no information about the algebra is retained after the action of the channel.
+  In other words, the only information about the algebra retained after the action of the channel is the classical information contained in its center \(\mathcal{A}\cap\mathcal{A}'\) \cite[Sec. 2.3]{arxiv:1811.10425}.
   Tradeoffs between error correction and privacy have been studied \cite{arxiv:1811.10425}.
 
 relations:
@@ -58,6 +60,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-12-16'
     - user_id: VictorVAlbert

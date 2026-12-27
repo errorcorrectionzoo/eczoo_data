@@ -7,12 +7,12 @@ code_id: pir
 
 name: 'Private information retrieval (PIR) code'
 short_name: 'PIR'
-introduced: '\cite{doi:10.1145/293347.293350,doi:10.1109/SFCS.1995.492461}'
+introduced: '\cite{doi:10.1145/293347.293350,doi:10.1109/SFCS.1995.492461,arxiv:1505.06241}'
 
 description: |
   A code used to obtain information from several servers privately, i.e., without the servers knowing what information was obtained.
 
-  A \(k\)\textit{-server PIR code} is a block code for which one can recover any coordinate of a codeword from \(k\) disjoint sets of coordinates of the codeword \cite{arxiv:1505.06241}.
+  A \(k\)\textit{-server PIR code} is a binary linear code admitting a generator matrix for which each message bit can be recovered from each of \(k\) disjoint sets of codeword coordinates \cite{arxiv:1505.06241}.
 
 notes:
   - 'See Ref. \cite{doi:10.1017/9781009283403,doi:10.1109/SFCS.1995.492461}.'
@@ -27,15 +27,17 @@ relations:
     - code_id: batch
       detail: 'Batch and PIR codes are related \cite{doi:10.1515/popets-2016-0036,arxiv:1611.09914}.'
     - code_id: locally_recoverable
-      detail: 'LRCs and PIR codes are related \cite{arxiv:1505.06241,arxiv:1611.09914}: LRCs are designed to recover a codeword coordinate from a small set of other codeword coordinates, while PIR codes are designed to recover from many disjoint sets of arbitrary size \cite{arxiv:1505.06241}.'
+      detail: 'LRCs and PIR codes are related \cite{arxiv:1505.06241,arxiv:1611.09914}. LRCs are designed to recover a codeword coordinate from a small set of other codeword coordinates, while PIR codes are designed to recover each message bit from many disjoint sets of arbitrary size \cite{arxiv:1505.06241}.'
     - code_id: ldc
-      detail: 'Any \textit{smooth} LDC yields a PIR scheme \cite{arxiv:1701.02708}; see also Ref. \cite{doi:10.1007/978-3-642-14358-8}.'
+      detail: 'Any \textit{smooth} LDC yields a PIR scheme \cite{doi:10.1145/335305.335315}\cite[Appx. A]{arxiv:0806.2101}. See also Ref. \cite{doi:10.1007/978-3-642-14358-8}.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert
