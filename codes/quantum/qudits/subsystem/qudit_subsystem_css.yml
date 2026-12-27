@@ -50,9 +50,9 @@ description: |
   Halving an \([[2n,2k,d^{\prime}]]\) code yields an \([[n,k,d]]\) code with \(\lceil d^{\prime}/2\rceil\leq d\leq d^{\prime}\) and does not increase check weights \cite{arxiv:2609.30069}.
   Swapping the two members of a pair acts as a Hadamard gate on the halved qubit, so all orientations of a given duality yield locally Clifford-equivalent codes \cite{arxiv:2609.30069}.
 
-  For qubit stabilizer codes, symplectic doubling is also known as the \textit{BLT \(n\to 2n\) mapping}, and its output can be packaged as an \([[n,k,d]]_4\) \hyperref[code:galois_css]{Galois-qudit CSS code} \cite[Lemma 1]{arxiv:2605.15344}\cite{arxiv:1004.3791}.
+  For qubit stabilizer codes, symplectic doubling is also known as the \textit{BLT \(n\to 2n\) mapping}, and its output, with its qubits grouped into pairs, is an \([[n,k,d]]_4\) CSS code on four-dimensional qudits \cite[Lemma 1]{arxiv:2605.15344}\cite{arxiv:1004.3791}. This code is \(\mathbb{F}_4\)-linear, i.e., a \hyperref[code:galois_css]{Galois-qudit CSS code}, if and only if the input stabilizer group is invariant under cyclically permuting \(X\), \(Y\), and \(Z\).
   The Galois-qudit distance is exactly \(d\) because the Galois-qudit support of the image coincides with the symplectic support of the input, while splitting each Galois qudit into two qubits can double the weight of a logical operator.
-  Conversely, a Galois-qudit CSS code arises as a symplectic double of a qubit stabilizer code if and only if it is \hyperref[code:galois_css]{Hermitian self-dual} \cite{arxiv:2601.20927,arxiv:2605.15344}.
+  Swapping the two qubits of each pair, which maps the \(X\)-type stabilizers of the double to its \(Z\)-type ones \cite[Lemma 1]{arxiv:2605.15344}, acts on \(\mathbb{F}_4\) as Frobenius conjugation, so a Galois-qudit CSS code arises as a symplectic double if and only if it is \hyperref[code:galois_css]{Hermitian self-dual}.
 
   \textit{Concatenated symplectic doubling}, also known as the \textit{BLT \(n\to 4n\) mapping}, follows the above map with concatenation of each output qubit pair with the \([[4,2,2]]\) code along a \(ZX\) duality.
   This yields a \([[4n,2k,2d]]\) \hyperref[code:self_dual_css]{self-dual CSS code} from an \([[n,k,d]]\) qubit stabilizer code \cite[Corr. 1]{arxiv:1004.3791}\cite[Corr. 2]{arxiv:2605.15344}\cite[Sec. 4.4]{arxiv:2406.09951}.
@@ -88,6 +88,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-12-16'
     - user_id: VictorVAlbert

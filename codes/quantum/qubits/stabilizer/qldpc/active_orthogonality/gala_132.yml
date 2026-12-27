@@ -37,11 +37,9 @@ features:
     - 'The physical depth-one layers \(H^{\otimes 132}\) and \((S^{\dagger})^{\otimes 132}\) implement Hadamard-type and phase-type logical Clifford operations. In an orthonormal logical basis these are, respectively, fifteen \((\bar H\otimes\bar H)\overline{\mathrm{SWAP}}\) operations and fifteen disjoint logical controlled-\(Z\) gates together with phases on thirteen logical qubits \cite{arxiv:2608.07431}.'
     - 'A cyclic shift automorphism is implemented by a single rigid qubit permutation, shifting the bottom chains by one while fixing the top chain \cite{arxiv:2608.07431}. The shift is termed dirty because each chain of eleven sites carries only ten logical qubits, so the eleven-cycle permutes an overcomplete labeling rather than a basis.'
 
-  decoders:
-    - 'At physical error rate \(10^{-3}\), a two-stage Relay-BP cascade with a mixed-integer linear-programming fallback ran five million circuit-level shots without a recorded logical failure \cite{arxiv:2608.07431}.'
-
   fault_tolerance:
     - 'A parallel 12-layer syndrome extraction circuit has \hyperref[topic:effective-distance]{circuit-level distance} \(10\), while the layer order of Ref. \cite{arxiv:2608.07431} run as an \(X\)-check round followed by a \(Z\)-check round gives \(8\) \cite[Supp. Sec. 8.4]{arxiv:2611.08247}.'
+    - 'Under circuit-level noise at physical error rate \(10^{-3}\), the two Relay-BP stages of the decoding cascade give a logical error rate of about \(9.6\times 10^{-9}\) per logical qubit per round \cite{arxiv:2608.07431}. Adding the mixed-integer linear-programming stage lowers it to about \(1.0\times 10^{-9}\) \cite{arxiv:2608.07431}.'
 
 
 relations:
@@ -58,6 +56,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-12-16'
     - user_id: VictorVAlbert

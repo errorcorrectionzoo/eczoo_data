@@ -20,18 +20,20 @@ description: |
   ETH ensures that codewords cannot be locally distinguished in the thermodynamic limit.
   Relevant many-body systems include 1D non-interacting spin chains or frustration-free systems such as spin-\(1\) Motzkin chains and spin-\(1/2\) Heisenberg models \cite{arxiv:1710.04631}.
 
-  ETH requires that for ordered energy eigenstates \(|E_l\rangle\) and any local observable \(O\),
+  ETH requires that, for ordered energy eigenstates \(|E_l\rangle\) in the bulk of the spectrum and any local observable \(O\),
   \begin{align}
-  |\langle E_l|O|E_l\rangle-\langle E_{l+1}|O|E_{l+1}\rangle|\leq\exp(-cn)
+  |\langle E_l|O|E_l\rangle-\langle E_{l+1}|O|E_{l+1}\rangle|&\leq\exp(-c_1 n)\\
+  |\langle E_k|O|E_l\rangle|&\leq\exp(-c_2 n)\quad\text{for}~k\neq l
   \end{align}
-  for a constant \(c\).
+  for positive constants \(c_1,c_2\) \cite{arxiv:1710.04631}.
   This implies that energy eigenstates around some energy \(\bar E\) are approximately locally indistinguishable from one another, as their reduced density matrices on any subsystem are both approximately thermal at energy \(\bar E\).
   In this way, global information is protected from local measurements by the environment as \(n\to\infty\).
 
 protection: |
   Approximately protects against erasure errors at known locations. Translation invariance alone is sufficient for good approximate error-correcting properties in a many-body spectrum, including in integrable models \cite{arxiv:1710.04631}. The ETH code generated from the spectrum of the translation-invariant 1D Heisenberg spin chain \cite{arxiv:1710.04631} has recovery infidelity against the erasure of a constant number of sites scaling as \(\epsilon_\text{worst}=O(1/n)\) \cite{arxiv:1902.07714}.
 
-  The ETH code defined on a Heisenberg spin chain has unbounded \hyperref[topic:codespace-complexity]{codespace complexity} \cite{arxiv:2310.04710}.
+  The ETH code on a Heisenberg spin chain lies outside the nontrivial regime of \hyperref[topic:codespace-complexity]{codespace complexity}, since its subsystem variance scales as \(\tilde{\omega}(1/n)\) for subsystems of size \(\Theta(\log n)\) \cite[App. E]{arxiv:2310.04710}.
+  Its codespace can contain product states such as \(|0\rangle^{\otimes n}\) \cite{arxiv:2310.04710}.
 
 features:
   decoders:
@@ -68,6 +70,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-12-16'
     - user_id: VictorVAlbert

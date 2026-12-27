@@ -27,7 +27,7 @@ description: |
   The Abelian entries are unconstrained by the commutation pattern and can be chosen freely to improve girth and distance \cite{arxiv:2608.07431}.
   Semidirect product GALA codes replace the direct product with \(H_k \ltimes C_m^k\), in which \(H_k\) permutes the \(k\) blocks and \(C_m\) acts within each block \cite{arxiv:2608.07431}.
   Polynomial GALA codes replace each single-element lift by a sum of group elements, which decouples the stabilizer generator weight from \(L\), and admit loose active orthogonality \cite{arxiv:2608.07431}.
-  When the top factor is Abelian or trivial, the group ring is commutative and no pair fails to commute, so the parents are fully orthogonal \cite{arxiv:2608.07431}.
+  With a trivial top factor, or an Abelian one in a direct product, the group ring is commutative, no pair fails to commute, and the parents are fully orthogonal \cite{arxiv:2608.07431}.
 
   When \(4 \mid L\), a ZX duality is obtained by requiring \(F_i G_{r(i)} = t\) for a group element \(t\) and one of four block-index involutions \(r\) \cite{arxiv:2608.07431}.
   The involutions are \(i\mapsto i\) and \(i\mapsto i+L/4\) (translations) or \(i\mapsto -i\) and \(i\mapsto L/4-i\) (reflections).
@@ -68,7 +68,7 @@ features:
     - 'For monomial direct-product and restricted semidirect-product lifts, syndrome extraction runs in \(L\) rounds. The Abelian factor is written as \(C_m\cong C_p\times C_q\) and the qubits are laid out on a \(kp\times Lq\) array. The permutation relating consecutive rounds then factors into a rigid row move and a rigid column move \cite[Prop. 24]{arxiv:2608.07431}. The two act on disjoint coordinates and can be applied at the same time. The non-Abelian factor is placed on the row axis so that its permutations do not conflict. Unrestricted semidirect products instead give per-block shifts applied in sequence \cite{arxiv:2608.07431}. Polynomial lifts, whose stabilizer weight can exceed \(L\), use a separately colored syndrome-extraction circuit \cite{arxiv:2608.07431}.'
 
   threshold:
-    - 'Circuit-level noise: \hyperref[topic:pseudo-threshold]{pseudo-thresholds} of about \(0.4\%\) \cite{arxiv:2608.07431}. At physical error rate \(10^{-3}\), the \([[672,336,12]]\) code has an extrapolated logical error rate of about \(5\times10^{-11}\) at an overhead of three physical qubits per logical qubit.'
+    - 'Circuit-level noise: \hyperref[topic:pseudo-threshold]{pseudo-thresholds} of about \(0.4\%\) \cite{arxiv:2608.07431}. At physical error rate \(10^{-3}\), the \([[672,336,12]]\) code has a logical error rate of about \(4.3\times10^{-9}\) per logical qubit per round under the full decoding cascade \cite{arxiv:2608.07431}.'
 
 
 relations:
@@ -88,6 +88,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-12-16'
     - user_id: VictorVAlbert
