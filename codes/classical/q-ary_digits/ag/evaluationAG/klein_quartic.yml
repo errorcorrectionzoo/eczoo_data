@@ -13,12 +13,16 @@ introduced: '\cite{doi:10.1109/TIT.1987.1057365}'
 description: |
   Evaluation AG code over \(\mathbb{F}_8\) of rational functions evaluated on points lying on the Klein quartic, which is defined by the equation \(x^3 y + y^3 z + z^3 x = 0\) \cite[Ex. 2.75]{preset:HPAlgCodes}.
 
-protection: 'Dimension \(k=8\) and distance \(d \geq 13\). Concatenation with the \([4,3,2]\) single parity check code, conversion to a binary code by expressing \(\mathbb{F}_8\) elements as vectors over \(\mathbb{F}_2\), and puncturing yields a \([91,24,25]\) binary code that set the world record for codes of length 91 \cite{manual:{A. M. Barg, G. L. Katsman, and M. A. Tsfasman, “Algebraic-Geometric Codes from Curves of Small Genus”, Problemy Peredachi Informatsii 23(1), 42–46 (1987); Problems of Information Transmission 23(1), 34–38 (1987)}}.'
+protection: |
+  Evaluating the functions in \(L(m(Q_0+Q_1+Q_2))\), where \(Q_0=(1:0:0)\), \(Q_1=(0:1:0)\), and \(Q_2=(0:0:1)\), at the other 21 rational points yields \([21,3m-2,\geq 21-3m]_8\) codes for \(2\leq m\leq 6\) \cite[Prop. 2]{doi:10.1109/TIT.1987.1057365}.
+  Evaluating the functions in \(L(10Q_1)\) at the other 23 rational points yields a \([23,8,\geq 13]_8\) code \cite[Ex. 2.75]{preset:HPAlgCodes}.
+  Concatenating this code with the \([4,3,2]\) single parity check code, after expressing \(\mathbb{F}_8\) elements as vectors over \(\mathbb{F}_2\), yields a \([92,24,26]\) binary code \cite[Ex. 2.75]{preset:HPAlgCodes}.
+  Puncturing it yields a \([91,24,25]\) binary code that set the world record for codes of length 91 \cite{manual:{A. M. Barg, G. L. Katsman, and M. A. Tsfasman, “Algebraic-Geometric Codes from Curves of Small Genus”, Problemy Peredachi Informatsii 23(1), 42–46 (1987); Problems of Information Transmission 23(1), 34–38 (1987)}}.
 
 relations:
   parents:
     - code_id: evaluation
-      detail: 'Klein-quartic codes are evaluation AG codes with \(\cal X\) being the Klein quartic (\cite[Ex. 2]{preset:HPAlgCodes}.75)\cite{doi:10.1007/978-94-011-3810-9}.'
+      detail: 'Klein-quartic codes are evaluation AG codes with \(\cal X\) being the Klein quartic \cite[Ex. 2.75]{preset:HPAlgCodes}\cite{doi:10.1007/978-94-011-3810-9}.'
   cousins:
     - code_id: group
       detail: 'Some Klein-quartic codes are group-algebra codes \cite[Remark 16.4.14]{preset:HKSalgebra}.'
@@ -27,6 +31,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

@@ -7,12 +7,13 @@ code_id: cordaro_wagner
 physical: bits
 logical: bits
 
-name: '\([n,2,\lceil 2n/3 \rceil -1]\) Cordaro-Wagner code'
+name: '\([n,2]\) Cordaro-Wagner code'
 short_name: 'Cordaro-Wagner'
 introduced: '\cite{doi:10.1109/TIT.1967.1053987}'
 
 description: |
-  A linear binary code with \(k=2\) that is optimal among binary linear \([n,2,d]\) codes.
+  A binary linear \([n,2]\) code with the smallest decoding error probability among such codes on the binary symmetric channel with sufficiently small bit-flip probability \cite{doi:10.1109/TIT.1967.1053987}.
+  Its minimum distance is \(\lceil 2n/3\rceil-1\), except for the \((r-1,r,r+2)\) class at \(n=3r+1\), which has distance \(2r-1\) \cite[Table I]{doi:10.1109/TIT.1967.1053987}.
 
 notes:
   - 'Implementation in Komm Python software library for communication systems \cite{manual:{R. W. Nobrega, Komm Software Package, 2025 \href{https://github.com/rwnobrega/komm}{URL}}}.'
@@ -27,6 +28,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

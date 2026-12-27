@@ -8,23 +8,25 @@ physical: oscillators
 logical: qudits
 
 name: 'Matrix-model code'
-introduced: '\cite{arxiv:2008.12869,arxiv:2211.08448}'
+introduced: '\cite{arxiv:2211.08448}'
 
 description: |
-  Multimode bosonic approximate code derived from a matrix model, i.e., a bosonic theory with a large non-Abelian gauge group.
+  Multimode bosonic approximate code derived from a matrix model, i.e., a bosonic theory with a large non-Abelian gauge group \cite{arxiv:2211.08448}.
   The model's degrees of freedom are matrix-valued bosons \(a\), each consisting of \(N^2\) harmonic oscillator modes and subject to an \(SU(N)\) gauge symmetry.
 
   A simple matrix-model code \cite{arxiv:2211.08448} consists of two spatially separated bosons with codewords
   \begin{align}
       |\mathcal{I}\rangle :=\prod_{(m,n)\in \mathcal{I} } \frac{\text{Tr}(a_1^{\dagger m}a_2^{\dagger n})}{N^{\frac{m+n}{2}}}|0\rangle_{12}~,
   \end{align}
-  where \(\cal I\) is some set of integer two-tuples, and \(n,m\geq 0\).
+  where \(\cal I\) is some set of integer two-tuples \((m,n)\) with \(m,n\geq 1\).
 
   Gauge symmetry is assumed to be enforced in the above model.
-  In other variants \cite{arxiv:2211.08448}, gauge symmetry is enforced energetically, requiring an energy penalty to scale as \(\log(N)\) in order to obtain a polynomial memory lifetime below a critical temperature.
+  In other variants \cite{arxiv:2211.08448}, gauge symmetry is enforced energetically, requiring an energy penalty of at least about \(2T\log(N)\) at temperature \(T\) in order to obtain a polynomial memory lifetime.
+
+  The gauge-singlet states of Majorana fermions in \(SU(N)\) matrix models form a fermionic counterpart of this code \cite{arxiv:2008.12869}.
 
 protection: |
-  For the spatially separated boson code, logical errors stemming from gauge-invariant physical errors are suppressed polynomially with the number of modes \(N\), as shown by the approximate error-correction conditions.
+  For the spatially separated boson code, logical errors stemming from gauge-invariant physical errors are suppressed polynomially with the matrix dimension \(N\), as shown by the approximate error-correction conditions.
   For sufficiently low temperature, the memory time scales as \(N^2\) when the model is subject to a thermal bath \cite{arxiv:2211.08448}.
 
 
@@ -49,6 +51,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-12-16'
     - user_id: VictorVAlbert

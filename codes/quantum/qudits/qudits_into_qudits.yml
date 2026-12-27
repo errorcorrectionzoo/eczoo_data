@@ -46,17 +46,19 @@ protection: |
 
 
 features:
-  rate: 'Non-stabilizer states yield higher quantum capacity of the discrete beamsplitter channel \cite{arxiv:2401.12105}.'
+  rate: 'For odd prime qudit dimension, a discrete beamsplitter channel with nontrivial parameters has zero quantum capacity if its environment is a mixture of stabilizer states, while some non-stabilizer environments yield nonzero capacity \cite{arxiv:2401.12105}. Inversion-symmetric environments, some of them non-stabilizer, yield zero capacity for balanced beamsplitters \cite{arxiv:2401.12105}.'
   general_gates:
     - |
       The normalizer of the \hyperref[topic:qudit-pauli]{modular-qudit Pauli group} is the \textit{modular-qudit Clifford group} \cite{arxiv:quant-ph/9802007,arxiv:quant-ph/0412001,arxiv:quant-ph/0408190,arxiv:quant-ph/0512155,arxiv:quant-ph/0605094,doi:10.1088/1751-8113/43/4/042001,arxiv:1101.1519,arxiv:1102.3354,arxiv:2008.00959}.
-      There is a standard form for modular-qudit Clifford-group operators \cite[Lemma 4]{arxiv:quant-ph/0412001}, and any modular-qudit Clifford gate can be constructed from phase-shift and quantum Fourier transform gates \cite{arxiv:1307.5087}.
-      For prime qudit dimension \(p\), the discrete Fourier transform, quadratic phase gate, and SUM gate generate the Clifford group \cite{preset:GottesmanBook}.
-      Clifford circuits on prime qudits, together with Pauli measurements and classical feedforward, admit efficient classical simulation by tracking stabilizer and logical generators; when measuring a Pauli outside the stabilizer normalizer, the outcome is uniformly distributed in \(\mathbb{Z}_p\) \cite{preset:GottesmanBook}.
-      Universal computing can be achieved using qudit Clifford gates and a single type of non-Clifford gate, such as the \(T\) gate \cite{arxiv:1503.08800}.
+      There is a standard form for modular-qudit Clifford-group operators \cite[Lemma 4]{arxiv:quant-ph/0412001}.
+      For any qudit dimension, single-qudit phase-shift and quantum Fourier transform gates together with the two-qudit SUM gate generate the modular-qudit Clifford group up to global phase \cite{arxiv:1307.5087}.
+      Clifford circuits on prime qudits that start in a stabilizer state, together with Pauli measurements and classical feedforward, admit efficient classical simulation by tracking stabilizer and logical generators \cite[Thm. 6.7 and Sec. 8.4]{preset:GottesmanBook}.
+      When a Pauli outside the stabilizer normalizer is measured, the outcome is uniformly distributed in \(\mathbb{Z}_p\) \cite[Sec. 8.4]{preset:GottesmanBook}.
+      For prime qudit dimension, adding any non-Clifford gate, such as the \(T\) gate, to the qudit Clifford gates yields a universal gate set \cite{arxiv:1205.3104,arxiv:1503.08800}.
       Non-Clifford gates are typically more difficult to implement than Clifford gates and so are treated as a resource.
-      There is a normal form for Clifford+\(T\) operators for qutrits \cite{arxiv:1803.03228} and, more generally, odd prime qudits \cite{arxiv:2011.07970}.
-      Optimizing non-Clifford-gate count can be done using various procedures; see Refs. \cite{arxiv:1504.03383,arxiv:1810.04710,arxiv:2311.08696,arxiv:2401.16120,arxiv:2405.08147} for qutrit codes.
+      There is a normal form for single-qutrit Clifford+\(T\) operators \cite{arxiv:1803.03228}.
+      For single-qudit operators in prime dimension \(p\geq 5\), every operator can be written in a proposed normal form, whose uniqueness is conjectured based on numerical evidence \cite{arxiv:2011.07970}.
+      Qutrit gate synthesis procedures include compilation into metaplectic-anyon circuits with \hyperref[topic:asymptotics]{asymptotically} optimal non-Clifford-gate count \cite{arxiv:1504.03383}, arithmetic gate sets with near-optimal covering rates \cite{arxiv:1810.04710,arxiv:2401.16120}, and exact synthesis \cite{arxiv:2311.08696,arxiv:2405.08147}.
       There are simulation algorithms for modular-qudit Clifford-dominated circuits \cite{arxiv:1808.02406}.
     - '\begin{defterm}{Qudit Clifford hierarchy}
       \label{topic:qudit-clifford-hierarchy}
@@ -72,7 +74,7 @@ features:
     - 'For few-qudit codes (\(n\) is small), decoding can be based on a lookup table. For infinite code families, the size of such a table scales exponentially with \(n\), so approximate decoding algorithms scaling polynomially with \(n\) have to be used. The decoder determining the most likely error given a noise channel is called the \textit{maximum-likelihood} (ML) decoder.'
 notes:
   - 'Review of qudit quantum computation \cite{arxiv:2008.00959}.'
-  - 'For odd prime qudit dimension, the discrete-Wigner-function analysis of \cite{arxiv:1011.2497} determines depolarizing-noise thresholds beyond which non-stabilizer states and non-Clifford gates become Clifford-simulable, and identifies maximally robust such resources.'
+  - 'For odd prime qudit dimension \(d\), the non-stabilizer states most robust to depolarizing noise become mixtures of stabilizer states only at noise rate \(d/(d+1)\) \cite{arxiv:1011.2497}. Robust non-Clifford gates have been constructed for \(d\in\{3,5,7\}\) \cite{arxiv:1011.2497}.'
   - 'Weight distribution of a code depends on the average entanglement of codewords \cite{arxiv:quant-ph/0310137,arxiv:2209.07607}.'
   - 'Qudit Cirq library \cite{arxiv:2501.07812}.'
   - 'See \cite[Ch. 8]{doi:10.1007/978-3-319-44906-7} for a side-by-side introduction to modular and Galois qudits.'
@@ -93,6 +95,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-12-16'
     - user_id: VictorVAlbert
