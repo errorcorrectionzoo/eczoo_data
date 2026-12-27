@@ -8,8 +8,7 @@ physical: qubits
 logical: qubits
 name: '\([[15,1,3]]\) quantum RM code'
 short_name: '\([[15,1,3]]\)'
-introduced: '\cite{arxiv:quant-ph/9610011,arxiv:quant-ph/9608026,arxiv:quant-ph/0403025}'
-# Middle ref cited in https://arxiv.org/pdf/1709.08658.pdf
+introduced: '\cite{arxiv:quant-ph/9610011,arxiv:quant-ph/0403025}'
 
 alternative_names:
   - 'Tetrahedral code'
@@ -49,9 +48,6 @@ description: |
   The logical \(\ket{\overline{0}}\) and \(\ket{\overline{1}}\) states are superpositions of computational-basis words of weight \(0 \bmod 8\) and \(7 \bmod 8\).
 
 features:
-  encoders:
-    - 'Fault-tolerant logical zero and logical plus state preparation using reinforcement learning \cite{arxiv:2402.17761}.'
-    
   magic_scaling_exponent: 'Magic-state yield parameter \( \gamma= \log_d (n/k)\approx 2.47\) \cite[Box 2]{arxiv:1612.07330}\cite{arxiv:1703.07847}.'
 
   transversal_gates:
@@ -59,7 +55,7 @@ features:
     - 'Transversal logical \(CS\) gates between code blocks, together with transversal \(T\) and CNOT, can be used to realize IQP-like sampling architectures on a hypercube connectivity graph \cite{arxiv:2404.19005}.'
 
   general_gates:
-    - 'The code is often used in magic-state distillation protocols because of its transversal \(T\) gate \cite{arxiv:quant-ph/0403025}. In the original 15-to-1 protocol, 15 noisy \(R_{\pi/8}\ket{+}\) magic states are used to implement the transversal \(T\) by compressed gate teleportation. The resulting encoded state is post-selected by 15-qubit error detection, and decoding yields an output magic state with error probability \(O(p^3)\) when the input states have independent error probability \(p\) \cite[Sec. 13.5.1, Protocol 13.2]{preset:GottesmanBook}.'
+    - 'The code is often used in magic-state distillation protocols because of its transversal \(T\) gate \cite{arxiv:quant-ph/0403025}. In one version of the 15-to-1 protocol, 15 noisy \(R_{\pi/8}\ket{+}\) magic states are used to implement the transversal \(T\) by compressed gate teleportation. The resulting encoded state is post-selected by 15-qubit error detection, and decoding yields an output magic state with error probability \(O(p^3)\) when the input states have independent error probability \(p\) \cite[Sec. 13.5.1, Protocol 13.2]{preset:GottesmanBook}.'
     - 'With mid-circuit measurement and reuse of check qubits, the 15-to-1 protocol runs on four active qubits \cite[Sec. VI]{arxiv:2606.07734}.'
     - 'Unfolded distillation measures only the weight-four \(X\)-type stabilizers of the Hadamard-transformed code on phase-flip-biased physical qubits, within a 19-qubit 2D nearest-neighbor code \cite{arxiv:2507.12511}. A transversal \(e^{-i\pi X/8}\) gate and a \(Z\)-basis readout that postselects on the weight-eight stabilizers then yield an \(e^{-i\pi X/8}\ket{0}\) magic state \cite{arxiv:2507.12511}.'
     - 'A pieceably fault-tolerant round-robin logical \(CZ\) between two Hadamard-transformed blocks completes a universal gate set with the transversal gates of the two encodings \cite{arxiv:2607.05107}.'
@@ -70,7 +66,7 @@ features:
     - 'An exact ML decoder based on the Walsh-Hadamard transform was developed for error correction and gauge fixing in the alternating Steane/\([[15,1,3]]\) Clifford + \(T\) protocol \cite{arxiv:1509.03239}.'
 
   fault_tolerance:
-    - 'A fault-tolerant universal gate set can be done via \hyperref[topic:code-switching]{code switching} between the Steane code and the \([[15,1,3]]\) code \cite{arxiv:1509.03239,arxiv:1304.3709,arxiv:1403.2734,arxiv:1703.03860,arxiv:2210.14074}.'
+    - 'A fault-tolerant universal gate set can be done via \hyperref[topic:code-switching]{code switching} between the Steane code and the \([[15,1,3]]\) code \cite{arxiv:1509.03239,arxiv:1403.2734,arxiv:1703.03860}. It can also be done within the \([[15,1,3]]\) code, with a logical Hadamard obtained from transversal Hadamard gates and gauge fixing \cite{arxiv:1304.3709} or from code rewiring \cite{arxiv:2210.14074}.'
     - 'Fault-tolerant logical zero and logical plus state preparation using reinforcement learning \cite{arxiv:2402.17761}.'
 
 
@@ -90,7 +86,7 @@ relations:
     - code_id: doubled_color
       detail: 'The \([[15,1,3]]\) code can be viewed as a (gauge-fixed) doubled color code obtained from the Steane code via the doubling transformation \cite{arxiv:1509.03239}.'
     - code_id: steane
-      detail: 'The \([[15,1,3]]\) code can be viewed as a (gauge-fixed) doubled color code obtained from the Steane code via the doubling transformation \cite{arxiv:1509.03239}. A fault-tolerant universal gate set can be done via \hyperref[topic:code-switching]{code switching} between the Steane code and the \([[15,1,3]]\) code \cite{arxiv:1304.3709,arxiv:1403.2734,arxiv:1703.03860,arxiv:2210.14074,arxiv:2306.17686}. An \([[105,1,9]]\) alternative concatenation of the \([[15,1,3]]\) and Steane codes allows for a universal gate set consisting of gates that are close to transversal \cite{arxiv:1309.3310,arxiv:1710.07256}.'
+      detail: 'The \([[15,1,3]]\) code can be viewed as a (gauge-fixed) doubled color code obtained from the Steane code via the doubling transformation \cite{arxiv:1509.03239}. A fault-tolerant universal gate set can be done via \hyperref[topic:code-switching]{code switching} between the Steane code and the \([[15,1,3]]\) code \cite{arxiv:1403.2734,arxiv:1703.03860,arxiv:2306.17686}. An \([[105,1,9]]\) alternative concatenation of the \([[15,1,3]]\) and Steane codes allows for a universal gate set consisting of gates that are close to transversal \cite{arxiv:1309.3310,arxiv:1710.07256}.'
     - code_id: concatenated_steane
       detail: 'The \([[105,1]]\) concatenation of the \([[15,1,3]]\) and Steane codes allows for a universal gate set consisting of gates that are transversal w.r.t. two different partitions \cite{arxiv:1309.3310,arxiv:1710.07256}.'
     - code_id: qubit_concatenated

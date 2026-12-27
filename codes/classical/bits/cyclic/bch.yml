@@ -22,7 +22,7 @@ features:
   rate: 'Primitive BCH codes are asymptotically bad \cite[Thm. 2.6.3]{preset:HKScyclic}.'
 
   decoders:
-    - 'Peterson decoder with runtime of \hyperref[topic:asymptotics]{order} \(O(n^3)\) \cite{doi:10.1109/TIT.1960.1057586,manual:{S. Arimoto, “Encoding and decoding of p-ary group codes and the correction system”, Information Processing in Japan (in Japanese) 2, 320-325 (1961)}} (see exposition in Ref. \cite{preset:Blahut}).'
+    - 'Peterson decoder \cite{doi:10.1109/TIT.1960.1057586,manual:{S. Arimoto, “Encoding and decoding of p-ary group codes and the correction system”, Information Processing in Japan (in Japanese) 2, 320-325 (1961)}} (see exposition in Ref. \cite{preset:Blahut}), with runtime of \hyperref[topic:asymptotics]{order} \(O(n^4)\) when the number of correctable errors is a fixed fraction of \(n\) \cite[p. 463]{doi:10.1109/TIT.1960.1057586}.'
     - 'Berlekamp-Massey decoder with runtime of \hyperref[topic:asymptotics]{order} \(O(n^2)\) \cite{doi:10.1109/TIT.1969.1054260,preset:Berlekamp} and modification by Burton \cite{doi:10.1109/TIT.1971.1054655}; see also \cite{preset:PetersonWeldon,doi:10.1007/978-3-7091-2945-6}.'
     - 'Sugiyama et al. modification of the extended Euclidean algorithm \cite{doi:10.1016/S0019-9958(75)90090-X,doi:10.1017/CBO9780511606267}.'
     - 'Guruswami-Sudan list decoder \cite{doi:10.1109/18.782097,doi:10.1109/SFCS.1998.743426}.'
@@ -41,7 +41,7 @@ relations:
     - code_id: q-ary_bch
   cousins:
     - code_id: quasi_perfect
-      detail: 'Only double error-correcting BCH codes \([2^m-1,2^m-1-2m,5]\) are quasi-perfect \cite{doi:10.1016/S0019-9958(60)90877-9,doi:10.1109/TIT.1979.1056043} (see also \cite[Ch. 9]{preset:MacSlo}).'
+      detail: 'Among primitive narrow-sense BCH codes, the double error-correcting codes \([2^m-1,2^m-1-2m,5]\) are the only quasi-perfect codes that are not perfect \cite{doi:10.1016/S0019-9958(60)90877-9,doi:10.1109/TIT.1979.1056043} (see also \cite[Ch. 9]{preset:MacSlo}).'
     # The combinatorial_design cousin was moved to the parent entry q-ary_bch:
     # the 4-design family of \cite{arxiv:2001.00158} consists of BCH codes of length q+1 over GF(q) with q=2^{2s+1},
     # and the t-design families of \cite{arxiv:1910.08265} are over GF(3^s) and GF(2^{2s}), so none of them is binary.
@@ -51,6 +51,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-10-13'
     - user_id: VictorVAlbert
