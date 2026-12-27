@@ -9,7 +9,7 @@ logical: galois
 
 name: 'Galois-qudit BCH code'
 short_name: 'Galois-qudit BCH'
-introduced: '\cite{arxiv:quant-ph/0501126,arxiv:quant-ph/0604102,doi:10.1007/11750321_63,arxiv:0810.2574}\cite[Ch. 4]{arxiv:0812.5104}\cite{doi:10.26421/QIC13.1-2-3,doi:10.1103/PhysRevA.80.042331,arxiv:1705.00239,arxiv:2007.13309}'
+introduced: '\cite{arxiv:quant-ph/0501126,arxiv:quant-ph/0604102,doi:10.1007/11750321_63,arxiv:0810.2574}\cite[Ch. 4]{arxiv:0812.5104}\cite{doi:10.26421/QIC13.1-2-3,doi:10.1103/PhysRevA.80.042331,arxiv:1705.00239}'
 
 description: |
   True Galois-qudit stabilizer code constructed from BCH codes via either the Hermitian construction or the Galois-qudit CSS construction.
@@ -26,6 +26,8 @@ relations:
     - code_id: quantum_cyclic
       detail: 'The BCH codes underlying a Galois-qudit BCH code are cyclic, so cyclic shifts of the qudits leave the codespace invariant.'
   cousins:
+    - code_id: constacyclic
+      detail: 'Hermitian dual-containing constacyclic BCH codes over \(\mathbb{F}_{q^2}\) yield constacyclic analogues of Galois-qudit BCH codes via the Hermitian construction \cite{arxiv:2007.13309}.'
     - code_id: q-ary_bch
       detail: 'Galois-qudit BCH codes are constructed from BCH codes via the Hermitian construction or the Galois-qudit CSS construction.'
     - code_id: galois_css
@@ -36,16 +38,14 @@ relations:
       detail: 'Asymmetric Galois-qudit BCH codes, whose \(X\)-type and \(Z\)-type distances differ, have been constructed \cite[Lemma 4.4]{doi:10.1098/rspa.2008.0439}\cite{arxiv:quant-ph/0606107,doi:10.1109/ICCES.2008.4772987}\cite[Sec. 17.3]{arxiv:0812.5104}\cite{doi:10.26421/QIC11.3-4-4}.'
     - code_id: galois_subsystem_stabilizer
       detail: 'Subsystem analogues of Galois-qudit BCH codes are Galois-qudit subsystem stabilizer codes constructed from classical BCH codes \cite{arxiv:0803.0764}\cite[Sec. 9.3]{arxiv:0812.5104}.'
-    - code_id: general_qldpc
-      detail: 'Some Galois-qudit BCH codes are QLDPC \cite{arxiv:0802.4079}\cite[Ch. 16]{arxiv:0812.5104}.'
-    - code_id: quasi_cyclic_qldpc
-      detail: 'Some Galois-qudit BCH codes are QC-QLDPC \cite[Ch. 16]{arxiv:0812.5104}.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-12-16'
     - user_id: VictorVAlbert
