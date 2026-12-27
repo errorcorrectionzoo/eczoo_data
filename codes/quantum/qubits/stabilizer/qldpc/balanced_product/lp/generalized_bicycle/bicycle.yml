@@ -15,14 +15,14 @@ description: |
   The fact that \(A\) commutes with its transpose ensures that the CSS condition is satisfied.
   Bicycle codes were among the first QLDPC code families \cite[Sec. III]{arxiv:1503.02372}.
 
-  A related \([[2^n,2^{(n+1)/2},2^{(n-1)/2}]]\) code is constructed from the repetition code and the Cayley graph of the non-cyclic group \(\mathbb{Z}_2^n\), generalizing the bicycle ansatz beyond circulant matrices \cite{arxiv:1206.2656}.
+  The original construction deletes some rows of \((A|A^T)\) to set the number of checks and thus the code rate \cite{arxiv:quant-ph/0304161,arxiv:1212.6703}.
 
 relations:
   parents:
     - code_id: qubit_abelian_2bga
       detail: 'Bicycle codes are the qubit Abelian 2BGA codes over a cyclic group whose second element is the antipode \(b=\bar{a}\) of the first, so that \(H_X=H_Z=(A|A^T)\).'
     - code_id: self_dual_css
-      detail: 'Bicycle codes use the same check matrix \(H_X=H_Z=(A|A^T)\) for both check types \cite{arxiv:quant-ph/0304161}. Their \(X\)- and \(Z\)-type stabilizer spaces therefore coincide.'
+      detail: 'Bicycle codes use the same check matrix \(H_X=H_Z\) for both check types \cite{arxiv:quant-ph/0304161}. Their \(X\)- and \(Z\)-type stabilizer spaces therefore coincide.'
     - code_id: generalized_bicycle
       detail: 'A GB code whose circulants satisfy \(B = A^T\) reduces to a bicycle code.'
 
@@ -31,6 +31,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-12-16'
     - user_id: VictorVAlbert

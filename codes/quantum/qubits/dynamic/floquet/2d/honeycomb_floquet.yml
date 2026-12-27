@@ -44,12 +44,13 @@ features:
 
   fault_tolerance:
     - 'One can run a fault-tolerant decoding algorithm by (1) bipartitioning the syndrome lattice into two graphs which are congruent to the Cayley graph of the free Abelian group with three generators (up to boundary conditions) and (2) performing a matching algorithm to deduce errors.'
-    - 'Ancilla-free dynamic circuit that measures each check by shrinking it onto one of its two qubits \cite[App. C]{arxiv:2402.02185}\cite{arxiv:2507.08069}. Alternating the measured qubit resets every qubit once per two check-measurement layers, removing leakage, and timelike distance \(d_t\) takes at most \(d_t\) full measurement cycles \cite{arxiv:2507.08069}.'
+    - 'Ancilla-free dynamic circuit that measures each check by shrinking it onto one of its two qubits \cite[Appx. C]{arxiv:2402.02185}\cite{arxiv:2507.08069}, at the cost of halving the effective code distance \cite[Sec. 2.3]{arxiv:2402.02185}. Alternating the measured qubit resets every qubit once per two check-measurement layers, removing leakage, and timelike distance \(d_t\) takes at most \(d_t\) full measurement cycles \cite{arxiv:2507.08069}.'
 
   threshold:
     - '\(0.2\%-0.3\%\) in a controlled-not circuit model with a correlated minimum-weight perfect-matching decoder \cite{arxiv:2108.10457}.'
     - '\(1.5\%<p<2.0\%\) in a circuit model with native weight-two measurements and a correlated minimum-weight perfect-matching decoder \cite{arxiv:2108.10457}. Here, \(p\) is the collective error rate of the two-body measurement gate, including both measurement and correlated data depolarization error processes.'
-    - 'Against circuit-level noise: within \(0.2\% − 0.3\%\) for SD6 (standard depolarizing 6-step cycle), \(0.1\% − 0.15\%\) for SI1000 (superconducting-inspired 1000 ns cycle), and \(1.5\% − 2.0\%\) for EM3 (entangling-measurement 3-step cycle) \cite{arxiv:2202.11845,arxiv:2202.11829}.'
+    - 'Against circuit-level noise: within \(0.2\% − 0.3\%\) for SD6 (standard depolarizing 6-step cycle), \(0.1\% − 0.15\%\) for SI1000 (superconducting-inspired 1000 ns cycle), and \(1.5\% − 2.0\%\) for EM3 (entangling-measurement 3-step cycle) \cite{arxiv:2202.11845}.'
+    - '\(1.2\%-1.3\%\) on the torus and \(1.1\%-1.3\%\) for planar parallelogram patches under EM3 noise with a minimum-weight perfect-matching decoder \cite{arxiv:2202.11829}.'
     - '\(0.29\%\) under MWPM and \(0.35\%\) under correlated matching for circuit-level depolarizing noise with the ancilla-free dynamic circuit \cite{arxiv:2507.08069}.'
 
   code_capacity_threshold:
