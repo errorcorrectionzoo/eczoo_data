@@ -11,7 +11,7 @@ name: 'Quantum tensor-product code'
 introduced: '\cite{arxiv:quant-ph/0703181,arxiv:1605.09598}'
 
 description: |
-  Qubit stabilizer code constructed from a binary tensor code via the CSS construction or from a quaternary tensor code via the Hermitian construction \cite{arxiv:1605.09598}. In some cases, only one of the classical codes forming the tensor code needs to be self-orthogonal. 
+  Qubit stabilizer code constructed from a binary tensor-product code (parity-check matrix \(H_2\otimes H_1\)) via the CSS construction or from a quaternary one via the Hermitian construction \cite{arxiv:1605.09598}. In some cases, only one of the classical codes forming the tensor code needs to be self-orthogonal. 
 
 protection: |
   If one of the classical codes forming the tensor code protects against burst errors, the resulting quantum code does also \cite{arxiv:1605.09598}.
@@ -21,11 +21,11 @@ relations:
     - code_id: qubit_stabilizer
   cousins:
     - code_id: qubit_css
-      detail: 'Quantum tensor-product codes constructed from binary tensor codes are CSS codes whose classical component codes are tensor codes \cite{arxiv:1605.09598}.'
+      detail: 'Quantum tensor-product codes constructed from binary codes are CSS codes whose component codes have parity-check matrices \(H_2\otimes H_1\), with \(H_1\) binary and \(H_2\) over \(\mathbb{F}_{2^{\rho_1}}\) \cite{arxiv:1605.09598}.'
     - code_id: stabilizer_over_gf4
       detail: 'Quantum tensor-product codes constructed from quaternary tensor codes via the Hermitian construction are Hermitian qubit codes \cite{arxiv:1605.09598}.'
     - code_id: tensor
-      detail: 'Quantum tensor-product codes are constructed from binary tensor-product codes via the CSS construction or from quaternary tensor-product codes via the Hermitian construction \cite{arxiv:1605.09598}.'
+      detail: 'Quantum tensor-product codes are built from codes with parity-check matrix \(H_2\otimes H_1\); over a single field these are \hyperref[code:parity_check_tensor]{parity-check tensor-product codes}, the duals of tensor codes \cite{arxiv:1605.09598}.'
     - code_id: reversible
       detail: 'Reversible cyclic codes can be used to construct quantum tensor-product codes \cite{arxiv:1605.09598}.'
     - code_id: q-ary_cyclic
