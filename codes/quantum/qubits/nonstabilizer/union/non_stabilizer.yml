@@ -21,12 +21,14 @@ alternative_names:
 description: |
   A qubit code whose codespace consists of a direct sum of a qubit stabilizer codespace and one or more of that stabilizer code's error spaces.
 
-  Given a subset \(T\) of coset representatives of \(\mathsf{N}(\mathsf{S})/\mathsf{S}\) of a stabilizer code \([[n,k]]\) with codespace \(\mathsf{C}\) and stabilizer group \(\mathsf{S}\), one can construct the USt with codespace \cite[Def. 10.1]{doi:10.1017/CBO9781139034807.012}
+  Let \(\mathsf{S}\) be the stabilizer group of a stabilizer code \([[n,k]]\) with codespace \(\mathsf{C}\).
+  Given a subset \(T\) of representatives of distinct cosets of the normalizer \(\mathsf{N}(\mathsf{S})\) in the \(n\)-qubit Pauli group, one can construct the USt with codespace \cite[Def. 10.1]{doi:10.1017/CBO9781139034807.012}\cite[Def. 1]{arxiv:0801.2144}
   \begin{align}
     \mathsf{C}_{\text{USt}}=\bigoplus_{t\in T}t\mathsf{C}~.
   \end{align}
   The parameters of the USt are \(((n,2^k |T|))\), where \(|T|\) is the number of chosen coset representatives.
-  A USt is \textit{CSS-like} when the underlying stabilizer code is CSS and the coset representatives are chosen from the two classical codes underlying the CSS code.
+  A USt is \textit{CSS-like} when the underlying stabilizer code is CSS and \(T\) consists of all pairs \((t^{(1)}|t^{(2)})\).
+  Here, each \(t^{(i)}\) runs over a chosen set \(\mathcal{T}_i\) of representatives of distinct cosets of the \(i\)th classical code underlying the CSS code \cite[Sec. IV.A]{arxiv:0801.2144}.
 
   Union stabilizer codes constructed in Ref. \cite{arxiv:quant-ph/0210097} include the \(((33, 155, 3))\) and \(((15, 8, 3))\) codes.
 
@@ -61,6 +63,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert
