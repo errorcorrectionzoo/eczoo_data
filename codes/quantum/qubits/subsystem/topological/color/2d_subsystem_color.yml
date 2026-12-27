@@ -15,10 +15,14 @@ alternative_names:
 
 description: |
   A subsystem version of the 2D color code.
-  The original topological subsystem-code example is defined on the Union Jack lattice \cite{arxiv:0908.4246}; the square-octagon-lattice hypergraph construction of \cite{arxiv:1012.0425} reproduces the same code from a complementary viewpoint.
+  The original family is defined on any triangulation of a closed surface with three-colorable vertices, i.e., on the dual of any two-colex \cite{arxiv:0908.4246}.
+
+  Each triangle carries three qubits joined by \(ZZ\) gauge generators, and each edge of the triangulation contributes one \(XX\) and one \(YY\) gauge generator joining corresponding qubits of its two triangles \cite[Sec. IV.A]{arxiv:0908.4246}.
+  The hypergraph construction on the square-octagon lattice reproduces the member defined on its dual, the Union Jack lattice \cite{arxiv:1012.0425}.
 
 protection: |
-  One family of subsystem codes has parameters \([[3m,2g,2m+2g-2,d]]\), where \(m\) is the number of vertices of the original embedded two-colex, \(g\) is the genus of the surface embedding the two-colex, and the distance is bounded from below by the length of the smallest nontrivial homological cycle of the two-colex \(\Gamma\) \cite[Construction B]{arxiv:1207.0479}\cite[Lemma 2]{arxiv:1805.12542}.
+  The code defined on the dual of a two-colex \(\Gamma\) with \(m\) vertices, embedded in a surface of genus \(g\), has parameters \([[3m,2g,2m+2g-2,d]]\) \cite[Sec. IV.B]{arxiv:0908.4246}\cite[Construction B]{arxiv:1207.0479}.
+  The distance is bounded from below by the length of the smallest homologically nontrivial cycle of the dual graph \(\Gamma^{\ast}\) of the two-colex \cite[Sec. IV.C]{arxiv:0908.4246}\cite[Construction B]{arxiv:1207.0479}.
 
 
 
@@ -29,7 +33,7 @@ features:
     - 'Braiding twist defects \cite{arxiv:1006.5260}.'
   code_capacity_threshold:
     - 'The threshold under ML decoding for depolarizing noise corresponds to the value of a critical point of a disordered spin model, calculated to be \(5.5(2)\%\) in Ref. \cite{arxiv:1204.1838}.'
-    - 'Erasure noise: \(50\%\) threshold error rate using the optimal erasure decoder \cite{arxiv:2111.14594}, and \(9.7\%\) and \(44\%\) using gauge-fixing decoders \cite{arxiv:2111.14594,doi:10.1109/ITW46852.2021.9457583}.'
+    - 'Erasure noise on the square-octagon lattice: \(9.7\%\) using a peeling and clustering decoder \cite{doi:10.1109/ITW46852.2021.9457583}, and \(17.7\%\) and \(44\%\) using partial and order-maximal gauge-fixing decoders, respectively \cite{arxiv:2111.14594}. With maximum-likelihood erasure decoding of the color codes obtained by order-maximal gauge fixing, the threshold approaches \(50\%\) \cite{doi:10.1109/TCOMM.2023.3277534}.'
 
 
 relations:
@@ -38,7 +42,7 @@ relations:
     - code_id: translationally_invariant_subsystem
   cousins:
     - code_id: 2d_color
-      detail: 'Gauge fixing relates 2D subsystem color codes to 2D color codes on the same lattice \cite{arxiv:0908.4246,arxiv:1311.0879}; the original Union-Jack member is reproduced by the square-octagon-lattice construction of \cite{arxiv:1012.0425}.'
+      detail: 'Fixing gauge operators maps a 2D subsystem color code onto three copies of the 2D color code on the underlying two-colex \cite{arxiv:1103.4606,arxiv:2111.14594}. The string operators of a 2D subsystem color code map onto the \(X\)-type string operators of this color code \cite[Appx. A]{arxiv:0908.4246}.'
     - code_id: subsystem_three_fermion
       detail: 'The original 2D subsystem color code, with one qubit per site and two-body gauge generators, realizes the three-fermion anyon theory \cite{arxiv:0811.0911,arxiv:0908.4246}.'
 
@@ -47,6 +51,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-12-16'
     - user_id: VictorVAlbert
