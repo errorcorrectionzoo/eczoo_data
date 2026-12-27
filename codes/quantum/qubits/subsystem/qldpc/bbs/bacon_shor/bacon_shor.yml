@@ -32,14 +32,13 @@ description: |
 
 protection: |
   The \([[m_1 m_2,1,\min(m_1,m_2)]]\) variant has distance \(d=\min(m_1,m_2)\).
-  The \hyperref[code:3d_bacon_shor]{3D Bacon-Shor code} on an \(L\times L\times L\) cubic lattice with odd \(L\) has parameters \([[L^3,1,L]]\) \cite[Sec. V]{arxiv:quant-ph/0506023}.
   Bacon-Shor code parameters can be optimized by changing the block geometry, yielding good performance against biased noise \cite{arxiv:1209.0794}.
 
 features:
   rate: 'A non-LDPC family of Bacon-Shor codes achieves a distance of \hyperref[topic:asymptotics]{order} \(\Omega(n^{1-\epsilon})\) with sparse gauge operators.'
   transversal_gates:
     - 'Logical Hadamard is transversal in symmetric Bacon-Shor codes up to a qubit permutation \cite{arxiv:quant-ph/0610063} and can be implemented with teleportation \cite{arxiv:quant-ph/0002039}.'
-    - 'Bacon-Shor codes on an \(m \times m^k\) lattice admit transversal \(k\)-qubit-controlled \(Z\) gates when fixed in the \(Z\)-gauge, i.e., when all \(Z\)-type gauge operators are added to the stabilizer group \cite{arxiv:1705.01686}.'
+    - 'Bacon-Shor codes on an \(m \times m^k\) lattice admit transversal \(k\)-qubit-controlled \(Z\) gates when fixed in the \(Z\)-gauge \cite{arxiv:1705.01686}.'
   general_gates:
     - 'Pieceably fault-tolerant circuits can be employed to construct non-transversal gates effectively \cite{preset:Yoder18}.'
     - 'Subsystem lattice surgery \cite{arxiv:1609.08062}.'
@@ -59,9 +58,8 @@ features:
     - 'Majority-voting decoder \cite{arxiv:0711.1556}.'
     - 'Steane error correction can outperform Shor error correction for this code \cite{arxiv:2312.10851,arxiv:2403.01659}.'
     - 'Utilizing the mapping of the effect of the noise to a statistical mechanical model \cite{arxiv:quant-ph/0110143,arxiv:2002.11733} yields several copies of the 1D Ising model \cite[Sec. V.B]{arxiv:0908.4246}.'
-    - 'Stabilizer values are products of few-body gauge-operator measurement outcomes, which yield the syndrome fault-tolerantly for a code of fixed size \cite{arxiv:quant-ph/0610063}.
-      Because stabilizer weights grow with the number of qubits, it is not clear how to extract stabilizer values reliably as the code size grows \cite{arxiv:2009.03921,arxiv:2107.02194}.
-      Stabilizers can instead be measured directly and fault tolerantly with a single bare ancilla, using circuits that follow the pattern of the gauge operators \cite{arxiv:1804.01127}.'
+    - 'Gauge-operator measurements yield the syndrome fault-tolerantly for a code of fixed size \cite{arxiv:quant-ph/0610063}. Because stabilizer weights grow with the number of qubits, it is not clear how to extract stabilizer values reliably as the code size grows \cite{arxiv:2009.03921,arxiv:2107.02194}.'
+    - 'Stabilizers can be measured directly and fault tolerantly with a single bare ancilla, using circuits that follow the pattern of the gauge operators \cite{arxiv:1804.01127}.'
     - 'Autonomous QEC \cite{arxiv:1212.3564}.'
 
 realizations:
