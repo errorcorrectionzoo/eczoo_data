@@ -25,10 +25,12 @@ description: |
   A code admits \((\gamma,\alpha)\) linear confinement if the (stabilizer-reduced) weight of the syndrome is proportional to the (stabilizer-reduced) weight of the data error (for data errors of weight less than \(\gamma\)) with proportionality constant \(\alpha\).
   Linear confinement is sufficient for being single shot against local stochastic noise, and more general notions of confinement are sufficient for being single shot against adversarial noise \cite{arxiv:2009.11790}.
 
-  Under adversarial noise, good soundness of the measurement checks is a sufficient condition for the single-shot property, although it is not known to be necessary in general \cite{arxiv:1805.09271}.
+  Under adversarial noise, good soundness of the measurement checks is a sufficient condition for the single-shot property \cite{arxiv:1805.09271}.
+  It is not a necessary condition, since quantum expander codes are single shot but do not have good soundness \cite{arxiv:1805.09271,arxiv:2009.11790}.
 
   The single-shot property can hold for only one error type, as for tricycle codes, which admit single-shot decoding in the \(Z\) basis \cite{arxiv:2508.08191}.
-  Subsystem codes can be single shot through gauge fixing, as for the 3D subsystem color code \cite{arxiv:1404.5504}, while the 3D XYZ color code is single shot when realized by gauge fixing the 3D subsystem color code but not as a standalone stabilizer code \cite[Sec. 3.3]{arxiv:2509.18324}.
+  Subsystem codes can be single shot through measurements of their gauge generators, whose redundant outcomes reveal measurement errors, as for the 3D subsystem color code \cite{arxiv:1404.5504}.
+  The 3D XYZ color code is single shot when realized by gauge fixing the 3D subsystem color code but not as a standalone stabilizer code \cite[Sec. 3.3]{arxiv:2509.18324}.
 
 #  Single-shot codes admit a threshold after only one round of noisy syndrome measurements.
 
@@ -41,7 +43,10 @@ description: |
 # In other words, the single-shot property implies that the number of error-correcting rounds necessary for successful error correction is independent of the number of subsystems \(n\).
 
 protection: |
-  A \textit{single-shot distance} \(d_{\text{ss}}\) can be defined to quantify syndrome errors, and single-shot codes have \(d_{\text{ss}} = \infty\) \cite{arxiv:1805.09271}.
+  The \textit{single-shot distance} \(d_{\text{ss}}\) is the minimum weight of a syndrome that passes all metachecks but is not produced by any data error \cite[Def. 5]{arxiv:1805.09271}.
+  It is infinite if no such syndrome exists.
+  If the checks are sound for syndromes of weight below \(t\), the code is single shot against fewer than \(\min(d_{\text{ss}},t)/2\) measurement errors, given sufficiently low-weight data errors \cite[Thm. 1]{arxiv:1805.09271}.
+  Single-shot codes can have finite \(d_{\text{ss}}\), e.g., the 3D toric code of lattice size \(L\) has \(d_{\text{ss}} = L\) and is single shot against adversarial phase-flip noise \cite{arxiv:2009.11790}.
 
 
 features:
