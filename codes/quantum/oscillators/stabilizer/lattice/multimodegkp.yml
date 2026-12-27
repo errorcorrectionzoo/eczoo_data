@@ -16,9 +16,11 @@ description: |
   Any GKP code can be generated from a Gram matrix in standard form via a Gaussian unitary transformation \cite[Corr. 1]{arxiv:2412.02442}.
 
   The centralizer for the stabilizer group within the displacement operators can be identified with the symplectic dual lattice \({\mathcal{L}}^{\perp}\) (i.e. all points in \(\mathbb{R}^{2n}\) that have integer symplectic inner product with all points in \({\mathcal{L}}\) ), such that logical operations are identified with the dual quotients \({\mathcal{L}}^{\perp}/{\mathcal{L}}\). The size of this dual quotient is the determinant of the Gram matrix, yielding the logical dimension \(d=\sqrt{\| \det{A}\|}\) \cite{arxiv:quant-ph/0008040}.
-  Stabilizer generator matrices equivalent under symplectic transformations are classified by distinct Hermite normal forms \cite{arxiv:2109.14645}.
+  Two GKP codes are equivalent under symplectic (i.e., Gaussian) transformations if and only if their symplectic Gram matrices have the same standard form \(J_2\otimes D\) \cite{arxiv:2109.14645}\cite[Thm. 1]{arxiv:2412.02442}.
+  Here, \(D=\text{diag}(d_1,\ldots,d_n)\) with unique positive integers \(d_1|d_2|\cdots|d_n\) \cite[Cor. 1]{arxiv:2412.02442}.
 
-  The space of all single-mode GKP codes is the moduli space of elliptic curves, i.e., the three sphere with a trefoil knot removed \cite{arxiv:2407.03270}.
+  The space of oriented fixed-covolume single-mode GKP lattices, modulo integral basis change, is \(Sp_2(\mathbb{Z})\backslash Sp_2(\mathbb{R})\), i.e., the three sphere with a trefoil knot removed \cite{arxiv:2407.03270}.
+  Its quotient by phase-space rotations is the moduli space of elliptic curves \cite{arxiv:2407.03270}.
   More generally, \(n\)-mode GKP codes correspond one-to-one to \(n\)-dimensional polarized complex abelian varieties, and their code spaces to spaces of theta functions \cite[Thm. 4.5]{arxiv:2605.28784}.
 
   In the modulation space \(M^{\infty}\), a vector-valued Zak transform maps each ideal codeword to its logical state times a point mass at the origin of the syndrome torus \(\mathbb{R}^{2n}/{\mathcal{L}}^{\perp}\) \cite[Prop. 4.4 and Sec. 4.8]{arxiv:2609.10802}.
@@ -33,7 +35,7 @@ protection: 'The level of protection against displacement errors is quantified b
 features:
   rate: |
     Transmission schemes with multimode GKP codes achieve a lower bound on displacement noise and a lower bound on the thermal-noise Gaussian channel capacities \cite{arxiv:quant-ph/0105058,arxiv:1708.07257,arxiv:1801.04731,arxiv:1801.07271}. 
-    Particular random lattice families of multimode GKP codes achieve the hashing bound of the displacement noise channel \cite{arxiv:quant-ph/0105058}.
+    Particular random lattice families of multimode GKP codes achieve the hashing bound \(\log_2(\hbar/e\sigma^2)\) of the displacement noise channel with variance \(\sigma^2\) whenever \(\hbar/e\sigma^2\) is an integer \cite{arxiv:quant-ph/0105058}.
     Particular families of GKP codes achieve the capacity of \hyperref[topic:ad]{AD} and amplification channels for some loss rates \cite{arxiv:2412.06715}.
 
   encoders:
@@ -54,9 +56,9 @@ features:
 
   fault_tolerance:
     - 'Logical Clifford operations are given by Gaussian unitaries, which map bounded-size errors to bounded-size errors \cite{arxiv:quant-ph/0008040}.
-      For single-mode GKP codes, these operations correspond to non-trivial loops in the space of all single-mode GKP codes (the moduli space of elliptic curves, i.e., the three sphere with a trefoil knot removed) \cite{arxiv:2407.03270}.
+      For single-mode GKP codes, these operations correspond to non-trivial loops in the space of fixed-covolume single-mode GKP lattices (the three sphere with a trefoil knot removed) \cite{arxiv:2407.03270}.
       Such gates provide another example of monodromy under the particular notion of parallel transport introduced in Ref. \cite{arxiv:1309.7062}.'
-    - 'The 4D square-lattice GKP code admits the isthmus property, which allows certain ancilla errors to be detectable \cite{arxiv:2201.12337}.'
+    - 'The 4D square-lattice GKP code admits the isthmus property, which allows ancilla-decay errors, i.e., translations along a fraction of a stabilizer generator, to be corrected \cite{arxiv:2201.12337}.'
 
   decoders:
     - 'Syndrome extraction is performed by measuring stabilizers and correcting. Issues arising from the use of finite-energy approximate states can be mitigated \cite{arxiv:2504.13383}.'
@@ -83,7 +85,7 @@ relations:
     - code_id: holographic
       detail: 'GKP codespaces exist in the CFT dual of a particular holographic framework \cite{arxiv:2312.16298,arxiv:2412.19653}.'
     - code_id: 4d_stabilizer
-      detail: 'The 4D square-lattice GKP code admits the isthmus property, which allows certain ancilla errors to be detectable \cite{arxiv:2201.12337}.'
+      detail: 'The 4D square-lattice GKP code admits the isthmus property, which allows ancilla-decay errors, i.e., translations along a fraction of a stabilizer generator, to be corrected \cite{arxiv:2201.12337}.'
 
 
 # Begin Entry Meta Information
