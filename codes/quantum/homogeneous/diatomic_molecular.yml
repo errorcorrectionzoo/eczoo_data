@@ -14,11 +14,12 @@ description: |
   The physical space is \(L^2(S^2)\), equivalently the orientation space \(SO(3)/SO(2)\) of a linear rotor, consisting of a direct sum of all non-negative integer angular momenta.
   Ideal codewords may not be normalizable because the space is infinite-dimensional, so approximate versions have to be constructed in practice.
 
-  Construction is based on nested subgroups \(H\subset K \subset SO(3)\), where \(H,K\) are finite.
+  Construction is based on nested finite groups \(H\subset K\subset O(3)\), where \(H\) consists of rotations and \(K\) can include the inversion \(P\), e.g., \(K=H\times\mathbb{Z}_2^P\) \cite[Appx. E]{arxiv:1911.00099}.
   Codewords consist of orbits of particular position states under \(H\), while some elements of \(K\) can cycle between codewords.
 
 protection: |
-  Protects against sufficiently small rotations about any axis and small kicks in angular momentum.
+  Protects against either sufficiently small rotations about any axis or small kicks in angular momentum \cite[Sec. VI.A]{arxiv:1911.00099}.
+  Both error sets are jointly correctable once rotations about axes through constituent points of the codewords are excluded \cite[Sec. VI.A]{arxiv:1911.00099}.
   In the simplest cyclic family, angular-momentum kicks with \(\ell<N/2\) are correctable.
   But unlike molecular codes on \(SO(3)\), these codes cannot in general protect against arbitrary products of such rotations and kicks because the underlying state space \(S^2\) is not a group and rotations on \(S^2\) have fixed points.
 
@@ -38,6 +39,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-12-16'
     - user_id: VictorVAlbert
