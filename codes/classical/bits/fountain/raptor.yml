@@ -18,9 +18,10 @@ description: |
 
   The parameters for a Raptor code are \( ( k, C, \Omega(x) ) \), with \(C\) being the pre-code with dimension \( k \), and \( \Omega(x) \) being the degree distribution for the LT code.
 
-  The times to encode and decode source blocks are both linear. The space requirement is \(1/R \), where \(R\) is the rate of the pre-code. Raptor codes with the simplest output distribution (LT code) are called \textit{pre-code-only} (PCO).
+  The times to encode and decode source blocks are both linear. The space requirement is \(1/R \), where \(R\) is the rate of the pre-code.
+  Raptor codes with the simplest output distribution, \( \Omega(x) = x \), are called \textit{pre-code-only} (PCO) \cite[Sec. V]{doi:10.1109/TIT.2006.874390}.
 
-protection: 'As a type of fountain code, a Raptor code is designed to correct erasures. The error probability of Raptor codes is measured in terms of its overhead, which is how many additional symbols are received above the dimension of the input \(k\). This relationship can vary widely depending on the input pre-code and degree distribution. For a well-designed degree distribution, the error probability of a Raptor code is directly related to the error probability of the pre-code''s decoder. In other words, if there is a linear time decoder for the pre-code that has subexponentially small error probability, then the Raptor code''s error probability will decrease exponentially with increasing overhead (past the \(n-k\) overhead symbols necessary for the pre-code).'
+protection: 'As a type of fountain code, a Raptor code is designed to correct erasures. The error probability of Raptor codes is measured in terms of its overhead, which is how many additional symbols are received above the dimension of the input \(k\). This relationship can vary widely depending on the input pre-code and degree distribution. For a well-designed degree distribution, the error probability of a Raptor code is directly related to the error probability of the pre-code''s decoder. In other words, if there is a linear-time decoder for the pre-code whose error probability is subexponentially small in \(k\), then the error probability of the Raptor code is also subexponentially small in \(k\) \cite[Sec. VI]{doi:10.1109/TIT.2006.874390}.'
 
 features:
   decoders:
@@ -46,6 +47,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert
