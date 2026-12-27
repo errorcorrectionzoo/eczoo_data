@@ -8,7 +8,7 @@ physical: qudits
 logical: qudits
 
 name: 'Modular-qudit stabilizer code'
-introduced: '\cite{arxiv:quant-ph/9705052,doi:10.1109/ISIT.2012.6283558}'
+introduced: '\cite{arxiv:quant-ph/9608048,arxiv:quant-ph/9705052,doi:10.1109/ISIT.2012.6283558}'
 
 description: |
   An \(((n,K,d))_q\) modular-qudit code whose logical subspace is the joint eigenspace of commuting qudit Pauli operators forming the code's stabilizer group \(\mathsf{S}\) \cite[Sec. 3.6]{arxiv:quant-ph/9705052}.
@@ -18,7 +18,8 @@ description: |
   A modular-qudit stabilizer code encoding an integer number of qudits (\(K=q^k\)) is denoted as \([[n,k]]_{\mathbb{Z}_q}\) or \([[n,k,d]]_{\mathbb{Z}_q}\).
   For composite \(q\), such codes need not encode an integer number of qudits, with \(K=q^n/|\mathsf{S}|\) \cite[Sec. 3.6]{arxiv:quant-ph/9705052}\cite{arxiv:1101.1519}.
   This is because \(|{\mathsf{S}}|\) need not be a power of \(q\), as group generators may have different orders. 
-  As a result, \([[n,k,d]]\) notation is often used with non-integer \(k=\log_q K\), and the code dimension can be inferred from the prime decomposition of \(q\) \cite{arxiv:2501.04888}.
+  As a result, \([[n,k,d]]\) notation is often used with non-integer \(k=\log_q K\).
+  For square-free \(q=\prod_i p_i\) with distinct primes \(p_i\), the code dimension is \(K=q^n/\prod_i p_i^{r_i}\), where \(r_i\) is the number of independent stabilizer generators of order \(p_i\) \cite{arxiv:2501.04888}.
   \textit{Prime-qudit} stabilizer codes, where \(q=p\) for some prime \(p\), do not suffer from this issue and encode \(k\) logical qudits, with \(K=p^k\).
 
   \begin{defterm}{Modular symplectic representation}
@@ -27,12 +28,15 @@ description: |
   The multi modular-qudit version follows naturally.
   \end{defterm}
 
-  Each code can be represented by a \textit{check matrix} (a.k.a. \textit{stabilizer generator matrix}) \(H=(A|B)\), where each row \((a|b)\) is the \hyperref[topic:modular-symplectic-representation]{modular symplectic representation} of a stabilizer generator. The check matrix can be brought into standard form via Gaussian elimination \cite{arxiv:1101.1519}.
+  Each code can be represented by a \textit{check matrix} (a.k.a. \textit{stabilizer generator matrix}) \(H=(A|B)\), where each row \((a|b)\) is the \hyperref[topic:modular-symplectic-representation]{modular symplectic representation} of a stabilizer generator.
+  Up to conjugation by a Clifford operation, the check matrix can be brought into a standard form via a Gaussian-elimination-like procedure based on the Smith normal form over \(\mathbb{Z}_q\) \cite[Thm. 2]{arxiv:1101.1519}.
 
   Modular-qudit stabilizer states can be expressed in terms of linear and quadratic functions over \(\mathbb{Z}_q^n\) \cite{arxiv:quant-ph/0408190}.
-  They correspond to the set of states with positive Wigner functions \cite{arxiv:quant-ph/0602001,arxiv:quant-ph/0702004} (see \cite[Thm. 8.4]{arxiv:1712.08628} for a robust version of Hudson's theorem for odd prime-dimensional qudits).
+  For odd \(q\), they are precisely the pure states with non-negative Wigner functions \cite{arxiv:quant-ph/0602001,arxiv:quant-ph/0702004} (see \cite[Thm. 8.4]{arxiv:1712.08628} for a robust version).
   Stabilizer states saturate various uncertainty relations \cite{arxiv:2403.13632}.
-  General modular-qudit stabilizer codes can equivalently \cite{arxiv:quant-ph/0111080} be defined using graphs, yielding an analytical form for the codewords \cite{arxiv:quant-ph/0012111}.
+  Prime-qudit stabilizer codes can equivalently \cite{arxiv:quant-ph/0111080} be defined using graphs, yielding an analytical form for the codewords \cite{arxiv:quant-ph/0012111}.
+  For composite \(q\), this equivalence holds when the stabilizer group corresponds to a retract (i.e., a direct summand) of \(\mathbb{Z}_q^{2n}\) \cite{arxiv:quant-ph/0111080}.
+  This condition fails, e.g., for stabilizer states whose stabilizer group needs more than \(n\) generators \cite{arxiv:quant-ph/0408190}.
 
   There is a \hyperref[topic:quantum-gv-bound]{quantum GV bound} for modular-qudit stabilizer codes \cite{doi:10.1109/ACCESS.2018.2865918}.
 
@@ -57,9 +61,8 @@ features:
     - 'Trellis decoder for prime-dimensional qudits, which builds a compact representation of the algebraic structure of the normalizer \(\mathsf{N(S)}\) \cite{arxiv:2106.08251}.'
 
 notes:
-  - 'Distance upper bounds for Galois-qudit stabilizer codes for various \(n\) and \(k\), based on algorithms developed in Refs. \cite{doi:10.1007/978-3-540-37634-7_13,arxiv:2405.15057} and maintained by M. Grassl at this \href{https://www.codetables.de/}{website}, hold for general modular-qudit codes because they are based on linear programming.'
-  - 'A standardized definition of the qudit stabilizer group is developed in \cite{arxiv:1101.1519}.'
-  - 'The number of modular-qudit stabilizer codes was determined in Refs. \cite{arxiv:quant-ph/0602001,arxiv:2209.01449}.'
+  - 'Bounds on the distance of Galois-qudit stabilizer codes for various \(n\) and \(k\) are maintained by M. Grassl at this \href{https://www.codetables.de/}{website}. Its lower bounds come from explicit constructions and code searches, e.g., Refs. \cite{doi:10.1007/978-3-540-37634-7_13,arxiv:2405.15057}, while its upper bounds, based on linear programming, hold for general modular-qudit codes.'
+  - 'The number of \([[n,k]]_{\mathbb{Z}_q}\) codes with stabilizer groups generated by \(n-k\) independent Pauli strings of order \(q\) was determined for prime \(q\) \cite{arxiv:quant-ph/0602001} and for arbitrary \(q\) \cite{arxiv:2209.01449}.'
 #   - 'For codes that do encode an integer number of \(q\)-dimensional qudits, i.e., \(K=q^k\), \(k\le 2n\) for composite \(q\)  \cite{arxiv:1101.1519}.'
 
 relations:
@@ -71,7 +74,7 @@ relations:
         linear code over \(\mathbb{Z}_q\), then they can be absorbed into a modular-qudit stabilizer group that defines the USt.
     - code_id: stabilizer
     - code_id: quantum_lego
-      detail: 'Modular-qudit stabilizer codes are quantum Lego codes built out of atomic blocks such as the 2-qudit repetition code, single-qudit trivial stabilizer codes, and tensor-products of the \(|0\rangle\) state \cite{arxiv:2109.11996}.'
+      detail: 'Modular-qudit stabilizer codes are quantum Lego codes built out of atomic blocks such as the 2-qudit repetition code, single-qudit trivial stabilizer codes, and tensor-products of the \(|0\rangle\) state \cite{arxiv:2109.08158}.'
   cousins:
     - code_id: qudit_cws
       detail: 'Modular-qudit CWS codes whose underlying classical code is a linear \(q\)-ary code over \(\mathbb{Z}_q\) are modular-qudit stabilizer codes containing a cluster-state codeword; see \cite[Corr. 4-5]{arxiv:1505.00283}, which defines CWS codes as admitting an underlying stabilizer state that is not necessarily a cluster state.'
@@ -89,6 +92,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert
