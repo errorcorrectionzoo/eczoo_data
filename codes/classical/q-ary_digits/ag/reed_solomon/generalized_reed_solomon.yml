@@ -26,7 +26,7 @@ description: |
 protection: 'The code can detect up to \(n-k\) erasures and can correct up to \(\left\lfloor (n-k)/2\right\rfloor\) errors.'
 
 features:
-  rate: 'Concatenations of GRS codes with random linear codes almost surely attains the \hyperref[topic:gv-bound]{GV bound} \cite{doi:10.1109/TIT.1983.1056765}.'
+  rate: 'Binary concatenations of RS outer codes over \(\mathbb{F}_{2^t}\) with random binary linear inner codes, drawn independently for each outer coordinate, asymptotically attain the \hyperref[topic:gv-bound]{GV bound} with high probability \cite{doi:10.1109/TIT.1983.1056765}. This holds whenever the outer rate \(R\) and inner rate \(r\) satisfy \(R\leq (1-H(1-2^{r-1}))/r\), with \(H\) the binary entropy function, which allows every overall rate \(rR\) \cite[Thm. 1]{doi:10.1109/TIT.1983.1056765}.'
   decoders:
     - 'The decoding process of GRS codes reduces to the solution of a polynomial congruence equation, usually referred to as the key equation. Decoding schemes are based on applications of the Euclid algorithm to solve the key equation.'
     - 'Berlekamp-Massey decoder with runtime of \hyperref[topic:asymptotics]{order} \(O(n^2)\) \cite{doi:10.1109/TIT.1968.1054109,doi:10.1109/TIT.1969.1054260,preset:Berlekamp}.'
@@ -55,17 +55,19 @@ relations:
     - code_id: distributed_storage
       detail: 'GRS codes are used in various cloud storage systems \cite{arxiv:1612.01361}.'
     - code_id: concatenated
-      detail: 'Concatenations of GRS codes with random linear codes almost surely attain the \hyperref[topic:gv-bound]{GV bound} \cite{doi:10.1109/TIT.1983.1056765}.'
+      detail: 'Binary concatenations of RS outer codes with random binary linear inner codes, one drawn independently per outer coordinate, asymptotically attain the \hyperref[topic:gv-bound]{GV bound} with high probability for suitable rates \cite{doi:10.1109/TIT.1983.1056765}.'
     - code_id: random
-      detail: 'Concatenations of GRS codes with random linear codes almost surely attain the \hyperref[topic:gv-bound]{GV bound} \cite{doi:10.1109/TIT.1983.1056765}.'
+      detail: 'Binary concatenations of RS outer codes with random binary linear inner codes, one drawn independently per outer coordinate, asymptotically attain the \hyperref[topic:gv-bound]{GV bound} with high probability for suitable rates \cite{doi:10.1109/TIT.1983.1056765}.'
     - code_id: q-ary_linear
-      detail: 'Concatenations of GRS codes with random linear codes almost surely attain the \hyperref[topic:gv-bound]{GV bound} \cite{doi:10.1109/TIT.1983.1056765}.'
+      detail: 'Binary concatenations of RS outer codes with random binary linear inner codes, one drawn independently per outer coordinate, asymptotically attain the \hyperref[topic:gv-bound]{GV bound} with high probability for suitable rates \cite{doi:10.1109/TIT.1983.1056765}.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-12-16'
     - user_id: VictorVAlbert
