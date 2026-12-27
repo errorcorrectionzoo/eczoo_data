@@ -14,11 +14,11 @@ description: |
   This is a family of codes derived via an algorithm that takes as input \textit{any} binary classical code and outputs a quantum code (note that this framework can be extended to \(q\)-ary codes).  
   The algorithm is probabilistic but succeeds almost surely if the classical code is random. 
   An explicit code construction does exist for linear distance codes encoding one logical qubit using Radon's theorem \cite{doi:10.1007/BF01464231,doi:10.1007/978-1-4613-0039-7}. 
-  For finite rate codes, there is no rigorous proof that the construction algorithm succeeds, and approximate constructions are described instead.
+  For random classical codes, the recursive version of the algorithm is argued to yield finite-rate codes with high probability, with approximate constructions described for the case when it fails \cite{arxiv:2012.01453}.
 
   This family strictly generalizes CSS codes (because CSS codes come only from linear or self-orthogonal classical codes). These codes can be shown to be realized as a subspace of the ground space of a (geometrically) local Hamiltonian.
 
-protection: 'Let \(C \subset \{0,1,\dots,q-1\}^n\) be a classical code with distance \(d_x\). Let \(d_z\) satisfy \(q^n > 2 V_q(d_z-1) -1\), where \(V_q(r)\) is the volume of the \(q\)-ary Hamming ball of radius \(r\). Then the algorithm produces a quantum code with distance \(d = \min(d_x,d_z)\). Asymptotically, the distance scales linearly with \(n\).'
+protection: 'Let \(C \subset \{0,1,\dots,q-1\}^n\) be a classical code with distance \(d_x\). Let \(d_z\) satisfy \(|C| > 2 V_q(d_z-1) - 1\), where \(|C|\) is the number of codewords of \(C\) and \(V_q(r)\) is the volume of the \(q\)-ary Hamming ball of radius \(r\). Then the algorithm produces a quantum code with distance \(d = \min(d_x,d_z)\). Asymptotically, the distance scales linearly with \(n\).'
 
 features:
 
@@ -30,11 +30,12 @@ relations:
     - code_id: hamiltonian
       detail: >-
         Movassagh-Ouyang codes reside in the ground space of a Hamiltonian.
-        Justesen codes can be used to build a family of \(n\)-qubit
-        Movassagh-Ouyang Hamiltonian spin codes encoding one logical qubit with
-        linear distance. These codes form the ground-state subspace of a
-        frustration-free geometrically local Hamiltonian
-        \cite{arxiv:2012.01453}.
+        Justesen codes can be used to build a family of Movassagh-Ouyang
+        Hamiltonian spin codes on \(n\) spin-\(s\) qudits, with integer
+        \(s\geq 2\), encoding one logical qubit with linear distance.
+        Each such code is a strict subspace of the exponentially
+        degenerate ground space of a frustration-free geometrically local
+        Hamiltonian \cite{arxiv:2012.01453}.
   cousins:
     - code_id: qubit_stabilizer
       detail: 'Many, but not all, Movassagh-Ouyang codes are stabilizer codes.'
@@ -42,27 +43,31 @@ relations:
       detail: 'Movassagh-Ouyang codes are constructed from classical binary codes.'
     - code_id: justesen
       detail: >-
-        Justesen codes can be used to build a family of \(n\)-qubit
-        Movassagh-Ouyang Hamiltonian spin codes encoding one logical qubit with
-        linear distance. These codes form the ground-state subspace of a
-        frustration-free geometrically local Hamiltonian
-        \cite{arxiv:2012.01453}.
+        Justesen codes can be used to build a family of Movassagh-Ouyang
+        Hamiltonian spin codes on \(n\) spin-\(s\) qudits, with integer
+        \(s\geq 2\), encoding one logical qubit with linear distance.
+        Each such code is a strict subspace of the exponentially
+        degenerate ground space of a frustration-free geometrically local
+        Hamiltonian \cite{arxiv:2012.01453}.
     - code_id: spins_into_spins
       detail: 'Applying the Movassagh-Ouyang construction to \(q\)-ary rather than binary classical codes yields spin codes on \(q\)-level spins.'
     - code_id: frustration_free
       detail: >-
         Movassagh-Ouyang codes reside in the ground space of a Hamiltonian.
-        Justesen codes can be used to build a family of \(n\)-qubit
-        Movassagh-Ouyang Hamiltonian spin codes encoding one logical qubit with
-        linear distance. These codes form the ground-state subspace of a
-        frustration-free geometrically local Hamiltonian
-        \cite{arxiv:2012.01453}.
+        Justesen codes can be used to build a family of Movassagh-Ouyang
+        Hamiltonian spin codes on \(n\) spin-\(s\) qudits, with integer
+        \(s\geq 2\), encoding one logical qubit with linear distance.
+        Each such code is a strict subspace of the exponentially
+        degenerate ground space of a frustration-free geometrically local
+        Hamiltonian \cite{arxiv:2012.01453}.
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-12-16'
     - user_id: VictorVAlbert

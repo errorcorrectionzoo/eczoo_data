@@ -11,15 +11,12 @@ name: 'Generalized bicycle (GB) code'
 short_name: 'GB'
 introduced: '\cite{arxiv:1212.6703,arxiv:2203.17216}'
 
-alternative_names:
-  - 'Hyperbicycle code'
-  # https://arxiv.org/pdf/2012.04068
-
 description: |
   A quasi-cyclic Galois-qudit CSS code constructed using a generalized version of the bicycle ansatz \cite{arxiv:quant-ph/0304161} from a pair of equivalent index-two quasi-cyclic linear codes. The length \(n=2\ell\), twice the circulant size \(\ell\), is necessarily even.
   Equivalently, the codes can be constructed via the lifted-product construction for \(G\) being a cyclic group \cite[Sec. III.E]{arxiv:2012.04068}.
 
-  Various instances of qubit GB codes are constructed in Ref. \cite{arxiv:2203.17216} (for \(k=2\)) and in Refs. \cite{arxiv:2306.16400,arxiv:2311.16980,arxiv:2406.14445}.
+  Various instances of qubit GB codes are constructed in Ref. \cite{arxiv:2203.17216} (for \(k=2\)) and in Refs. \cite{arxiv:2306.16400,arxiv:2311.16980}.
+  Binary \textit{hyperbicycle codes} form a larger family of CSS codes that contains the \hyperref[code:hypergraph_product]{HGP codes} and reduces to qubit GB codes when its seed matrices are \(1\times 1\) \cite{arxiv:1212.6703}.
 
   The stabilizer generator matrix of a \([[ n=2\ell,k,d]]_q\) GB\((a,b)\) code, constructed from polynomials \(a(x)\) and \(b(x)\), can be refined to the form
   \begin{align}
@@ -85,7 +82,7 @@ features:
     For an odd prime \(\ell\), let a prime \(p\) be a quadratic-residue modulo \(\ell\), i.e. \(p=m^{2}\text{mod}\ell\) for some integer \(m\).
     Then, \(x^{\ell}-1\) has only three irreducible factors in \(\mathbb{F}_p[x]\), and there is a quadratic-residue cyclic code \([\ell,(\ell+1)/2, d]_p\) with \(d\geq\sqrt{\ell}\) and an irreducible generator polynomial.
     Using the GV distance \(d_{GV}\), a prime-field GB code with parameters \([[ 2\ell,(\ell-1)/2,d\geq \ell^{1/2}]]_p\) exists.
-    There exist GB codes that achieve the Hashing bound \cite{arxiv:2412.21171}.
+    CSS codes built from two block rows of commuting permutation matrices, extended over \(\mathbb{F}_{2^8}\), approach the Hashing bound of the depolarizing channel under sum-product decoding \cite{arxiv:2412.21171}.
 
   decoders:
     - 'BP-OSD decoder \cite{arxiv:1904.02703}.'
@@ -113,8 +110,7 @@ relations:
         Stabilizer generators of the code GB\((a,b)\) have weights given by the sum of weights of polynomials \(a(x)\) and \(b(x)\).
         The GB code ansatz is convenient for designing QLDPC codes and several extensions exist \cite{arxiv:2401.07583}.
     - code_id: single_shot
-      detail: 'A qubit GB code \([[n,k,d]]_2\) has \(k\) non-trivial relations between the syndrome bits, which is expected to help with operation in a fault-tolerant regime (in the presence of syndrome measurement errors). See Ref. \cite{arxiv:2306.16400} for many examples of such codes.
-        There is numerical evidence that a particular family is single shot \cite{arxiv:2406.14445}.'
+      detail: 'A qubit GB code \([[n,k,d]]_2\) has \(k\) non-trivial relations between the syndrome bits, which is expected to help with operation in a fault-tolerant regime (in the presence of syndrome measurement errors). See Ref. \cite{arxiv:2306.16400} for many examples of such codes.'
     - code_id: hypergraph_product
       detail: 'An arbitrary qubit GB code of length \(2\ell\) is equivalent to a rotated HGP code with periodicity vectors \(\vec{L}_{1}\) and \(\vec{L}_{2}\) such that \(\lvert \vec{L}_{1}\times\vec{L}_{2}\rvert=\ell\) \cite{arxiv:2203.17216}.'
     - code_id: surface
@@ -127,6 +123,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-10-25'
     - user_id: VictorVAlbert
