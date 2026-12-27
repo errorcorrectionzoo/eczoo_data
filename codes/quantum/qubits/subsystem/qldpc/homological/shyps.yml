@@ -26,14 +26,14 @@ features:
   rate: 'The exact encoding rate is \(k/n = r^2/(2^r-1)^2\), i.e., \hyperref[topic:asymptotics]{asymptotically} as \(\Theta( (\log n)^2/n )\) \cite{arxiv:2502.07150}.'
   transversal_gates:
     - 'Cross-block transversal CNOT gates \(\prod_{i=1}^n CNOT_{i, n+(\sigma_1\otimes\sigma_2)(i)}\) for \(\sigma_1, \sigma_2\) automorphisms of the classical simplex code. These operators implement a generating set of cross-block logical CNOT gates.'
-    - 'In-block phase-type fold-transversal gates with \(Sp(2k,2)\) representation \(\begin{pmatrix} I & (\sigma \otimes \sigma^T)\tau \\ 0 & I\end{pmatrix}\) for \(\sigma\) an automorphism of the classical simplex code, and \(\tau\) a self-inverse permutation which acts like \(\tau (e_i \otimes e_j) = e_j \otimes e_i\) for the canonical basis \(\{e_i\}\) of \(\mathbb{F}_2^{\sqrt{n}}\). These operators implement a generating set of logical in-block diagonal gates \cite{arxiv:2502.07150}.'
+    - 'In-block phase-type fold-transversal gates with physical \(Sp(2n,2)\) representation \(\begin{pmatrix} I & (\sigma \otimes \sigma^T)\tau \\ 0 & I\end{pmatrix}\) for \(\sigma\) an automorphism of the classical simplex code, and \(\tau\) a self-inverse permutation which acts like \(\tau (e_i \otimes e_j) = e_j \otimes e_i\) for the canonical basis \(\{e_i\}\) of \(\mathbb{F}_2^{\sqrt{n}}\). These operators implement a generating set of logical in-block diagonal gates \cite{arxiv:2502.07150}.'
     - 'Cross-block phase-type fold-transversal gates \(\prod_{i=1}^n CZ_{i, n+(\sigma_1\otimes\sigma_2)\tau(i)}\) for \(\sigma_1, \sigma_2\) automorphisms of the classical simplex code and \(\tau\) as above. These operators implement a generating set of logical cross-block diagonal gates \cite{arxiv:2502.07150}.'
     - 'Fold-transversal Hadamard gate \(H^{\otimes n} \tau \), with \(\tau\) as above. Implements logical Hadamard-SWAP operator \(H^{\otimes k} \tau_k \), with \(\tau_k\) defined analogously to \(\tau\) \cite{arxiv:2502.07150}.'
   decoders:
     - 'BPLSD decoder \cite{arxiv:2502.07150}.'
   general_gates:
     - 'Arbitrary \(m\)-qubit logical \hyperref[topic:clifford]{Clifford gates} can be implemented in \(4m( 1+o(1) )\) logical cycles, each consisting of a depth-one physical Clifford layer followed by a depth-six syndrome-extraction round \cite{arxiv:2502.07150}.'
-    - 'Worst-case logical Clifford operation on \(b\) blocks can be implemented fault-tolerantly in depth roughly \(4bk\) using at most \(b\) auxiliary code blocks \cite{arxiv:2502.07150}.'
+    - 'Worst-case logical Clifford operation on \(b\) blocks can be implemented fault-tolerantly in depth roughly \(4bk\) without any auxiliary code blocks \cite[Table I]{arxiv:2502.07150}.'
 
   fault_tolerance:
     - 'Logical Clifford operation on \(b\) blocks can be implemented fault-tolerantly in depth \(4br^2( 1+o(1) )\) while remaining compatible with one syndrome-extraction round between logical generators \cite{arxiv:2502.07150}.'
@@ -58,6 +58,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-12-16'
     - user_id: VictorVAlbert
