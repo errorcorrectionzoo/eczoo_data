@@ -27,7 +27,6 @@ description: |
   An additive self-orthogonal code \(C \subseteq \mathbb{F}_4^n\) of size \(2^r\) yields an \([[n,n-r]]\) qubit stabilizer code \cite[Thm. 2]{arxiv:quant-ph/9608006}\cite{arxiv:quant-ph/0005008}.
   When \(C\) is \(\mathbb{F}_4\)-linear of parameters \([n,k]_4\), trace self-orthogonality is equivalent to Hermitian self-orthogonality, so \(|C|=4^k\) and the construction specializes to a Hermitian \([[n,n-2k]]\) qubit stabilizer code.
   In the standard-form analysis of the linear case, the associated additive code has type \(4^{k}2^{0}\), i.e., the \(k_1=0\) case of Ref. \cite[Sec. 4.4]{arxiv:quant-ph/9709049}.
-  Consequently, the number of logical qubits \(n-2k\) has the same parity as \(n\) \cite{arxiv:2501.17447}.
   The stabilizer generator matrix is of the form
   \begin{align}
   H=\begin{pmatrix}H\\
@@ -53,7 +52,7 @@ protection: |
 
 features:
   transversal_gates:
-    - 'All code automorphisms lie in the \hyperref[topic:clifford]{Clifford group} when the code has distance at least two and no weight-two stabilizer elements \cite[Corrs. 14 and 16]{arxiv:quant-ph/9704043}, so transversal physical gates then implement only Clifford logical gates.'
+    - 'Transversal physical gates implement only Clifford logical gates when the code has distance at least two and no weight-two stabilizer elements \cite[Corrs. 14 and 16]{arxiv:quant-ph/9704043}.'
     - 'Transversal \(SH\) and \(HS\) "facet" gates (a.k.a. \(M_3\) gates) which cyclically permute Paulis as \(X \to Y\), \(Y \to Z\), and \(Z \to X\) \cite[Sec. 8.2]{arxiv:quant-ph/9705052}.'
     - 'The three-block transversal gate mapping each physical \(X \to XYZ\) and each \(Z \to ZXY\) implements a logical gate \cite{arxiv:quant-ph/9702029}\cite[Exam. 2]{arxiv:quant-ph/9703048}.'
     - 'A qubit stabilizer code is Hermitian if and only if a transversal \(R\) gate leaves the stabilizer group invariant \cite{arxiv:2501.17447}.'
