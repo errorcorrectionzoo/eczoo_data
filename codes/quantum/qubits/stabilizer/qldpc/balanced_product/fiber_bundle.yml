@@ -39,7 +39,9 @@ relations:
         The specific fiber-bundle QLDPC code achieving a distance scaling better than \(\sqrt{n}~\text{polylog}(n)\) can also be formulated directly as an LP code (see published version of Ref.\cite{arxiv:2009.03921}).
         Lifted products of a length-one with a length-\(m\) chain complex can be thought of as fiber-bundle codes \cite{arxiv:2012.09271}.
     - code_id: distance_balanced
-      detail: 'Fiber-bundle code constructions use distance balancing and weight reduction to increase distance.'
+      detail: |
+        Fiber-bundle code constructions weight-reduce the classical base code, which yields a QLDPC code at a polylogarithmic cost in distance \cite{arxiv:2009.03921}.
+        Distance balancing then raises the distance from \(\Omega(n^{1/2}/\text{polylog}(n))\) to \(\Omega(n^{3/5}/\text{polylog}(n))\) \cite{arxiv:2009.03921}.
     - code_id: random_stabilizer
       detail: 'Taking a random LDPC code as the base and a cyclic repetition code as the fiber yields, after distance balancing, a QLDPC code with distance of \hyperref[topic:asymptotics]{order} \(\Omega( n^{3/5}/\text{polylog}(n) )\) and rate of \hyperref[topic:asymptotics]{order} \(\Omega( n^{-2/5}/\text{polylog}(n) )\).'
 
@@ -48,6 +50,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-12-16'
     - user_id: VictorVAlbert
