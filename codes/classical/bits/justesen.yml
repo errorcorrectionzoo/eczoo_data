@@ -13,17 +13,16 @@ introduced: '\cite{doi:10.1109/TIT.1972.1054893}'
 description: |
   Binary linear code obtained by encoding each coordinate of an outer RS code with a different inner code from the Wozencraft ensemble \cite[Sec. 15.4.1]{preset:HKSag}.
   The \(N\) distinct binary inner codes have dimension \(m\) and length \(2m\).
-  Justesen codes were among the first explicit asymptotically good codes \cite[Sec. 3.3.3]{preset:HKSclass}.
+  Justesen codes were the first constructive (i.e., search-free) asymptotically good binary codes \cite{doi:10.1109/TIT.1972.1054893} (see also \cite[Sec. 3.3.3]{preset:HKSclass}).
 
   Justesen codes are parameterized by \(m\), with length \(n=2mN\) and dimension \(k=mK\), where \((N=2^m-1,K)\) is the RS outer code over \(\mathbb{F}_{2^m}\).
   Further modifications have improved code parameters \cite{doi:10.1109/TIT.1973.1055068,doi:10.1016/S0019-9958(74)91016-X,doi:10.1109/TIT.1978.1055861}.
 
 features:
   rate: |
-    The first asymptotically good codes.
-    Rate is \(R_m=k/n=K/2N\geq R\) and the relative minimum distance satisfies \(\delta_m=d_m/n\geq 0.11(1-2R)\), where \(K=\left\lceil 2NR\right\rceil\) for asymptotic rate \(0<R<1/2\); see \cite[pg. 311]{preset:MacSlo}.
+    Rate is \(R_m=k/n=K/2N\geq R\) and the relative minimum distance \(\delta_m=d_m/n\) satisfies \(\liminf_{m\to\infty}\delta_m\geq (1-2R)h^{-1}(1/2)\approx 0.11(1-2R)\), where \(K=\left\lceil 2NR\right\rceil\) for asymptotic rate \(0<R<1/2\), and \(h\) is the binary entropy function \cite[Thm. 1]{doi:10.1109/TIT.1972.1054893}; see also \cite[pg. 311]{preset:MacSlo}.
 
-    The code can be improved and the range of \(R\) extended from 0 to 1 by \textit{puncturing}, i.e., by erasing \(s\) digits from each inner codeword. This yields a code of length \(n=(2m-s)N\) and rate \(R=mk/(2m-s)N\). The lower bound on the relative distance of the punctured code approaches \(d_m/n=(1-R/r)H^{-1}(1-r)\) as \(m\) goes to infinity, where \(r\) is the maximum of 1/2 and the solution to \(R=r^2/( 1+\log( 1-h^{-1}(1-r) ) )\), and \(h\) is the binary entropy function.
+    The code can be improved and the range of \(R\) extended from 0 to 1 by \textit{puncturing}, i.e., by erasing \(s\) digits from each inner codeword. This yields a code of length \(n=(2m-s)N\) and rate \(R=mK/((2m-s)N)\). The lower bound on the relative distance of the punctured code approaches \(d_m/n=(1-R/r)h^{-1}(1-r)\) as \(m\) goes to infinity, where \(r\) is the maximum of 1/2 and the solution to \(R=r^2/( 1+\log_2( 1-h^{-1}(1-r) ) )\) \cite[Thm. 2]{doi:10.1109/TIT.1972.1054893}.
   decoders:
     - 'Generalized minimum distance decoding \cite{doi:10.1109/TIT.1972.1054893}.'
 
@@ -50,6 +49,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-12-16'
     - user_id: VictorVAlbert

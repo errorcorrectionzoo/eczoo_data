@@ -16,12 +16,14 @@ description: |
 
   In the original construction \cite[Sec. 4]{arxiv:1611.03790}, if \(C\) is a QLDPC CSS code then applying the balancing step with parameter \(l\) yields \(\tilde K=K\), \(\tilde d_X=l d_X\), \(\tilde d_Z=d_Z\), and \(\tilde N=O(Nl)\), so choosing \(l\approx d_Z/d_X\) balances the two distances.
   In the generalized construction \cite[Thm. 4.2]{arxiv:2004.07935}, combining a component quantum code \(\mathcal{Q}\) with a classical code \(C\) yields a new code with \(K=k(\mathcal{Q})k(C)\), \(D_X=d_X(\mathcal{Q})d(C)\), and \(D_Z=d_Z(\mathcal{Q})\), so choosing \(d(C)\approx d_Z/d_X\) balances the two distances.
-  The original distance-balancing procedure \cite{arxiv:1611.03790}, later generalized in this way, can yield QLDPC codes \cite[Thm. 1]{arxiv:1611.03790}.
+  The original distance-balancing procedure \cite{arxiv:1611.03790}, later generalized in this way, can yield QLDPC codes \cite[Sec. 4]{arxiv:1611.03790}.
 
   \begin{defterm}{Weight reduction}
   \label{topic:weight-reduction}
   Various procedures performing \textit{weight reduction} \cite{arxiv:1611.03790,arxiv:2102.10030,arxiv:2402.05228} take in a stabilizer code and output a longer code with bounded stabilizer-generator weight.
-  Hastings' original construction \cite{arxiv:1611.03790} makes a qubit CSS code QLDPC while preserving the number of logical qubits and keeping the block length polynomial in the original one.
+  Hastings' construction makes a qubit CSS code QLDPC while preserving the number of logical qubits \cite[Thm. 1]{arxiv:2102.10030}.
+  The block length grows by at most a factor polynomial in the maximal stabilizer weight and qubit degree of the input code and polylogarithmic in its block length \(N\) \cite[Thm. 1]{arxiv:2102.10030}.
+  The construction corrects an error in an earlier proposal \cite{arxiv:1611.03790} and introduces a coning step, without which the corrected techniques do not suffice \cite{arxiv:2102.10030}.
   The weight reduction procedure of Ref. \cite{arxiv:2402.05228} has been extended to subsystem qubit stabilizer codes \cite{arxiv:2410.10194}.
   The coning step of Hastings' procedure \cite{arxiv:2102.10030} is an explicit use of a height-1 \hyperref[code:mapping_cone]{mapping cone} \cite[Prop. V.2]{arxiv:2507.05361}.
   Because this cone is regular, the coning step preserves the logical operators of the input code \cite[Sec. V.A]{arxiv:2507.05361}.
@@ -30,9 +32,8 @@ description: |
 
 features:
   decoders:
-    - 'If the auxiliary classical LDPC code corrects all error patterns of weight \(<\alpha |A|\), then the resulting product code has a polynomial-time decoder for \(X\)-errors of weight \(< \alpha |A| d_X/2\), where \(d_X\) is the \(X\)-distance of the component quantum code \cite{arxiv:2004.07935}.'
+    - 'Suppose the component quantum code comes from a 2D complex, with \(X\)-distance \(d_X\), and the auxiliary classical LDPC code has a polynomial-time decoder correcting all errors of weight \(<\alpha |A|\). Then the resulting product code has a polynomial-time decoder for \(X\)-errors of weight \(< \alpha |A| d_X/2\) \cite[Thm. 2.5]{arxiv:2004.07935}.'
     - 'If the component 2D complex has a polynomial-time decoder for \(Z\)-errors of weight \(< w\), then the resulting distance-balanced code also has a polynomial-time decoder for \(Z\)-errors of weight \(< w\) \cite{arxiv:2004.07935}.'
-    - 'The effective distance of single-ancilla syndrome extraction QLDPC code circuits can be preserved under weight reduction \cite{arxiv:2409.02193}. The distance balancing technique of Ref. \cite{arxiv:2004.07935} preserves the \hyperref[topic:effective-distance]{effective distance} of single-ancilla syndrome extraction circuits \cite{arxiv:2409.02193}.'
   fault_tolerance:
     - 'Single-ancilla syndrome extraction circuits that, for the most part, preserve the \hyperref[topic:effective-distance]{effective distance} of weight-reduced qLDPC codes \cite{arxiv:2409.02193}. The distance balancing technique of Ref. \cite{arxiv:2004.07935} preserves \hyperref[topic:effective-distance]{effective distance} \cite{arxiv:2409.02193}.'
 
@@ -49,13 +50,15 @@ relations:
     - code_id: gkp-cluster-state
       detail: '\hyperref[topic:weight-reduction]{Weight reduction} has been studied in the context of GKP CV-cluster-state codes \cite{arxiv:2402.05228}.'
     - code_id: general_qldpc
-      detail: 'Lattice surgery techniques for QLDPC codes \cite{arxiv:2110.10794,arxiv:2308.08648} utilize \hyperref[topic:weight-reduction]{weight reduction}. Single-ancilla syndrome extraction circuits that, for the most part, preserve the \hyperref[topic:effective-distance]{effective distance} of weight-reduced qLDPC codes \cite{arxiv:2409.02193}.'
+      detail: 'Lattice surgery techniques for QLDPC codes measure logical operators with ancilla systems built by adapting \hyperref[topic:weight-reduction]{weight reduction} methods \cite{arxiv:2110.10794} or from hypergraph-product ancilla patches \cite{arxiv:2308.08648}. Single-ancilla syndrome extraction circuits that, for the most part, preserve the \hyperref[topic:effective-distance]{effective distance} of weight-reduced qLDPC codes \cite{arxiv:2409.02193}.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-09-24'
     - user_id: VictorVAlbert
