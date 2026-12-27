@@ -67,9 +67,8 @@ features:
     - 'Orientation-preserving constant-depth circuits can only implement gates in the Clifford group \cite{arxiv:2507.16797}.'
     - 'Permutation-based gates (automorphism gadgets) can be inherited from the underlying classical codes in the hypergraph construction \cite{arxiv:2508.04794}.'
   decoders:
-    - 'Single-ancilla syndrome extraction circuits do not admit \hyperref[topic:effective-distance]{distance-reducing hook errors} \cite{arxiv:2308.15520,arxiv:2409.02193}.'
     - 'ReShape decoder that uses minimum weight decoders for the classical codes used in the hypergraph construction \cite{arxiv:2105.02370}.'
-    - '2D geometrically local syndrome extraction circuits with depth \hyperref[topic:asymptotics]{order} \(O(\sqrt{n})\) using \hyperref[topic:asymptotics]{order} \(O(n)\) ancilla qubits when the seed codes have proportional lengths, \(n_2=\Theta(n_1)\), and \(r_i=O(n_i)\) checks \cite[Prop. 6]{arxiv:2109.14599}.'
+    - '2D geometrically local syndrome extraction circuits with depth \hyperref[topic:asymptotics]{order} \(O(\sqrt{n})\) using \hyperref[topic:asymptotics]{order} \(O(n)\) ancilla qubits for seed codes with \(n_2=\Theta(n_1)\) and \(r_i=O(n_i)\) \cite[Prop. 6]{arxiv:2109.14599}.'
     - 'BP-OSD decoder \cite{arxiv:1904.02703} and an improved BP-OSD decoder \cite{arxiv:2206.03122}.'
     - 'The pruned peeling decoder, a quantum extension of the classical peeling decoder \cite{doi:10.1109/18.910575}, combined with the VH decoder approximates maximum-likelihood erasure decoding with \(O(n^2)\) operations, or \(O(n^{1.5})\) in a probabilistic version \cite{arxiv:2208.01002}. Other nearly optimal erasure decoders exist \cite{arxiv:2411.08177,arxiv:2412.08817}. Initial hypergraph product codes can be further optimized against the erasure channel using reinforcement learning \cite{arxiv:2501.09622}.'
     - 'Generalization \cite{arxiv:2310.07868} of Viderman''s algorithm for expander codes \cite{doi:10.1145/2493252.2493255}.'
@@ -100,7 +99,7 @@ features:
   threshold:
     - 'Circuit-level noise: \(0.1\%\) with all-to-all connected syndrome extraction circuits \cite{arxiv:2109.14599}.
       No threshold observed for physical noise rates at or above \(10^{-6}\) using 2D geometrically local syndrome extraction circuits.'
-    - 'Circuit-level noise: \(0.60\%\) to \(0.84\%\) in a hardware-agnostic noise model, decreasing as the ratio of cavity error to two-qubit gate error grows, with DiVincenzo-Aliferis syndrome extraction circuits \cite{arxiv:quant-ph/0607047} using cavity-mediated non-local gates \cite{arxiv:2409.05818}.'
+    - 'Circuit-level noise: \(0.60\%\) to \(0.84\%\) in a hardware-agnostic noise model for HGP codes of cyclic codes with check polynomial \(h(x)=1+x+x^2\), decreasing as the ratio of cavity error to two-qubit gate error grows, with DiVincenzo-Aliferis syndrome extraction circuits \cite{arxiv:quant-ph/0607047} using cavity-mediated non-local gates \cite{arxiv:2409.05818}.'
 # realizations:
   # -
 

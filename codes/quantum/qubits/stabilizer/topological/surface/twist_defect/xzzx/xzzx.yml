@@ -48,12 +48,11 @@ features:
     - '\(50\%\) threshold for noise infinitely biased towards \(X\) or \(Y\) or \(Z\) errors using a maximum-likelihood decoder.'
     - 'Under \(Z\)-biased noise \(p_x=p_y=p_z/(2\eta)\) at the point \(p_z=1-p\), the statistical mechanical model of the \(d\times d\) code with odd \(d\) reduces to decoupled one-dimensional Ising models \cite{arxiv:2401.04008}.
       At this point, which lies above threshold for finite \(\eta\), the maximum-likelihood logical failure rate is exactly \(\frac{3}{4}-\frac{1}{4}e^{-2d\,\text{artanh}(1/2\eta)}\), with \(d\) the weight of the pure-\(Z\) logical operator \cite{arxiv:2401.04008}.'
-    - 'Depolarizing noise: \(18.7(1)\%\) under tensor-network decoder for planar codes \cite{arxiv:1708.08474,arxiv:2009.07851}, and \(17.5\%\) under AMBP4 \cite{arxiv:2104.13659} for XZZX toric and twisted XZZX toric codes \cite[Table II]{arxiv:2202.06612}.'
+    - 'Depolarizing noise: \(18.7(1)\%\) under tensor-network decoder for planar codes \cite{arxiv:1708.08474,arxiv:2009.07851}, and \(17.5\%\) under AMBP4 \cite{arxiv:2104.13659} for XZZX toric codes \cite[Table II]{arxiv:2202.06612}.'
   threshold:
     - '\(\approx 4.5\%\) using minimum-weight perfect matching decoder for depolarizing noise (bias \(\eta=0.5\)); \(\approx 10\%\) for infinite \(Z\) bias.'
     - '\(4.15\%\) when \(98\%\) of depolarizing errors are converted into erasure errors with union-find decoder on a planar code, vs. \(0.937\%\) for pure depolarizing noise.
-      The dominant source of noise in neutral atom arrays is spontaneous decay into detectable energy levels outside of the computational subspace.
-      These decays affect only the hyperfine qubit state that couples to the Rydberg level, but the threshold assumes unbiased erasures that leave both atoms of an erased gate maximally mixed \cite{arxiv:2201.03540}.'
+      Erasures arise from Rydberg decays, which occur only from the qubit state excited to the Rydberg level, but the threshold assumes erasures that leave both atoms of an erased gate maximally mixed \cite{arxiv:2201.03540}.'
 
 realizations:
   - |
@@ -83,7 +82,7 @@ relations:
       detail: 'The XZZX surface code realizes the \(\mathbb{Z}_2\) quantum-double topological order of the Wen plaquette model \cite{arxiv:quant-ph/0205004}, since its bulk differs from that of the surface code by Hadamard gates on alternate qubits \cite{arxiv:2009.07851}\cite[Appx. C]{arxiv:1605.01640}.'
   cousins:
     - code_id: rotated_surface
-      detail: 'The XZZX code is obtained from the rotated surface code by applying Hadamard gates on a subset of qubits such that \(XXXX\) and \(ZZZZ\) generators are both mapped to \(XZZX\). This map needs a checkerboard sublattice of qubits. Such a sublattice exists for planar patches and for some tori, but not for every torus. For example, the five-qubit perfect code is a twisted XZZX toric code \cite[Exam. 11 and Fig. 3]{arxiv:1108.5490}. It is not equivalent to any CSS code, since the smallest qubit CSS code correcting a single-qubit error has seven qubits \cite{arxiv:0803.1495}. Under MWPM decoding and \(Z\)-biased noise, the XZZX variants of distance-three and distance-five surface and rotated surface codes have lower logical error rates than their CSS counterparts \cite{arxiv:2312.17057}. Rotation alone lowers the logical error rate of the surface code at distance three but not at distance five \cite{arxiv:2312.17057}.'
+      detail: 'The XZZX code is obtained from the rotated surface code by applying Hadamard gates on a subset of qubits such that \(XXXX\) and \(ZZZZ\) generators are both mapped to \(XZZX\). This map needs a checkerboard sublattice of qubits. Such a sublattice exists for planar patches and for some tori, but not for every torus. For example, the five-qubit perfect code is a twisted XZZX toric code \cite[Exam. 11 and Fig. 3]{arxiv:1108.5490}. It is not equivalent to any CSS code, since the smallest qubit CSS code correcting a single-qubit error has seven qubits \cite{arxiv:0803.1495}. Under MWPM decoding and \(Z\)-biased noise, the XZZX variants of distance-three and distance-five surface and rotated surface codes have lower logical error rates than their CSS counterparts \cite{arxiv:2312.17057}.'
     - code_id: chamon
       detail: 'The Chamon model code can be obtained from an XYZ product of three repetition codes \cite{preset:Maurice21}; see \cite[Sec. 3.4]{arxiv:2011.09746}. Using only two repetition codes in the analogous 2D construction yields the XZZX code, making it a 2D analogue of the Chamon code \cite[Sec. 2]{arxiv:2011.09746}.'
     - code_id: repetition

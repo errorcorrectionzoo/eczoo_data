@@ -121,8 +121,8 @@ relations:
       detail: 'Cluster-state codes are particular qubit stabilizer codes.
         Any qubit stabilizer code is equivalent to a graph quantum code via a single-qubit \hyperref[topic:clifford]{Clifford circuit} \cite{arxiv:quant-ph/0111080} (see also \cite{arxiv:quant-ph/0308151,arxiv:quant-ph/0703112}).
         As a corollary, any qubit stabilizer state is equivalent to a cluster state under a single-qubit \hyperref[topic:clifford]{Clifford circuit} \cite{arxiv:quant-ph/0308151}\cite[Appx. A]{arxiv:1910.00471}.
-        Deciding whether one stabilizer state can be obtained from another by single-qubit Clifford operations, single-qubit Pauli measurements, and classical communication amounts to deciding whether the graph of the corresponding target cluster state is a vertex-minor of the source graph \cite{arxiv:1805.05305,arxiv:1805.05306}.
-        This problem is NP-complete in general, but efficient algorithms exist for some graph classes, e.g., source graphs of bounded rank-width with targets of bounded size \cite{arxiv:1805.05305,arxiv:1805.05306,arxiv:1805.04559}.
+        A cluster state whose graph has no isolated vertices can be obtained from a source cluster state by single-qubit Clifford operations, single-qubit Pauli measurements, and classical communication if and only if its graph is a vertex-minor of the source graph \cite{arxiv:1805.05305,arxiv:1805.05306}.
+        Deciding this is NP-complete in general, but efficient algorithms exist for some graph classes, e.g., source graphs of bounded rank-width with targets of bounded size \cite{arxiv:1805.05305,arxiv:1805.05306,arxiv:1805.04559}.
         Any fault-tolerant scheme based on qubit stabilizer codes can be mapped into a cluster-state based MBQC protocol \cite{arxiv:1811.11780}.'
     - code_id: cws
       detail: 'A type of cluster-state code can be built from a cluster state by applying the CWS construction using a linear binary code, in which codewords are obtained by applying \(Z\)-type operators defined by the code to the cluster state; see, e.g., Ref. \cite{arxiv:2304.08363}. \hyperref[topic:quantum-weight-enumerator]{Pure} CWS codes can be constructed from uniform graphs \cite{arxiv:2405.06142}.'
@@ -170,7 +170,7 @@ relations:
     - code_id: surface
       detail: 'The cluster state on the Lieb lattice has qubits on the vertices and edges of a square lattice.
         It is the Higgs-limit ground state of the 2D \(\mathbb{Z}_2\) gauge theory with Ising matter, whose deconfined phase realizes the toric code \cite[Sec. 4.2]{arxiv:2211.01376}\cite[Appx. B.2]{arxiv:2310.16032}.
-        Measuring its vertex qubits in the \(X\) basis yields a toric-code state on the edge qubits \cite[Sec. 6]{arxiv:2211.01376}.
+        Measuring its vertex qubits in the \(X\) basis yields a toric-code state on the edge qubits, up to a Pauli correction fixed by the outcomes \cite[Sec. 6]{arxiv:2211.01376}.
         See also the discussion of the embedding on \cite[pg. 8]{arxiv:quant-ph/9707021}.'
     # Kitaev writes about the larger lattice but doesn't call it Lieb lattice
 
