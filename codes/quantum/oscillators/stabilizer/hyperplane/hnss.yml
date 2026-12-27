@@ -11,22 +11,25 @@ name: 'Hayden-Nezami-Salton-Sanders bosonic code'
 introduced: '\cite{arxiv:1601.02544}'
 
 description: |
-  An \([[n,1]]_{\mathbb{R}}\) analog CSS code defined using homological structures associated with an \(n-1\) simplex. Relevant to the study of spacetime replication of quantum information \cite{arxiv:1210.0913}.
+  An \([[n(n-1)/2,1]]_{\mathbb{R}}\) analog CSS code defined using homological structures associated with an \(n-1\) simplex, with one mode placed on each edge of the simplex.
+  Relevant to the study of spacetime replication of quantum information \cite{arxiv:1210.0913}.
 
   Stabilizer generators are defined by two orthogonal subspaces of \(C_1\) in the chain complex. \(C_X = \partial_2 C_2\) and \(C_P = \partial_1^T Q\) for some \(Q \subset C_0\). The standard approach would use \(Q = C_0\), which would mean the logical dimension would be the dimension of the 1st cohomology group \(H^1\). However, \(H^1\) is trivial for the \(n-1\) simplex, so one chooses \(Q \neq C_0\) such that exactly one stabilizer is removed, yielding a stabilizer code instead of a single stabilized state.
 
-protection: 'Protects against certain types of erasure errors (depending on the specific dimension). Certain constructions also protect arbitrarily sized errors on multiple-photon states.'
+protection: 'Protects against certain types of erasure errors (depending on the specific dimension). The erasure errors are modeled as arbitrarily large displacements on known subsets of modes, such as all modes on edges not adjacent to a given vertex of the simplex \cite{arxiv:1601.02544}.'
 
 features:
 
   encoders:
-    - 'Encoding depends on the specific dimension, but can generally be done using generalized conditional-rotation and Fourier-transform gates.'
+    - 'Encoding circuit of Fourier-transform and controlled-addition gates for a separate five-mode analog CSS code \cite{arxiv:1601.02544}.'
 
   decoders:
-    - 'Decoding requires a different circuit for each possible erasure error, with no general circuit decoding any possible erasure error. Every circuit relies on a generalized conditional rotation, which Ref. \cite{arxiv:1601.02544} calls the \textit{QND Gate} and which is defined as \(QND_c | x , y \rangle = |x + c y, y \rangle\).'
+    - 'For the five-mode code, each of the four correctable erasure errors has its own decoding circuit \cite{arxiv:1601.02544}.
+      Three of these circuits use controlled-addition gates \(QND_c | x , y \rangle = |x + c y, y \rangle\), which Ref. \cite{arxiv:1601.02544} calls \textit{QND gates}, and the fourth is a single balanced beam splitter.'
 
 notes:
-  - 'Proposed experimental optical procedure for realizing the simplest non-trivial code with 5 modes \cite{arxiv:1601.02544}.'
+  - 'Optical proposal for replicating quantum information across four spacetime regions using a separate five-mode analog CSS code in place of the six-mode Hayden-Nezami-Salton-Sanders code \cite{arxiv:1601.02544}.
+    This four-region configuration is the simplest one that does not reduce to previously demonstrated quantum secret-sharing schemes \cite{arxiv:1601.02544}.'
 
 relations:
   parents:
@@ -45,6 +48,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-12-16'
     - user_id: VictorVAlbert
