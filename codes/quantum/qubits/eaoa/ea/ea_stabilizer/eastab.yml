@@ -17,7 +17,8 @@ description: |
 
   The dual of an EA qubit stabilizer code is also an EA qubit stabilizer code whose logical qubits and ebits are interchanged, \(k\leftrightarrow e\) \cite{arxiv:1010.5506}.
 
-  An \([[n,k+e;e]]\) EA stabilizer code can be constructed from an ordinary \([[n,k]]\) stabilizer code with check matrix \(H=(A|B)\), where the required number of ebits is \(e = \text{rank}(AB^T+BA^T)/2\) \cite{arxiv:0804.1404}.
+  An \([[n,k+e;e]]\) EA stabilizer code can be constructed from any \(n-k\) independent, not necessarily commuting, Pauli strings forming the rows of a check matrix \(H=(A|B)\) \cite{arxiv:quant-ph/0610092,arxiv:0804.1404}.
+  The required number of ebits is \(e = \text{rank}(AB^T+BA^T)/2\) \cite{arxiv:0804.1404}.
   Alternatively, given a linear \([n,k,d]_{q^2}\) code \(C\) with parity check matrix \(H\), the Hermitian dual \(C^{\perp_H}\) stabilizes an EA-QEC with parameters \([[n,2k-n+c,d;c]]_q\), where \(c=\text{rank}(HH^\dagger)\) is the number of required ebits \cite[Thm. 27.6.1]{preset:HKSquantum}.
 
 protection: |
@@ -34,7 +35,7 @@ features:
     - 'Encoders and decoders of a minimal EA qubit stabilizer code should be realizable using hyper-entangled states \cite{arxiv:0807.4906}.'
 
 notes:
-  - 'Tables of bounds and examples of EA qubit (and EA qutrit) stabilizer codes for various \(n\) and \(k\), based on algorithms developed in Refs. \cite{arxiv:2007.01249,arxiv:2207.05647}, are maintained by M. Grassl at this \href{https://www.codetables.de/}{website}.'
+  - 'Tables of bounds and examples of EA qubit (and EA qutrit) stabilizer codes for various \(n\) and \(k\), based on algorithms developed in Ref. \cite{arxiv:2207.05647}, are maintained by M. Grassl at this \href{https://www.codetables.de/}{website}.'
   - 'See Ref. \cite{arxiv:2207.05647} for code tables and bounds on performance.'
   - 'See Ref. \cite{arxiv:quant-ph/9604024} for related notions.'
 
@@ -70,6 +71,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-11-19'
     - user_id: VictorVAlbert

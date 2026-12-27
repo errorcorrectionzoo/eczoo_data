@@ -9,7 +9,7 @@ physical: matrices
 
 
 name: 'B-code'
-introduced: '\cite{doi:10.1109/18.179343}'
+introduced: '\cite{manual:{M. Blaum, “A class of byte-correcting array codes”, IBM Research Report RJ 5652 (1987)},manual:{M. Blaum, H. Hao, R. Mattson, and J. Menon, “A coding technique for double disk failures in disk arrays”, IBM Disclosure SA889-0443}}'
 
 description: |
   Binary MDS block array code \(\mathcal{B}_2(m)\) on \((m-1)\times m\) arrays with horizontal and toroidal diagonal parity checks \cite{preset:HPArray}.
@@ -30,13 +30,16 @@ relations:
       detail: 'B-codes carry two columns of redundancy, so their column distance is at most three, making them small-distance array codes.'
   cousins:
     - code_id: reed_solomon
-      detail: 'B-codes can be interpreted as RS codes over polynomials whose symbols lie in Galois rings \cite{doi:10.1109/18.179343,doi:10.1007/978-1-4615-1525-8_7}.'
+      detail: 'For prime \(m\), B-codes can be interpreted as RS codes over the ring of binary polynomials modulo \(1+x+\cdots+x^{m-1}\) \cite[Thm. 1]{doi:10.1109/18.179343}\cite{doi:10.1007/978-1-4615-1525-8_7}.
+        This ring is the field \(GF(2^{m-1})\) if and only if \(2\) is primitive modulo \(m\), in which case B-codes are RS codes of length \(m\) over that field \cite[Sec. III]{doi:10.1109/18.179343}.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-12-16'
     - user_id: VictorVAlbert
