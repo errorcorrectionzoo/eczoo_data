@@ -12,8 +12,10 @@ introduced: '\cite{arxiv:cs/9501101,manual:{E. L. Allwein, R. E. Schapire, and Y
 
 description: |
   A length-\(n\) binary or ternary (over \(\{\pm 1,0\}\)) block code used to convey information about classes to classifiers in multiclass machine learning.
-  Rows of the code's generator matrix denote different classes, while columns correspond to classifiers.
-  The \(\pm 1\) elements can be used to distinguish between a pair of chosen classes, while a zero entry corresponds to a classifier ignoring that particular class.
+
+  Rows of the code's \textit{coding matrix} are the codewords, each denoting a different class, while columns correspond to classifiers \cite[Sec. 2.3]{arxiv:cs/9501101}.
+  The \(\pm 1\) elements of a column split the classes into two groups that the corresponding classifier is trained to distinguish \cite[Sec. 2]{doi:10.1109/TPAMI.2008.266}.
+  A zero entry corresponds to a classifier ignoring that particular class.
 
   A \textit{data-driven ECOC (DECOC)} \cite{doi:10.1016/j.patcog.2007.05.020} is an ECOC whose design takes into account features of the data that is to be classified.
   Not always decoded using the Hamming metric.
@@ -50,6 +52,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-12-16'
     - user_id: VictorVAlbert
