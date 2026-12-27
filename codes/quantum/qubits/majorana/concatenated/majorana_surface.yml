@@ -8,17 +8,23 @@ physical: qubits
 logical: qubits
 
 name: 'Majorana surface code'
-introduced: '\cite{arxiv:1504.01724,arxiv:1509.05345}'
+introduced: '\cite{arxiv:1004.3791,arxiv:1504.01724,arxiv:1509.05345}'
 
 description: |
-  Fermionic analogue of the surface code defined on a three-colorable 2D tiling whose face operators are non-overlapping even-Majorana stabilizers.
+  Fermionic analogue of the surface code defined on a three-colorable 2D tiling with a Majorana mode on each vertex, whose even-Majorana face stabilizers commute because any two faces share an even number of vertices \cite{arxiv:1504.01724,arxiv:1801.08143}.
   Open patches with four or six alternating colored boundaries encode logical tetrons or hexons.
   The uniform 4.8.8, 6.6.6, and 4.6.12 tilings yield families with tetron, hexon, or dodecon building blocks and with twist-based lattice surgery supporting minimal-overhead logical Clifford gates \cite{arxiv:1801.08143}.
 
+  The original construction is the Majorana color code of Ref. \cite[Sec. 7]{arxiv:1004.3791}, which later work lists among fermionic surface codes \cite[Sec. I]{arxiv:1801.08143}.
+  It places Majorana modes on the vertices of a trivalent graph embedded on a cylinder, each face operator being the product of the Majoranas around an even-length face, and the graph need only be locally \(3\)-colorable.
+  The code encodes one qubit whose two odd logical operators live on the opposite cylinder boundaries, while an even logical operator is supported on a string connecting the boundaries \cite{arxiv:1004.3791}.
+
 protection: |
-  Under quasiparticle-poisoning noise, single Majorana operators flip the syndromes of adjacent stabilizers and can be decoded with surface-code methods.
+  Under quasiparticle-poisoning noise, single Majorana operators flip the syndromes of adjacent stabilizers \cite[Sec. II.B]{arxiv:1801.08143}.
   If the shortest logical operator has Majorana weight \(d_m\), then the code corrects up to \(d_m/2-1\) Majorana errors; the corresponding qubit distance is naturally labeled by \(d=d_m/2\) because Pauli errors on tetron/hexon hardware involve pairs of Majoranas \cite{arxiv:1801.08143}.
   Implementations that treat one color of stabilizers as parity-fixing constraints reduce measured stabilizer weight, at the cost that parity-violating single-Majorana events become leakage unless that color is also measured \cite{arxiv:1801.08143}.
+  For the original cylindrical family with circumference \(R\) and length \(L\), the code distance scales as \(d=\Omega( \min(R,L) )\), while the minimum diameter of an even logical operator obeys \(l_{\rm even}=\Omega(L)\) \cite[Sec. 7]{arxiv:1004.3791}.
+  The code therefore interpolates between Kitaev-chain-like protection by fermion-parity superselection (\(R=O(1)\), \(L\gg 1\)) and distance-based protection when both linear dimensions are macroscopic.
 
 features:
   rate: |
@@ -27,6 +33,8 @@ features:
   general_gates:
     - 'All logical Clifford gates, including CNOT, can be implemented with zero time overhead by classically tracking them and measuring Pauli products via ordinary and twist-based lattice surgery \cite{arxiv:1801.08143}.'
     - 'Surface-code state injection of noisy magic states into logical tetrons \cite[Sec. IV.C]{arxiv:1801.08143}.'
+  decoders:
+    - 'Any bosonic surface-code decoder applies when stabilizers of one color are parity-fixed and cannot be violated. Otherwise, the decoder must match syndromes of all three colors, similar to color-code decoding \cite[Sec. II.B]{arxiv:1801.08143}.'
   fault_tolerance:
     - 'Repeated syndrome rounds make ordinary and twist-based lattice surgery fault tolerant against both data and measurement errors \cite{arxiv:1801.08143} (see also \cite{arxiv:2211.11777}).'
 
@@ -41,6 +49,8 @@ relations:
     - code_id: topological_abelian
       detail: 'The Majorana surface code Hamiltonian realizes fermionic \(\mathbb{Z}_2\) topological order, with lattice symmetries permuting its three nontrivial anyon types \cite{arxiv:1504.01724}.'
   cousins:
+    - code_id: 2d_color
+      detail: 'The original cylinder construction \cite{arxiv:1004.3791} is a fermionic analogue of a 2D color code in which one Majorana face operator doubles to matching \(X\)- and \(Z\)-type face checks, but the underlying graph need only be locally \(3\)-colorable and can support odd boundary logical operators \cite{arxiv:1004.3791}.'
     - code_id: surface
       detail: 'Majorana surface codes map non-uniquely to bosonic surface codes: replacing each tetron in a 4.8.8 code by a qubit yields the square-lattice surface code, while 6.6.6 and 4.6.12 codes map to rotated-square and Kagome-lattice surface-code realizations, respectively \cite{arxiv:1801.08143}.'
 
@@ -49,6 +59,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-12-16'
     - user_id: VictorVAlbert
