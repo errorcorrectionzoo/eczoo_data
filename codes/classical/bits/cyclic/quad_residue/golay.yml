@@ -15,11 +15,11 @@ description: |
   Up to equivalence, it is unique for its parameters \cite{doi:10.1016/0012-365X(75)90047-3}.
   The dual of the Golay code is its \([23,11,8]\) even-weight subcode \cite{preset:Feit,doi:10.1016/0012-365X(74)90085-5}.
 
-  Shortening the Golay code yields \textit{shortened Golay codes} \cite{doi:10.1109/18.57203} like the \([22,10,8]\), \([22,11,7]\), and \([22,12,6]\) codes.
+  Removing two coordinates of the \([24,12,8]\) \hyperref[code:extended_golay]{extended Golay code} by shortening, puncturing, or one of each yields the \textit{shortened Golay codes} \([22,10,8]\), \([22,12,6]\), and \([22,11,7]\), respectively \cite{doi:10.1109/18.57203}.
   The quadruply shortened Golay code is optimal \cite{arxiv:1005.4959}.
 
   To construct the Golay code, one can use the great dodecahedron to generate codewords by placing message bits on the faces and calculating the parity bits that live on the 12 vertices of the inner icosahedron.
-  Its generator matrix is \cite[Table II]{doi:10.1109/18.720549}
+  A parity-check matrix of the Golay code is
   \begin{align}
     \left(\begin{smallmatrix}
     0 & 1 & 0 & 0 & 1 & 0 & 0 & 1 & 1 & 1 & 1 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1\\
@@ -37,7 +37,7 @@ description: |
   \end{align}
 
   The automorphism group of the Golay code is the Mathieu group \(\mathcal{M}_{23}\), a sporadic simple group.
-  The automorphism group of several shortened Golay codes is \(\mathcal{M}_{22}\) \cite{doi:10.1109/18.57203}.
+  The automorphism group of the \([22,11,7]\) shortened Golay code is \(\mathcal{M}_{22}\), and that of the \([22,10,8]\) and \([22,12,6]\) codes is \(\mathcal{M}_{22}:2\) \cite{doi:10.1109/18.57203}.
 
 # One form of the generator matrix for the extended Golay code is \((I|A)\), where
 # \begin{align}
@@ -64,10 +64,6 @@ features:
 
   decoders:
     - 'The Golay code has a trellis representation and can thus be decoded using trellis decoding \cite{doi:10.1142/9789814287517_0004,doi:10.1049/el:19931456}.'
-    - 'Bounded-distance decoder requiring at most 121 real operations \cite{doi:10.1109/18.412695}.'
-
-realizations:
-  - 'Proofs of the quantum mechanical Kochen-Specker theorem \cite{arxiv:2206.04209}.'
 
 notes:
   - 'See Ref. \cite[Sec. 1.13]{preset:HKSbasics}\cite[Secs. 2.5 and 2.7]{preset:HKScyclic} for an introduction to Golay codes.'
@@ -101,6 +97,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-12-16'
     - user_id: VictorVAlbert
