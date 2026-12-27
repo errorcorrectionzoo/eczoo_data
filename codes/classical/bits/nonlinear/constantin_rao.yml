@@ -25,7 +25,8 @@ protection: |
 
 features:
   rate: |
-    CR codes for particular groups have higher rates than single-error-correcting codes for the binary symmetric channel for all lengths except \(n = 2^r - 1\), in which case CR codes reduce to Hamming codes \cite{preset:Klove81}; see Ref. \cite{arxiv:1310.7536}.
+    CR codes for particular groups have higher rates than single-error-correcting codes for the binary symmetric channel for all lengths except \(n = 2^r - 1\) \cite{preset:Klove81}.
+    For \(n = 2^r - 1\), the CR code for the group \(\mathbb{Z}_2^r\) and \(g=0\) is the Hamming code \cite{preset:Klove81}; see Ref. \cite{arxiv:1310.7536}.
     Size analysis is presented in Refs. \cite{doi:10.1016/S0019-9958(80)90082-0,doi:10.1109/18.651063}.
 
 
@@ -34,9 +35,11 @@ relations:
     - code_id: bits_into_bits
   cousins:
     - code_id: q-ary_digits_into_q-ary_digits
-      detail: 'CR codes, and their special cases the VT codes, can be converted to ternary codes with nice structure via a \textit{binary-to-ternary} map \(00\to 0\), \(11\to 0\), \(01\to 1\), and \(10\to 2\) \cite{arxiv:1310.7536}.'
+      detail: 'Even-length CR codes, including even-length VT codes, are preimages of ternary codes under the \textit{binary-to-ternary} map \(00\to 0\), \(11\to 0\), \(01\to 1\), and \(10\to 2\) applied to pairs of coordinates \cite[Thm. 4.2]{arxiv:1310.7536}.
+        The same holds for odd-length VT codes with one coordinate left as a bit \cite[Thm. 4.8]{arxiv:1310.7536}.'
     - code_id: q-ary_linear_over_zq
-      detail: 'CR codes, and their special cases the VT codes, can be converted to ternary codes with nice structure via a \textit{binary-to-ternary} map \(00\to 0\), \(11\to 0\), \(01\to 1\), and \(10\to 2\) \cite{arxiv:1310.7536}.'
+      detail: 'Even-length CR codes, including even-length VT codes, are preimages of ternary codes under the \textit{binary-to-ternary} map \(00\to 0\), \(11\to 0\), \(01\to 1\), and \(10\to 2\) applied to pairs of coordinates \cite[Thm. 4.2]{arxiv:1310.7536}.
+        The same holds for odd-length VT codes with one coordinate left as a bit \cite[Thm. 4.8]{arxiv:1310.7536}.'
 
 
 
@@ -44,6 +47,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-12-18'
     - user_id: VictorVAlbert
