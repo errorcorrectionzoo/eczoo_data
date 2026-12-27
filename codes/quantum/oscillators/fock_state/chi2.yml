@@ -15,7 +15,10 @@ description: |
   Codewords lie in Fock-state subspaces that are invariant under Hermitian combinations of the \(\chi^{(2)}\) nonlinearities \(abc^\dagger\) and \(i abc^\dagger\), where \(a\), \(b\), and \(c\) are lowering operators acting on one of the \(n\) triples of modes on which the codes are defined.
   Codewords are also \(+1\) eigenstates of stabilizer-like \textit{symmetry operators}, and photon parities are error syndromes.
 
-protection: 'Codes protect against loss, gain, and dephasing errors conditional on the knowledge of the total number of photons lost.'
+protection: |
+  The \(\chi^{(2)}\) parity-check and embedded error-correcting codes correct single-photon loss and gain errors without channel monitoring, and the parity-check code also detects dephasing errors \cite{arxiv:1709.05302}.
+  The \(\chi^{(2)}\) binomial code uses \hyperref[topic:asymptotics]{order} \(O(N)\) photons and requires channel monitoring that identifies the error order \(m\leq N\) \cite{arxiv:1709.05302}.
+  It then corrects \(m\)-photon loss or \(m\)-photon gain errors, but not mixtures of the two, and dephasing errors up to \((m-1)\)th order \cite{arxiv:1709.05302}.
 
 features:
   encoders:
@@ -37,6 +40,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

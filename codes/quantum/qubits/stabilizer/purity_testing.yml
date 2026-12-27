@@ -11,23 +11,30 @@ name: 'Purity-testing stabilizer code'
 introduced: '\cite{arxiv:quant-ph/0205128}'
 
 description: |
-  A qubit stabilizer code that is constructed from a normal rational curve and that is relevant to testing the purity of an entangled Bell state shared by two parties \cite{arxiv:quant-ph/0205128}.
-  Purity-testing stabilizer codes have been generalized to come from more general non-projective codes \cite{arxiv:2503.14003}.
+  Member of a set of qubit stabilizer codes such that a randomly chosen member detects any given nontrivial Pauli error with probability at least \(1-\epsilon\) \cite[Def. 3]{arxiv:quant-ph/0205128}.
+  Such sets are relevant to testing the purity of entangled Bell states shared by two parties \cite{arxiv:quant-ph/0205128}.
+  The original construction yields one \([[rs,rs-s]]\) code for each of the \(2^s+1\) points of a normal rational curve in \(PG(2r-1,2^s)\) \cite{arxiv:quant-ph/0205128}.
+
+  More generally, the columns of a generator matrix of any \([c,2r,d]_q\) linear code with \(q=2^s\) yield a set of \(c\) such \([[rs,rs-s]]\) codes with \(\epsilon=1-d/c\) \cite[Thm. 2]{arxiv:2503.14003}.
 
 relations:
   parents:
     - code_id: qubit_stabilizer
   cousins:
     - code_id: projective
-      detail: 'Purity-testing stabilizer codes are constructed from normal rational curves.'
+      detail: 'Each column of a generator matrix of a \([c,2r,d]_q\) linear code with \(q=2^s\), viewed as a point of \(PG(2r-1,q)\), yields one member of a set of purity-testing stabilizer codes \cite{arxiv:2503.14003}. The original construction uses the points of a normal rational curve \cite{arxiv:quant-ph/0205128}.'
     - code_id: eastab
       detail: 'Purity-testing stabilizer codes are relevant to testing the purity of an entangled Bell state shared by two parties \cite{arxiv:quant-ph/0205128}.'
+    - code_id: extended_reed_solomon
+      detail: 'Extended RS codes, whose generator-matrix columns can be taken to be the points of a normal rational curve, yield the original set of purity-testing stabilizer codes \cite[Corr. 1]{arxiv:2503.14003}.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

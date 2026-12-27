@@ -37,6 +37,9 @@ protection: |
   By linearity of quantum error correction, if a code corrects a set of errors \(\mathcal{E}\), then it also corrects \(\operatorname{span}\mathcal{E}\).
   \end{defterm}
 
+  The QEC matrix elements \(c_{ij}\) with \(i\neq j\) form a \textit{signature vector} \cite{arxiv:2410.07983}.
+  Its possible values can be explored by minimizing violations of the \term{Knill-Laflamme conditions} over a Stiefel manifold of code subspaces \cite{arxiv:2410.07983,arxiv:2504.20847}.
+
   For codewords whose basis states are chosen far enough apart (in some notion of distance) so that the off-diagonal conditions are automatically zero, the remaining diagonal conditions correspond to a system of non-linear constraints on the basis-expansion coefficients of the codewords.
   In this setting, there exist finite QECCs with \(K = \lceil N/D\rceil/(D+1)\) that protect against an error set with \(D\) basis elements \cite[Thm. 4]{arxiv:quant-ph/9908066}, a consequence of the \textit{Tverberg theorem} \cite{doi:10.1112/jlms/s1-41.1.123,doi:10.1007/978-1-4613-0039-7,arxiv:1712.06119}. For \(K = 2\) this theorem reduces to Radon's theorem \cite{doi:10.1007/BF01464231,doi:10.1007/978-1-4613-0039-7}.
 
@@ -114,7 +117,7 @@ features:
     
     The fault-tolerant capacity is the capacity for the more general case where the encoding and decoding maps are also assumed to undergo noise \cite{arxiv:2009.07161}.
 
-    Doeblin coefficients \cite{preset:Doeblin37} for quantum channels have been studied \cite{arxiv:2309.08475}.
+    Doeblin coefficients \cite{preset:Doeblin37} have been extended to quantum channels \cite{arxiv:2405.00105,arxiv:2503.22823}.
 
   decoders:
     - 'The operation \(\cal{D}\) in the definition of this code is called the decoder. However, the term \textit{decoder} can sometimes be used for the unencoder \(\cal{U}\) (i.e., the inverse of the encoder), which does not correct errors.'
