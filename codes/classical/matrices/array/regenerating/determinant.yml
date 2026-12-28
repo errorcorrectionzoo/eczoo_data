@@ -11,13 +11,13 @@ name: 'Determinant code'
 introduced: '\cite{doi:10.1109/TIT.2016.2616137}'
 
 description: |
-    Determinant codes give optimal exact repair regenerating codes for any \([n,k,d=k]\) at all the points of the storage bandwidth trade-off curve.
+    Determinant codes give exact-repair regenerating codes for any \([n,k,d=k]\) that are optimal among linear codes at all the points of the storage-bandwidth trade-off curve \cite[Thm. 1]{doi:10.1109/TIT.2016.2616137}.
     The codes are linear, and the exact regenerating property is provided based on fundamental properties of matrix determinants.
     The field size \(q\) required for this code construction is linear in \(n\).
 
 features:
   decoders:
-    - 'For exact repair, the interior points of the storage-bandwidth trade-off curve can be shown to be the convex hull of \(k\) corner points described by \((\alpha_m,\beta_m)= (\binom{k}{m},\binom{k-1}{m-1})\) for \(m\in\{1,2,\cdots,k\}\).'
+    - 'For linear exact-repair codes with \(d=k\), the optimal storage-bandwidth trade-off is the convex hull of the \(k\) points \((\alpha_m/F_m,\beta_m/F_m)\), where \((\alpha_m,\beta_m,F_m)=(\binom{k}{m},\binom{k-1}{m-1},m\binom{k+1}{m+1})\) for \(m\in\{1,2,\cdots,k\}\) and \(F_m\) is the file size \cite[Thm. 1]{doi:10.1109/TIT.2016.2616137}.'
 
 relations:
   parents:
@@ -28,6 +28,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: AdwayPatra

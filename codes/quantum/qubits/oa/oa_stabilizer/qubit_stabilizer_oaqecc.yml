@@ -19,14 +19,15 @@ description: |-
   An OAQECC in which the commutant \(\mathcal{A}'\) of the logical algebra \(\mathcal{A}\) arises as the \hyperref[topic:group-algebra]{group algebra} of a subgroup \(\mathsf{G}\) of the \(n\)-qubit \hyperref[topic:pauli]{Pauli group} \(\mathsf{P}_n\).
 
   The stabilizer \(\mathsf{S}\) is the center of \(\mathsf{G}\) modulo factors of \(i I\).
-  The quotient \(\mathsf{P}_n / \mathsf{N(S)}\), where \(\mathsf{N(S)}\) is the normalizer of \(\mathsf{S}\), is in bijective correspondence with the factors of the logical algebra \(\mathcal{A}\).
+  The factors of the logical algebra \(\mathcal{A}\) are in bijective correspondence with a chosen subset \(\mathsf{T}_0\) of representatives of the cosets \(\mathsf{P}_n / \mathsf{N(S)}\), where \(\mathsf{N(S)}\) is the normalizer of \(\mathsf{S}\) \cite{arxiv:2304.11442}.
+  The choice \(\mathsf{T}_0=\{I\}\) yields qubit stabilizer and subsystem stabilizer codes \cite[Sec. 3.3]{arxiv:2304.11442}.
 
 protection: |-
  Specialized conditions for the correctability of \(\mathcal{A}\) with respect to an error operation \(\mathcal{E}\) with operation elements \(\{E_j\}_j\) can be given in group theoretic terms.
- Indeed, \(\mathcal{A}\) is correctable for \(\mathcal{E}\) if, for all \(j,k\),
+ Indeed, when the operation elements \(E_j\) are Pauli operators in \(\mathsf{P}_n\), \(\mathcal{A}\) is correctable for \(\mathcal{E}\) if and only if, for all \(j,k\) \cite[Thm. 2]{arxiv:2304.11442},
  \begin{align}
  E_{j}^{\dagger}E_{k}&\notin(\mathsf{N(S)}-\mathsf{G})\cup\\&
- \,\,\,\,\,\,\,\,\,\,\,\,\,\cup\left(\bigcup_{\tau,\sigma:\tau\mathsf{N(S)}\neq\sigma\mathsf{N(S)}}\tau\mathsf{N(S)}\sigma\right)~.
+ \,\,\,\,\,\,\,\,\,\,\,\,\,\cup\left(\bigcup_{\tau,\sigma\in\mathsf{T}_0:\tau\neq\sigma}\tau\mathsf{N(S)}\sigma^{-1}\right)~.
  \end{align}
 
 relations:
@@ -38,6 +39,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: MichaelLiu
