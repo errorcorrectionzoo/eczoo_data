@@ -30,11 +30,12 @@ description: |
 
 
 features:
-  rate: 'Some LDPC codes achieve the Shannon capacity of the binary symmetric channel under maximum-likelihood decoding \cite{doi:10.1109/18.748992,doi:10.1109/TIT.1962.1057683,arxiv:cs/0610022}.
-    Other LDPC codes achieve capacity for smaller block lengths under belief-propagation decoding \cite{arxiv:1201.2999}.
+  rate: 'Some LDPC codes achieve the Shannon capacity of the binary symmetric channel under maximum-likelihood decoding \cite{doi:10.1109/18.748992}.
+    Any fixed maximum check-node degree leaves a finite gap to capacity \cite{doi:10.1109/TIT.1962.1057683}\cite[Sec. 5.1]{arxiv:cs/0610022}.
     Random LDPC codes achieve list-decoding capacity \cite{arxiv:1909.06430}.'
   encoders:
-    - 'Almost linear-time encoder based on transforming the parity-check matrix into upper triangular form \cite{doi:10.1109/18.910579}.'
+    - 'Encoder that brings the parity-check matrix into approximate lower triangular form with gap \(g\) using only row and column permutations, with complexity \(O(n+g^2)\) \cite{doi:10.1109/18.910579}.
+      Encoding is quadratic with a small constant for \((3,6)\)-regular codes and linear-time with high probability for suitable optimized irregular ensembles \cite[Sec. I and Thm. 1]{doi:10.1109/18.910579}.'
   decoders:
     - 'Gallager introduced a hard-decision iterative decoder that flips any digit contained in more than a fixed number of unsatisfied parity checks \cite[Ch. 4]{preset:Gallager63}.'
     - 'Gallager also introduced an iterative probabilistic decoding procedure on the computation tree; this is a precursor to modern message-passing, belief-propagation (BP), and sum-product decoding \cite[Ch. 4]{preset:Gallager63}\cite{manual:{J. Pearl, “Reverend Bayes on inference engines: A distributed hierarchical approach”, in \emph{Probabilistic and Causal Inference: The Works of Judea Pearl} (pp. 129–138) (2022)},doi:10.1016/C2009-0-27609-4,doi:10.1109/18.910572,doi:10.1109/18.910577} (see also \cite{preset:LinCostello,doi:10.1109/ISCAS.2006.1693779}).'
@@ -81,6 +82,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-12-20'
     - user_id: VictorVAlbert
