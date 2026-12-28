@@ -9,7 +9,7 @@ logical: q-ary_digits
 
 name: 'Regenerating code (RGC)'
 short_name: 'RGC'
-introduced: '\cite{arxiv:0803.0632}'
+introduced: '\cite{arxiv:cs/0702015,arxiv:0803.0632}'
 
 description: |
     An \([n,k,d,\alpha,\beta,M]_q\) Regenerating Code \(\mathcal{C}\) is an erasure-correcting code that
@@ -28,7 +28,7 @@ protection: |
     Corrects up to \(n-k\) erasures on coordinates.
     For standard erasure codes, like RS codes, total download bandwidth for recovery of a single node is \(k\alpha\) due to the MDS property.
     For regenerating codes, it is \(d\beta\) which can be significantly less.
-    It was shown by network coding arguments that \(M \le \sum_{i=0}^{k-1}\min\{\alpha,(d-i)\beta\}\).
+    It was shown by network coding arguments that \(M \le \sum_{i=0}^{k-1}\min\{\alpha,(d-i)\beta\}\) \cite[Lemma 2]{arxiv:0803.0632}.
     Depending on the relative values of \(\alpha\) and \(\beta\), a trade-off between storage per node and download bandwidth arises.
     Two extreme points of this trade-off curve are the MBR (\(\alpha = d\beta\)) and MSR (\(\alpha = (d-k+1)\beta\)) codes.
 
@@ -50,6 +50,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-28'
     - user_id: VictorVAlbert
       date: '2026-12-20'
     - user_id: VictorVAlbert
