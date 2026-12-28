@@ -10,10 +10,13 @@ logical: qudits
 name: '\(\mathbb{Z}_q^{(1)}\) subsystem code'
 introduced: '\cite{arxiv:1405.1780,arxiv:2211.03798}'
 
-description:
-  Modular-qudit subsystem code, based on the Kitaev honeycomb model \cite{arxiv:cond-mat/0506438} and its generalization \cite{arxiv:1405.1780}, that is characterized by the \(\mathbb{Z}_q^{(1)}\) anyon theory \cite{doi:10.7907/5NDZ-W890}, which is modular for odd prime \(q\) and non-modular otherwise.
+description: |
+  Modular-qudit subsystem code, based on the Kitaev honeycomb model \cite{arxiv:cond-mat/0506438} and its generalization \cite{arxiv:1405.1780}, that is characterized by the \(\mathbb{Z}_q^{(1)}\) anyon theory \cite{doi:10.7907/5NDZ-W890}, which is modular for odd \(q\) and non-modular for even \(q\) \cite[Sec. 7.3]{arxiv:2211.03798}.
   Encodes a single \(q\)-dimensional qudit when put on a torus for odd \(q\), and a \(q/2\)-dimensional qudit for even \(q\).
-  This code can be constructed using geometrically local gauge generators, but does not admit geometrically local stabilizer generators.
+
+  This code can be constructed using geometrically local gauge generators.
+  For even \(q\), its stabilizer group on a torus does not admit geometrically local generators, since it includes string operators of a transparent anyon around non-contractible loops \cite[Secs. 3.2 and 7.3]{arxiv:2211.03798}.
+  For odd \(q\), the stabilizer group on a torus admits geometrically local generators \cite[Secs. 5.1 and 7.3]{arxiv:2211.03798}.
   For \(q=2\), the code reduces to the subsystem code underlying the Kitaev honeycomb model code as well as the honeycomb Floquet code.
 
 relations:
@@ -21,19 +24,21 @@ relations:
     - code_id: qudit_subsystem_stabilizer
     - code_id: translationally_invariant_subsystem
     - code_id: topological_abelian
-      detail: 'The \(\mathbb{Z}_q^{(1)}\) subsystem code is characterized by the \(\mathbb{Z}_q^{(1)}\) anyon theory \cite{doi:10.7907/5NDZ-W890}. The anyon theory has a single generator \(a \in \mathbb Z_N\) with \(\theta(a) =e^{\frac{2\pi i}{N}a^2}\). It is modular for odd prime \(q\) and non-modular otherwise.'
+      detail: 'The \(\mathbb{Z}_q^{(1)}\) subsystem code is characterized by the \(\mathbb{Z}_q^{(1)}\) anyon theory \cite{doi:10.7907/5NDZ-W890}. The anyon theory has a single generator \(a \in \mathbb Z_q\) with \(\theta(a) =e^{\frac{2\pi i}{q}a^2}\). It is modular for odd \(q\) and non-modular for even \(q\) \cite[Sec. 7.3]{arxiv:2211.03798}.'
   cousins:
     - code_id: qudit_surface
       detail: 'The \(\mathbb{Z}_q^{(1)}\) subsystem code can be obtained from the \(\mathbb{Z}_q\) square-lattice surface code by \hyperref[topic:gauging-out]{gauging out} the anyon \(e^{-1} m\) and applying transversal Clifford gates \cite[Sec. 7.3]{arxiv:2211.03798}.
         During this process, the square lattice is effectively expanded to a honeycomb tiling \cite[Fig. 12]{arxiv:2211.03798}.'
     - code_id: double_semion
-      detail: 'The anyonic exchange statistics of \(\mathbb{Z}_4^{(1)}\) subsystem code resemble those of the double semion code, but its fusion rules realize the \(\mathbb{Z}_4\) group.'
+      detail: 'The \(\mathbb{Z}_4^{(1)}\) subsystem code and the double semion code both realize a semion and a nontrivial boson. The former has exchange statistics \(\{1,i,1,i\}\), \(\mathbb{Z}_4\) fusion rules, and a transparent boson, while the latter has exchange statistics \(\{1,i,-i,1\}\) and \(\mathbb{Z}_2\times\mathbb{Z}_2\) fusion rules \cite[Secs. 4 and 5.2]{arxiv:2211.03798}.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: nathanan

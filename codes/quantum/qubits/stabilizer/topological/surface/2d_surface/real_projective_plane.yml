@@ -17,14 +17,14 @@ description: |-
   Identifying antipodal boundary points of a \(d\times d\) \hyperref[code:rotated_surface]{rotated surface code} patch yields the \textit{rotated} projective-plane surface code, a \([[d^2,1,d]]\) code for odd \(d\) \cite[Sec. II]{arxiv:2503.18657}.
   Its \([[9,1,3]]\) member \cite[ID 5784]{preset:qiskit} is not equivalent to the \hyperref[code:shor_nine]{Shor code} \cite[ID 8802]{preset:qiskit}, another projective-plane surface code.
 
-protection: 'If \(\mathcal{C}\) is a cellulation of \(\mathbb{R}P^2\), then the bit-flip distance \(d_X\) is the shortest cycle in \(\mathcal{C}\), and the phase-flip distance \(d_Z\) is the shortest cycle in the dual cellulation \(\mathcal{C}^*\).'
+protection: 'For a cellulation \(\mathcal{C}\) of \(\mathbb{R}P^2\), the bit-flip distance \(d_X\) is the length of the shortest essential (i.e., non-contractible) cycle in \(\mathcal{C}\) \cite{arxiv:quant-ph/9810055}. The phase-flip distance \(d_Z\) is the length of the shortest essential cycle in the dual cellulation \(\mathcal{C}^*\) \cite{arxiv:quant-ph/9810055}.'
 
 features:
   rate: 'The rate is \(1/n\), where \(n\) is the number of edges of the particular cellulation.'
 
   general_gates:
     - 'Fault-tolerant Hadamard gate via constant-depth \hyperref[topic:clifford]{Clifford circuit} \cite{arxiv:2310.06917}.'
-    - 'Complete logical gate set for a stack of projective-plane surface codes \cite{arxiv:2310.06917}.'
+    - 'Complete logical \hyperref[topic:clifford]{Clifford gate} set for a stack of projective-plane surface codes \cite{arxiv:2310.06917}.'
     - 'The MSC-3 and MSC-5 magic-state cultivation protocols double-check the logical \(H_{XY}\) eigenvalue of an injected \(T\) state on self-dual SRP codes \cite[Sec. IV]{arxiv:2503.18657}. Shallow circuits convert the \([[9,1,3]]\) and \([[25,1,5]]\) rotated projective-plane surface codes into these codes and back \cite[Sec. III.B]{arxiv:2503.18657}.'
 
   fault_tolerance:
@@ -55,6 +55,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-12-04'
     - user_id: VictorVAlbert

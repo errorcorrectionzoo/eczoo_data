@@ -35,7 +35,7 @@ description: |
   The case \(n=q\), for which the evaluation points exhaust \(\mathbb{F}_q\), is constructed from \hyperref[code:extended_reed_solomon]{extended GRS codes}.
 
 protection: |
-  Galois-qudit RS codes can be adapted for insertion and deletion noise \cite{arxiv:2306.13399}.
+  Galois-qudit RS codes can be adapted to correct multiple deletion errors by reducing them to erasures \cite{arxiv:2306.13399}.
 
 features:
   magic_scaling_exponent: 'Punctured RS codes can be used for magic-state distillation with a spacetime overhead of \((\log \frac{1}{\epsilon})^{\gamma}\), with the magic-state scaling exponent \(\gamma \to 0\) with decreasing \(\epsilon\) \cite{arxiv:2411.03632}.'
@@ -70,13 +70,15 @@ relations:
     - code_id: quantum_mds
       detail: 'A Galois-qudit RS code is a quantum MDS code when \(n-k_1=k_1-k_2\).'
     - code_id: quantum_concatenated
-      detail: 'Recursive concatenations of Galois-qudit RS codes can be asymptotically good \cite{arxiv:0901.0042}.'
+      detail: 'Concatenating an inner Galois-qudit RS code over \(\mathbb{F}_{2^{2m}}\) with a different outer qubit stabilizer code for each of its \(N=2^{2m}-1\) coordinates yields an asymptotically good family of qubit stabilizer codes as \(m\to\infty\) \cite{arxiv:0901.0042}.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-12-16'
     - user_id: VictorVAlbert
