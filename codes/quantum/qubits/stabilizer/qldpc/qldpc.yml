@@ -29,7 +29,7 @@ protection: |
   Detects errors on \(d-1\) sites, corrects errors on \(\left\lfloor (d-1)/2 \right\rfloor\) sites.
   Code distance may not be a reliable marker of code performance.
 
-  Since qubit QLDPC codes of distance at least two are stabilizer QLRCs whose locality satisfies \(r \leq 2w-1\), their relative distance is bounded by \cite[Thm. 35]{arxiv:2311.08653}
+  Since qubit QLDPC codes of distance at least two are stabilizer QLRCs whose locality satisfies \(r \leq 2w-2\), their relative distance is bounded by \cite[Prop. 33, Thm. 35]{arxiv:2311.08653}
   \begin{align}
     \delta = \frac{d}{n} \leq \frac{1}{2} - \Omega\left(\frac{1}{r}\right)~.
   \end{align}
@@ -46,7 +46,7 @@ features:
     Conversely, a code with distance \(d\) embedded in \(D\) spatial dimensions requires a graph with \hyperref[topic:asymptotics]{order} \(\Omega(d)\) edges of length of \hyperref[topic:asymptotics]{order} \(\Omega(d/(n^{(D-1)/D}\log n))\) \cite{arxiv:2109.10982}.
     Random qubit QLDPC codes found by solving certain constraint satisfaction problems (CSPs) practically achieve the capacity of the erasure channel \cite{arxiv:2207.03562}.
 
-    Qubit QLDPC codes cannot attain the capacity of the erasure channel \cite{arxiv:1205.7036}, but this capacity can be attained by code families with weight \(w = O(\text{polylog}n)\) \cite{arxiv:1703.00382}.
+    Qubit QLDPC codes cannot attain the capacity of the erasure channel \cite{arxiv:1205.7036}, but random code families with weight \(w = O(\text{polylog}n)\) approach this capacity arbitrarily closely for erasure probabilities \(0.33 < p < 1/2\) \cite{arxiv:1703.00382}.
     There are bounds on their performance against erasure noise \cite{arxiv:1205.7036}.
 
   encoders:
@@ -72,8 +72,8 @@ features:
 
   decoders:
     - 'Iterative error estimation based on the MIN-SUM and SUM-PRODUCT algorithms \cite{arxiv:quant-ph/0502086}.'
-    - 'Quantum belief propagation (BP) decoder \cite{arxiv:0706.4094,arxiv:0708.1337,arxiv:0801.1241} is a quantum version of the classical BP decoder, but performance suffers due to degeneracy \cite{arxiv:2012.15297}.
-      Various post-processing algorithms have been proposed (see below and also Refs. \cite{doi:10.1109/MILCOM58377.2023.10356284,doi:10.1109/ICASSP48485.2024.10446153}).'
+    - 'Quantum belief propagation (BP) decoder \cite{arxiv:0708.1337,arxiv:0801.1241} is a quantum version of the classical BP decoder, but performance suffers due to degeneracy \cite{arxiv:2012.15297}.
+      Various post-processing algorithms and modifications of BP have been proposed (see below and also Refs. \cite{doi:10.1109/MILCOM58377.2023.10356284,doi:10.1109/ICASSP48485.2024.10446153}).'
     - 'BP-OSD decoder, scaling as \(O(n^3)\), adds a post-processing step based on ordered statistics decoding (OSD) to the belief propagation (BP) decoder \cite{arxiv:1904.02703}.'
     - 'Neural network BP decoders \cite{arxiv:1811.07835,arxiv:2212.10245} and GNN decoders \cite{arxiv:2307.01241,arxiv:2310.17758} for qubit codes.'
     - 'Partially and fully decoupled BP decoders, which use the decoupling representation, yield improvements against depolarizing noise \cite{arxiv:2305.17505}.'
@@ -83,7 +83,7 @@ features:
     - 'BP guided decimation (BPGD) decoder \cite{arxiv:2312.10950}.'
     - 'SymBreak decoder, which adaptively modifies the decoding graph to break the degeneracy of the BP decoder \cite{arxiv:2412.02885}.'
     - 'Ambiguity clustering (AC) decoder, in which measurement data is divided into clusters and decoded independently \cite{arxiv:2406.14527}.'
-    - '2D geometrically local syndrome extraction circuits with bounded depth using \hyperref[topic:asymptotics]{order} \(O(n^2)\) ancilla qubits \cite{arxiv:2109.14599}. For CSS codes, syndrome extraction can be implemented in constant depth \cite{arxiv:2109.14609}.'
+    - '2D geometrically local syndrome extraction circuits with bounded depth using \hyperref[topic:asymptotics]{order} \(O(n^2)\) ancilla qubits for CSS QLDPC codes \cite{arxiv:2109.14599}. For CSS codes, syndrome extraction can be implemented in constant depth \cite{arxiv:2109.14609}.'
     - 'Soft (i.e., analog) syndrome iterative BP for CSS-type QLDPC codes, utilizing the continuous signal obtained in the physical implementation of the stabilizer measurement (as opposed to discretizing the signal into a syndrome bit) \cite{arxiv:2205.02341}.'
     - 'The MWPM decoder for surface codes may be generalizable to QLDPC codes \cite{arxiv:2207.06428}.'
     - 'Extensions of the union-find decoder for qubit QLDPC codes \cite{arxiv:2103.08049,arxiv:2209.01180,arxiv:2407.15988}.'
@@ -91,18 +91,18 @@ features:
     - 'CAMEL ensemble BP decoder, which mitigates length-4 cycles, for CSS codes whose \(X\)- and \(Z\)-check matrices share an appended all-ones column \cite{arxiv:2401.06874}.'
     - 'Closed-branch decoder \cite{arxiv:2402.01532}.'
     - 'BP with guided decimation guessing (GDG) sliding-window decoder for CSS qubit codes \cite{arxiv:2403.18901}.'
-    - 'Performing \(d\) syndrome extraction rounds obtains an \hyperref[topic:effective-distance]{effective distance} of \(d\) for a qubit QLDPC code \cite{arxiv:1310.2984}.'
+    - 'Repeating syndrome extraction \(d\) times and decoding with the lowest-weight fault path suppresses logical errors of a qubit QLDPC code family exponentially in \(d\) below a noise threshold. This holds for local stochastic noise in which each fault affects either one data qubit or one syndrome bit \cite[Thm. 4]{arxiv:1310.2984}.'
     - 'BP plus ordered Tanner forest (BP+OTF) almost-linear time decoder \cite{arxiv:2409.01440}.'
     - 'Cluster decoder \cite{arxiv:2412.08817}.'
     - 'BP approximate degenerate OSD (BP+ADOSD) decoder \cite{arxiv:2412.21118}.'
     - 'Decision tree decoders (DTDs), one that provably finds the minimum-weight correction, and one that is heuristic \cite{arxiv:2502.16408}.'
     - 'AutDEC decoder for codes with large automorphism groups \cite{arxiv:2503.01738}.'
-    - 'Tesseract ML decoder \cite{arxiv:2503.10988}.'
+    - 'Tesseract most-likely-error decoder using \(A^*\) search \cite{arxiv:2503.10988}.'
     - 'Relay-BP decoder \cite{arxiv:2506.01779}.'
     - 'HyperBlossom \cite{arxiv:2508.04969}.'
     - 'Post-selection strategies for clustering based decoders \cite{arxiv:2510.05795}.'
     - 'Decoder switching between soft-output and higher-accuracy decoders \cite{arxiv:2510.25222}.'
-    - 'Graph augmentation and rewiring for interference (GARI) framework for circuit-level noise \cite{arxiv:2510.14060}.'
+    - 'Graph augmentation and rewiring for inference (GARI) framework for circuit-level noise \cite{arxiv:2510.14060}.'
   fault_tolerance:
     - 'Lattice surgery techniques with ancilla qubits \cite{arxiv:2110.10794,arxiv:2308.08648,arxiv:2407.18393,arxiv:2408.01339}.
       In one such technique, one first performs a logical measurement by \hyperref[topic:code-switching]{code switching} into a code whose stabilizer group includes the original stabilizers together with the logical Paulis that are to be measured.
@@ -115,7 +115,7 @@ features:
     - 'High-rate surgery, which yields parallelizable logical Pauli-product measurements \cite{arxiv:2510.08523}.'
     - |
       In parallel code-surgery magic-state injection, at least \(\min\{p\,d_{\mathrm{noi}},d\}\) faults are needed to corrupt \(p\) injected states \cite[Corr. 2]{arxiv:2505.06981}.
-      Here, \(d_{\mathrm{noi}}\) is the distance of the input qubits, and each surgery runs for at least \(d\) rounds.
+      Here, \(d_{\mathrm{noi}}\) is the input-qubit distance, each surgery runs for at least \(d\) rounds, and every ancilla \(Z\) error of weight below \(d\) commuting with the ancilla-only \(X\)-checks is stabilizer-equivalent to a code-block error of no greater weight \cite[Def. 1]{arxiv:2505.06981}.
     - 'Fault-tolerant state preparation can be done in an overhead that is constant with the number of qubits \(n\) \cite{arxiv:2602.16948}.'
     - |
       Any qubit QLDPC code admits an exact syndrome-extraction circuit of depth \(O(\max\{1,n/\sqrt{N}\})\) on a square grid of \(N\geq n\) sites, for a data placement chosen in advance \cite[Thm. 7.2]{arxiv:2609.39705}.
@@ -145,7 +145,7 @@ relations:
     - code_id: ldpc
       detail: 'Qubit QLDPC codes are quantum analogues of binary LDPC codes.'
     - code_id: commuting_projector
-      detail: 'Qubit QLDPC codes with check soundness, meaning that every weight-\(m\) stabilizer can be written as a product of \hyperref[topic:asymptotics]{order} \(O(m)\) stabilizer generators, are robust against few-body perturbations. This means that phases of matter can be defined from certain non-geometrically local QLDPC code Hamiltonians \cite{arxiv:2411.01002}.'
+      detail: 'Qubit QLDPC codes with distance at least \hyperref[topic:asymptotics]{logarithmic} in \(n\) and \textit{check soundness} with exponent \(a<2\) are robust against weak few-body perturbations, so phases of matter can be defined from certain non-geometrically local QLDPC code Hamiltonians \cite{arxiv:2411.01002}. Check soundness with exponent \(a\) means that every stabilizer of weight \(m\) below a cutoff, also at least logarithmic in \(n\), is a product of \hyperref[topic:asymptotics]{order} \(O(m^a)\) stabilizer generators, and any constant \(a\) suffices in finite spatial dimensions \cite{arxiv:2411.01002}.'
     - code_id: single_shot
       detail: 'Qubit QLDPC codes satisfying linear confinement are single shot \cite{arxiv:2009.11790}. Any code that admits a local greedy decoder also satisfies linear confinement, and so is single shot \cite{arxiv:2308.08648}.'
     - code_id: ldgm
@@ -157,7 +157,7 @@ relations:
     - code_id: asymmetric_qecc
       detail: 'There are recipes to determine transversal gates for asymmetric qubit QLDPC codes \cite{arxiv:2506.15905}.'
     - code_id: quantum_locally_recoverable
-      detail: 'Qubit QLDPC codes of distance at least two are QLRCs with locality \(r\leq 2w-1\), where \(w\) is the maximum stabilizer-generator weight \cite{arxiv:2311.08653}.'
+      detail: 'Qubit QLDPC codes of distance at least two are QLRCs with locality \(r\leq 2w-2\), where \(w\) is the maximum stabilizer-generator weight \cite[Prop. 33]{arxiv:2311.08653}.'
 
 
 # Begin Entry Meta Information
