@@ -9,7 +9,7 @@ logical: q-ary_digits
 
 name: 'Generalized RS (GRS) code'
 short_name: 'GRS'
-#introduced: '\cite{preset:MacSlo}'
+introduced: '\cite{doi:10.1109/TIT.1975.1055435}'
 
 description: |
   An \([n,k,n-k+1]_q\) MDS code that is a modification of the RS code where codeword polynomials are multiplied by additional prefactors \cite[Def. 15.3.19]{preset:HKSag}.
@@ -28,7 +28,7 @@ protection: 'The code can detect up to \(n-k\) erasures and can correct up to \(
 features:
   rate: 'Binary concatenations of RS outer codes over \(\mathbb{F}_{2^t}\) with random binary linear inner codes, drawn independently for each outer coordinate, asymptotically attain the \hyperref[topic:gv-bound]{GV bound} with high probability \cite{doi:10.1109/TIT.1983.1056765}. This holds whenever the outer rate \(R\) and inner rate \(r\) satisfy \(R\leq (1-H(1-2^{r-1}))/r\), with \(H\) the binary entropy function, which allows every overall rate \(rR\) \cite[Thm. 1]{doi:10.1109/TIT.1983.1056765}.'
   decoders:
-    - 'Key-equation decoder using the Euclidean algorithm \cite{doi:10.1016/S0019-9958(75)90090-X}\cite[Ch. 12, Sec. 9]{preset:MacSlo}.'
+    - 'Sugiyama et al. modification of the extended Euclidean algorithm, which solves the key equation \cite{doi:10.1016/S0019-9958(75)90090-X,doi:10.1017/CBO9780511606267}\cite[Ch. 12, Sec. 9]{preset:MacSlo}.'
     - 'Gorenstein-Zierler decoder for any evaluation points and multipliers, and the Berlekamp algorithm when no evaluation point is zero \cite[Sec. V]{doi:10.1109/TIT.1975.1055435}.'
     - 'Berlekamp-Massey decoder with runtime of \hyperref[topic:asymptotics]{order} \(O(n^2)\) \cite{doi:10.1109/TIT.1968.1054109,doi:10.1109/TIT.1969.1054260,preset:Berlekamp}.'
     - 'Guruswami-Sudan list decoder \cite{doi:10.1109/18.782097,doi:10.1109/SFCS.1998.743426} and modification by Koetter-Vardy for soft-decision decoding \cite{doi:10.1109/TIT.2003.819332}.'
