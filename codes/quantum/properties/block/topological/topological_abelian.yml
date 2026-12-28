@@ -10,7 +10,7 @@ name: 'Abelian topological code'
 
 description: |
   Code whose codewords realize topological order associated with an Abelian anyon theory.
-  In 2D, this is equivalent to a unitary braided fusion category which is also an Abelian group under fusion \cite{arxiv:2004.12048}.
+  In 2D, this is equivalent to a unitary modular tensor category, i.e., a unitary braided fusion category with non-degenerate braiding, whose anyons form an Abelian group under fusion \cite{arxiv:2004.12048}.
   Unless otherwise noted, the phases discussed are bosonic.
 
   \subsection{2D Abelian topological codes}
@@ -32,20 +32,22 @@ description: |
   Some become \textit{confined} while the remaining ones pick up new braiding relations.
 
   A 2D Abelian anyon theory admits a gapped boundary iff it has a Lagrangian subgroup, i.e., a maximal subgroup of bosons with trivial mutual statistics whose order squares to that of the anyon group \cite{arxiv:1008.0654,arxiv:2107.13091,arxiv:2112.11394}.
-  It is conjectured that the logical dimension of an Abelian topological code on a torus is always a square \cite{arxiv:1008.0654}.
+  On a torus, the ground-state subspace of an Abelian Chern-Simons theory with coupling matrix \(K\) has dimension \(|\det K|\), the order of its anyon group \cite{arxiv:1008.0654}.
+  This dimension is therefore a square whenever the theory admits a gapped boundary.
 
   \subsection{3D Abelian topological codes}
 
   While excitations are point-like in 2D topological codes, they can have higher dimension in 3D topological codes.
   For example, there are three types of \(\mathbb{Z}_2\) Abelian topological orders in 3D: one with bosonic charge and loop excitations (BcBl) and two with fermionic charge excitations and bosonic (FcBl) or fermionic (FcFl) loop excitations, respectively \cite{arxiv:2011.11165,arxiv:2110.14654}.
-  The first two correspond to the 3D surface code and 3D fermionic surface code, while the FcFl case is purported not to have a commuting projector Hamiltonian realization \cite{arxiv:2110.14654}.
-  There exists an invariant that distinguishes these \cite{arxiv:2110.14654}.
+  The first two correspond to the 3D surface code and 3D fermionic surface code \cite{arxiv:2110.14654}.
+  The anomalous FcFl order is argued to exist only at the boundary of a nontrivial 4D invertible phase, which admits a commuting-Hamiltonian model \cite{arxiv:2110.14654}.
+  A lattice invariant, the loop self-statistics \(\mu=\pm 1\), equals \(+1\) for FcBl and \(-1\) for FcFl, and it is well defined only when the charge is a fermion \cite{arxiv:2110.14654}.
 
 
 features:
   rate: '\(\mathbb{Z}_q\) topological order cannot exist on any fractal geometry that is embeddable in two Euclidean dimensions \cite{arxiv:2108.00018}.'
   encoders:
-    - 'Any local quantum circuit connecting ground states of topological orders with non-isomorphic Abelian groups must have depth that is at least linear in the diameter of the system \cite{arxiv:1407.2926}.'
+    - 'Any local quantum circuit connecting ground states of quantum double models with non-isomorphic finite Abelian groups must have depth at least linear in the diameter of the system \cite{arxiv:1407.2926}.'
   general_gates:
     - 'Clifford gates can be implemented by braiding defects; for qubit-based stabilizer codes realizing Abelian topological phases, see Refs. \cite{arxiv:1305.7203,arxiv:2210.09282}. Most of such designs focus on the surface code \cite{arxiv:0704.2540,arxiv:1004.1838,arxiv:1208.0928,arxiv:1508.04166,arxiv:1609.04673}, while braiding mixed-boundary punctures yields a logical Pauli \(X\) \cite{arxiv:2103.08381}.'
   fault_tolerance:
@@ -59,7 +61,7 @@ relations:
     - code_id: topological
   cousins:
     - code_id: walker_wang
-      detail: 'Any Abelian anyon theory \(A\) can be realized at one of the surfaces of a 3D Walker-Wang model whose underlying theory is an Abelian TQD containing \(A\) as a subtheory \cite{arxiv:1907.02075,arxiv:2202.05442}\cite[Appx. H]{arxiv:2211.03798}.'
+      detail: 'Any Abelian anyon theory \(A\) can be realized at one of the surfaces of a 3D Walker-Wang model defined by \(A\) \cite{arxiv:1907.02075,arxiv:2202.05442}\cite[Appx. H]{arxiv:2211.03798}. A thin slab of this model is a quasi-2D system whose anyon theory is an Abelian TQD containing \(A\) as a subtheory \cite[Appx. H]{arxiv:2211.03798}.'
     - code_id: 3d_stabilizer
       detail: 'Translation-invariant qubit 3D TQFT stabilizer models are conjectured to be equivalent, under a locality-preserving unitary, to multiple copies of the 3D surface code and/or the 3D fermionic surface code together with trivial ancillas \cite{arxiv:1908.08049}.'
         
