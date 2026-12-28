@@ -8,7 +8,7 @@ physical: q-ary_digits
 logical: q-ary_digits
 
 name: 'Narrow-sense RS code'
-introduced: '\cite{preset:Bush52,doi:10.1214/aoms/1177729387,doi:10.1137/0108018}'
+introduced: '\cite{doi:10.1214/aoms/1177729387,doi:10.1137/0108018}'
 
 description: |
   An \([q-1,k,n-k+1]_q\) RS code whose points \(\alpha_i\) are all \((i-1)\)st powers of a \hyperref[topic:finite-fields]{primitive} element \(\alpha\) of \(\mathbb{F}_q\).
@@ -24,6 +24,9 @@ description: |
 
   In an alternative convention (not used here), this code is called an RS code, and the general-root case is a generalized RS code.
 
+features:
+  encoders:
+    - 'The evaluation encoder is not systematic, and \(\mu_m=-c(\alpha^{-m})\) recovers the message from the codeword polynomial \(c(x)=\sum_{i=0}^{n-1}f_\mu(\alpha^i)x^i\) \cite[Ch. 10, Sec. 7]{preset:MacSlo}.'
 
 relations:
   parents:
@@ -33,7 +36,7 @@ relations:
       detail: 'Narrow-sense RS codes are \(q\)-ary BCH codes \cite[Remark 15.3.21]{preset:HKSag}\cite[Thms. 5.2.1 and 5.2.3]{doi:10.1017/CBO9780511807077}. Their minimal distance is equal to their designed distance \cite[pg. 81]{doi:10.1007/978-1-4757-6568-7}.'
   cousins:
     - code_id: extended_reed_solomon
-      detail: 'A narrow-sense RS code can be extended once, twice, or three times.'
+      detail: 'A narrow-sense RS code can be extended once or twice, and three times when \(q=2^m\) and \(k\in\{3,q-1\}\) \cite[Fig. 10.6]{preset:MacSlo}.'
     - code_id: mds
       detail: 'Extended and doubly extended narrow-sense RS codes are MDS \cite[Thms. 5.3.2 and 5.3.4]{doi:10.1017/CBO9780511807077}\cite[Ch. 11]{doi:10.1017/CBO9780511808968}. For prime \(q\) and \(k\neq (q+1)/2\), every \([q+1,k,q-k+2]_q\) MDS code is equivalent to a doubly extended narrow-sense RS code \cite{doi:10.4171/JEMS/316}\cite[Thm. 1.13]{arxiv:1511.03623}.'
 
@@ -42,6 +45,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-28'
     - user_id: VictorVAlbert
       date: '2026-12-26'
     - user_id: VictorVAlbert
