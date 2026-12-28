@@ -11,12 +11,15 @@ name: 'Orthogonal Spacetime Block Code (OSTBC)'
 short_name: 'OSTBC'
 introduced: '\cite{doi:10.1109/49.730453}'
 
-description: 'The codewords are \(T\times n\) matrices as defined for spacetime codes, with the additional condition that columns of the coding matrix are orthogonal or unitary. The parameter \(n\) is the number of transmit channels, and \(T\) is the number of time slots.'
+description: |
+  The codewords are \(T\times n\) matrices as defined for spacetime codes, with the additional condition that columns of the coding matrix are orthogonal or unitary. The parameter \(n\) is the number of transmit channels, and \(T\) is the number of time slots.
+
+  Most constructions use \textit{orthogonal designs}, i.e., matrices whose nonzero entries are the information symbols up to sign (and, in the complex case, their conjugates) and whose columns are orthogonal for every choice of symbols \cite[Sec. III]{doi:10.1109/18.771146}. Despite the name, orthogonal designs are unrelated to \(t\)-designs.
 
 protection: 'If the matrix \(C-C''\), where \(C\) and \(C''\) are distinct codewords, has minimum rank \(b\), the code has diversity order \(bn_R\) \cite[Sec. 28.2.1]{preset:HKSstc}, where \(n_R\) is the number of receivers. The maximum possible diversity order is \(nn_R\).'
 
 features:
-  rate: 'The greatest rate which can be achieved is \(\frac{n_0+1}{2n_0}\), where either \(n=2n_0\) or \(n=2n_0-1\) for the orthogonal case \cite{doi:10.1109/TIT.2003.817426}.'
+  rate: 'The greatest rate which can be achieved by complex orthogonal designs, whose nonzero entries are the information symbols or their conjugates up to sign, is \(\frac{n_0+1}{2n_0}\), where either \(n=2n_0\) or \(n=2n_0-1\) \cite[Thms. 4, 5, and 6]{doi:10.1109/TIT.2003.817426}. Real orthogonal designs, used with real signal constellations, achieve rate \(1\) for any \(n\) \cite[Sec. III-E]{doi:10.1109/TIT.2003.817426}\cite{doi:10.1109/49.753730}.'
 
   decoders:
     - 'Maximum-likelihood decoding can be achieved with only linear processing \cite{doi:10.1109/49.753730}.'
@@ -31,6 +34,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

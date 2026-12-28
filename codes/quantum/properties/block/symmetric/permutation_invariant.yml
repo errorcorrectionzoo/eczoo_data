@@ -7,11 +7,12 @@ code_id: permutation_invariant
 
 name: 'Permutation-invariant (PI) code'
 short_name: 'PI'
-introduced: '\cite{arxiv:quant-ph/0304153}'
+introduced: '\cite{arxiv:quant-ph/9906114,arxiv:quant-ph/0304153}'
 
 description: |
   Block quantum code such that any permutation of the subsystems leaves any codeword invariant.
-  In other words, the automorphism group of the code contains the symmetric group \(S_n\).
+  The automorphism group of such a code therefore contains the symmetric group \(S_n\).
+  The converse does not hold, since permutations can preserve a codespace without fixing every codeword \cite{arxiv:quant-ph/0304153}, as for the \hyperref[code:stab_4_2_2]{\([[4,2,2]]\) code}.
 
   There is a notion of Wigner functions for PI subspaces \cite{arxiv:2507.14866}. 
 
@@ -33,7 +34,7 @@ description: |
   Qudit Dicke states are in one-to-one correspondence with points on the \hyperref[topic:discrete-simplex]{discrete simplex} \(\Delta_{q,n}\), which houses the totally symmetric irrep of \(SU(q)\) \cite{arxiv:2509.20545}.
   The same simplex labels define constant-excitation Fock-state codes and single-spin codes on the completely symmetric \(SU(q)\) irrep.
   Applying the simplex mapping to a qudit PI code yields Fock-state and spin codes with the same distance \cite[Prop. V.2, Prop. VI.2]{arxiv:2509.20545}.
-  Wigner functions are also interconvertible between the Fock-state and single-spin spaces \cite{arxiv:2510.21476}.
+  For \(q=2\), the Jordan-Schwinger mapping interconverts Wigner functions of two-mode states with total excitation number \(2j\) and spin tomograms of the corresponding spin-\(j\) states \cite[Prop. 10]{arxiv:2510.21476}.
   For every \(q\geq 2\), a \(((4,q,2))_q\) qudit PI code has codewords supported on qudit Dicke states whose compositions have only even entries \cite{arxiv:2605.22439}.
   In such a composition, one label appears four times or two labels appear twice each.
   A single-qudit error cannot map such a composition to a different even-entry composition, so the Knill-Laflamme conditions reduce to balancing the codeword amplitudes \cite{arxiv:2605.22439}.
@@ -92,6 +93,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-11-18'
     - user_id: VictorVAlbert
