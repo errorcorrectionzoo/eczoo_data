@@ -20,7 +20,8 @@ description: |
 
   It has been generalized to higher dimensions \cite{arxiv:2112.12468} and to include gauge-like degrees of freedom on the links of the tensor network \cite{arxiv:1611.05841,arxiv:2108.11402}.
   In the lifted version, the bulk symmetry of the HaPPY code can be interpreted as arising from restricting a bulk gauge-like theory to a fixed-flux sector \cite{arxiv:2108.11402}.
-  All boundary global symmetries must be dual to bulk gauge symmetries, and vice versa \cite{arxiv:1810.05338}.
+  In AdS/CFT, splittable global symmetries of the boundary CFT are argued to be dual to long-range gauge symmetries in the bulk, and vice versa \cite{arxiv:1810.05338}.
+  The HaPPY code admits bulk global symmetries dual to boundary global symmetries, evading the no-bulk-global-symmetry argument of Ref. \cite{arxiv:1810.05338}, because restricted actions of its boundary symmetries cannot be made to preserve the code space \cite{arxiv:1902.07714,arxiv:2103.13404,arxiv:2108.11402}.
 
   The construction below is described for qubits, but the underlying five-leg perfect tensor also has modular-qudit and oscillator extensions, and a rotor version can be stacked into an approximately error-correcting \(U(1)\)-covariant holographic code \cite{arxiv:1902.07714}.
   Encoding is accomplished using a tensor network of five-qubit encoding isometries, which are six-legged \hyperref[topic:ame]{perfect tensors} (with five legs corresponding to the physical qubits and one for the encoded logical qubit).
@@ -37,7 +38,9 @@ description: |
 #In the Heisenberg picture, the code can be thought of as encoding operators in the bulk of Anti de Sitter (AdS) space (formed by logical qudits) into operators on the boundary of the corresponding Conformal Field Theory (CFT, formed by the physical qudits).
 #., with four pentagons/hexagons adjacent at each vertex (variants of the code can be created by choosing either a hexagon or pentagon at each location).
 
-protection: 'Protects against erasure errors and Pauli errors on the boundary qubits.'
+protection: |
+  Protects against erasure errors and Pauli errors on the boundary qubits.
+  Projective measurements on a boundary region of the pentagon HaPPY code teleport bulk information in the region's entanglement wedge to the unmeasured region, in an amount bounded by the entanglement between the two regions \cite[Lemma 3.1 and Sec. 4]{arxiv:2209.12903}.
 
 features:
   rate: 'The pentagon HaPPY code has an asymptotic rate \(\frac{1}{\sqrt{5}} \approx 0.447\).
@@ -49,7 +52,7 @@ features:
 
   transversal_gates:
     - 'Any transversal gate of the five-qubit code is a transversal gate of the HaPPY code since the HaPPY code is constructed from five-qubit encoding tensors, which are covariant under such gates.'
-    - 'For locality-preserving physical gates on the boundary, the set of transversally implementable logical operations in the bulk is strictly contained in the \hyperref[topic:clifford]{Clifford group} \cite{arxiv:2103.13404}.'
+    - 'For boundary gates that are transversal or locality preserving with sufficiently small spread, the logical operations implemented on a sufficiently small bulk region lie in the \hyperref[topic:clifford]{Clifford group} \cite{arxiv:2103.13404}.'
 
   decoders:
     - 'Hierarchical recovery model \cite{arxiv:1503.06237}.'
@@ -61,10 +64,7 @@ features:
       Numerical evidence indicates the threshold may be closer to \(50\%\).'
     - 'There is no threshold for the pentagon HaPPY code as a constant number of errors (four) can make bulk recovery impossible \cite{arxiv:1503.06237}.'
     - '\(16.3\%\) for boundary Pauli errors on the single-qubit HaPPY code with 3 layers using integer optimization decoder \cite{arxiv:2008.10206}.'
-    - '\(50\%\) against biased Pauli noise for single-qubit HaPPY code under tensor-network decoder \cite{arxiv:2408.06232}.'
-
-  threshold:
-    - 'A single-qubit HaPPY code has a \hyperref[topic:measurement-threshold]{measurement threshold} of one \cite{arxiv:2209.12903}.'
+    - '\(49.9\%\) against pure \(X\), pure \(Y\), or pure \(Z\) noise for single-qubit HaPPY code under tensor-network decoder \cite[Table II]{arxiv:2408.06232}.'
 
 
 notes:
@@ -78,7 +78,7 @@ relations:
       detail: 'The encoding of a HaPPY code is a holographic tensor network consisting of pentagon and hexagon \hyperref[topic:ame]{perfect tensors}.'
   cousins:
     - code_id: majorana_stab
-      detail: 'The pentagon HaPPY code Hamiltonian can be expressed in terms of mutually commuting weight-two (two-body) Majorana operators \cite{arxiv:1905.03268}.'
+      detail: 'When every bulk input is fixed to \(\bar{0}\) or \(\bar{1}\), the boundary state of the pentagon HaPPY code is a Majorana dimer state \cite{arxiv:1905.03268}. Such a state is the unique ground state of a sum of mutually commuting weight-two (two-body) Majorana operators \cite{arxiv:1905.03268}.'
     - code_id: ame
       detail: 'The encoding of a HaPPY code is a holographic tensor network consisting of pentagon and hexagon \hyperref[topic:ame]{perfect tensors}.'
 
@@ -87,6 +87,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert
