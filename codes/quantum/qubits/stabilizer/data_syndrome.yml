@@ -35,12 +35,9 @@ features:
     - 'Syndrome errors are decoded using redundant stabilizer measurements.'
     - 'Syndrome-measurement codes can outperform repeated syndrome extraction; for the Steane code, a \([15,3]\) syndrome-measurement code uses the same 15 measurements as five-fold repetition of three syndrome bits while achieving lower syndrome-decoding error \cite[Fig. 1]{arxiv:1907.01393}.'
 
-  general_gates:
-    - 'Fault-tolerant flag-based non-transversal logical gates \cite{arxiv:2510.08402}.'
-
   fault_tolerance:
     - 'Shor error correction can be recast as a QDS code whose underlying matrix \(A\) is the identity matrix \(I_m\) repeated \(\ell\) times \cite{arxiv:1907.01393}.'
-    - 'Fault-tolerant flag-based non-transversal logical gates \cite{arxiv:2510.08402}.'
+    - 'Flag gadgets that detect mid-circuit data-qubit errors make QDS syndrome extraction fault tolerant under circuit-level noise \cite[Sec. 6]{arxiv:2510.08402}.'
 
 notes:
   - 'QDS codes with \hyperref[topic:quantum-weight-enumerator]{pure distance} \(d_p\) can be used to estimate physical Pauli noise with correlations across up to \(\lfloor (d_p-1)/2 \rfloor\) combined qubits and measurement bits, provided each independent error channel acts nontrivially with probability below \(1/2\) \cite{arxiv:2107.14252}. They can also be used to estimate logical Pauli noise for any correctable physical noise \cite{arxiv:2209.09267}.'
@@ -62,10 +59,10 @@ relations:
     - code_id: quantum_convolutional
       detail: 'The QDS code framework has been extended to quantum convolutional codes \cite{arxiv:1902.07395}.'
     - code_id: single_shot
-      detail: 'QDS codes are closely related to single-shot codes because both use redundant syndrome information to suppress measurement errors in a single round of syndrome extraction \cite{arxiv:1805.09271}.'
+      detail: 'QDS codes are closely related to single-shot codes \cite{arxiv:1805.09271}. Like QDS codes, many single-shot codes use redundant syndrome information to suppress measurement errors, although any code admits single-shot error correction with non-redundant but generally high-weight checks \cite[Sec. V]{arxiv:1805.09271}.'
     - code_id: narrow_sense_q-ary_bch
       detail: 'Primitive narrow-sense BCH codes can be used as the syndrome measurement codes of a QDS code \cite{arxiv:2311.16044}.
-        This construction requires fewer measurements than a previous general construction \cite{arxiv:1409.2559}.'
+        This construction requires fewer measurements than a previous general construction \cite{doi:10.1109/ISIT.2015.7282628}.'
     - code_id: qubit_subsystem_stabilizer
       detail: 'The DS construction can be extended to subsystem qubit stabilizer codes \cite{arxiv:2302.01527}.'
     - code_id: galois_quad_residue
