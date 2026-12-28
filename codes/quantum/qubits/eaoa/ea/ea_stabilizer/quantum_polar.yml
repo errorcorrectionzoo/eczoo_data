@@ -13,10 +13,12 @@ introduced: '\cite{arxiv:1109.3195}'
 description: |
   Entanglement-assisted CSS code utilized in a quantum polar coding scheme producing entangled pairs of qubits between sender and receiver. In such a scheme, the amplitude and phase information of a quantum state is handled in complementary fashion \cite{arxiv:0803.3096} using an encoding based on classical polar codes. Variants of the initial scheme have been developed for degradable channels \cite{arxiv:1109.5346} and extended to arbitrary channels \cite{arxiv:1201.2906,arxiv:1212.2537}.
 
-  The scheme requires some a priori quantum side information in the general case, making the associated code entanglement-assisted \cite{arxiv:1109.3195}. 
-  They require assistance only to determine positions to store information which optimally protect against both bit and phase noise. Without this assistance, they are just CSS codes constructed out of polar codes.
-  The requirement of having quantum side information vanishes when the sum of the amplitude channel fidelity and the phase channel fidelity is not greater than 1. 
-  It is shown to vanish for the case of degradable noise channels \cite{arxiv:1109.5346}. 
+  The scheme requires pre-shared entanglement in the general case, making the associated code entanglement-assisted \cite{arxiv:1109.3195}.
+  Information qubits enter positions good for both the amplitude and phase channels, and halves of pre-shared ebits enter those bad for both \cite{arxiv:1109.3195}\cite[Sec. V-A]{arxiv:1212.2537}.
+  The ebits extend the otherwise non-commuting \(X\)- and \(Z\)-type stabilizers there to the receiver so that they commute \cite[Sec. V-A]{arxiv:1212.2537}.
+  Without this assistance, quantum polar codes are CSS codes constructed out of polar codes.
+  The ebit rate vanishes \hyperref[topic:asymptotics]{asymptotically} in the blocklength when the amplitude and phase channel fidelities sum to at most one \cite{arxiv:1109.3195}\cite[Thm. 9]{arxiv:1212.2537}.
+  It also vanishes for degradable channels with a classical environment \cite{arxiv:1109.5346} and for all degradable qubit-input channels \cite{arxiv:1201.2906}\cite[Thm. 8]{arxiv:1212.2537}.
   A more complicated quantum polar-coding scheme that does not require pre-shared entanglement has also been derived \cite{arxiv:1307.1136}.
 
 #  The channel transformation is the unitary operator \(V=\sum_{z\in\{0,1\}^n}|G_kz\rangle\langle z|\), where \(G_k=G^{\otimes k}\) and \(G=\left(\begin{matrix}1&1\\0&1\end{matrix}\right)\). To \(V\) and then the channels are input halves of maximally entangled qubit pairs in the Bell state \(\frac{1}{\sqrt{2}}\sum_{z\in\{0,1\}}|z,z\rangle\). Let \(B\) be the input qubits and \(A\) be the other halves of \(B\). There is also an auxiliary system, making these codes generically entanglement-assisted. There are two induced channels corresponding to measuring the amplitude and phase of \(A\). These channels are essentially classical and polarize as such.
@@ -44,7 +46,7 @@ relations:
       detail: 'Quantum polar codes are EA qubit stabilizer codes whose CSS structure comes from classical \hyperref[code:polar]{polar codes} and which require pre-shared entanglement in the general case \cite{arxiv:1109.3195}.'
   cousins:
     - code_id: qubit_css
-      detail: 'Quantum polar codes are CSS codes used in an entanglement generation scheme that generally requires entanglement assistance. They require assistance only to determine positions to store information which optimally protect against both bit and phase noise. Without this assistance, they are just CSS codes constructed out of polar codes. A variant of quantum polar codes exists that does not require entanglement assistance \cite{arxiv:1307.1136}.'
+      detail: 'Quantum polar codes are CSS codes used in an entanglement generation scheme that generally requires entanglement assistance. The assistance consists of halves of pre-shared ebits input into the positions that are bad for both the amplitude and phase channels \cite{arxiv:1109.3195}\cite[Sec. V-A]{arxiv:1212.2537}. Without this assistance, quantum polar codes are CSS codes constructed out of polar codes. A variant of quantum polar codes exists that does not require entanglement assistance \cite{arxiv:1307.1136}.'
     - code_id: polar
       detail: 'Without entanglement assistance, quantum polar codes are CSS codes constructed out of polar codes.'
     - code_id: quantum_lego
@@ -57,6 +59,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-12-16'
     - user_id: VictorVAlbert
