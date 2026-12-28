@@ -27,7 +27,7 @@ features:
 
   decoders:
     - 'Soft decision decoding involves extending the Fast Hadamard Transform decoding algorithm for the first-order RM code to Kerdock code \cite{arxiv:math/0207208}.'
-    - 'Complexity of soft decision decoding algorithm: \(4^m\) multiplications and \(m4^m\) additions \cite{arxiv:math/0207208}.'
+    - 'Complexity of soft decision decoding algorithm for the code of length \(2^m\): about \(4^{m-1}\) multiplications and \((m-1)4^{m-1}\) additions or subtractions \cite{arxiv:math/0207208}.'
 
 
 notes:
@@ -52,11 +52,11 @@ relations:
         Preparata codes are duals of Kerdock codes in that their distance distribution is equal to the \hyperref[topic:weight-enumerator]{MacWilliams transform} of the distance distribution of Kerdock codes \cite{doi:10.1109/TIT.1983.1056676}.
         However, Kerdock codes and slightly modified Preparata codes with the same weight distribution are images of a pair of mutually dual linear codes over \(\mathbb{Z}_4\) under the \term{Gray map} \cite{arxiv:math/9310227}\cite[Sec. 6.3]{preset:HKSrings}.
     - code_id: cluster_state
-      detail: 'Kerdock codes correspond to cluster states, and the corresponding Clifford-group automorphisms of this set form a particular group \cite{doi:10.1112/S0024611597000403} that is a unitary 2-design on \(U(2^n)\) \cite{arxiv:1904.07842}. As such, cluster states form complex projective 2-designs on \(\mathbb{C}P^{2^n-1}\). These are useful in matrix-vector multiplication \cite{arxiv:2105.05879}.'
+      detail: 'Kerdock codes correspond to cluster states, and the corresponding Clifford-group automorphisms of this set form a particular group \cite{doi:10.1112/S0024611597000403} that is a unitary 2-design on \(U(2^n)\) \cite{arxiv:1904.07842}. As such, these cluster states, together with the computational basis states, form \(2^n+1\) mutually unbiased bases \cite[Sec. V]{arxiv:1904.07842} that make up a complex projective 2-design on \(\mathbb{C}P^{2^n-1}\) \cite{arxiv:quant-ph/0502031}.'
     - code_id: unitary_design
-      detail: 'Kerdock codes correspond to cluster states, and the corresponding Clifford-group automorphisms of this set form a particular group \cite{doi:10.1112/S0024611597000403} that is a unitary 2-design on \(U(2^n)\) \cite{arxiv:1904.07842}. As such, cluster states form complex projective 2-designs on \(\mathbb{C}P^{2^n-1}\). These are useful in matrix-vector multiplication \cite{arxiv:2105.05879}.'
+      detail: 'Kerdock codes correspond to cluster states, and the corresponding Clifford-group automorphisms of this set form a particular group \cite{doi:10.1112/S0024611597000403} that is a unitary 2-design on \(U(2^n)\) \cite{arxiv:1904.07842}. As such, these cluster states, together with the computational basis states, form \(2^n+1\) mutually unbiased bases \cite[Sec. V]{arxiv:1904.07842} that make up a complex projective 2-design on \(\mathbb{C}P^{2^n-1}\) \cite{arxiv:quant-ph/0502031}.'
     - code_id: complex_projective
-      detail: 'Kerdock codes correspond to cluster states, and the corresponding Clifford-group automorphisms of this set form a particular group \cite{doi:10.1112/S0024611597000403} that is a unitary 2-design on \(U(2^n)\) \cite{arxiv:1904.07842}. As such, cluster states form complex projective 2-designs on \(\mathbb{C}P^{2^n-1}\). These are useful in matrix-vector multiplication \cite{arxiv:2105.05879}.'
+      detail: 'Kerdock codes correspond to cluster states, and the corresponding Clifford-group automorphisms of this set form a particular group \cite{doi:10.1112/S0024611597000403} that is a unitary 2-design on \(U(2^n)\) \cite{arxiv:1904.07842}. As such, these cluster states, together with the computational basis states, form \(2^n+1\) mutually unbiased bases \cite[Sec. V]{arxiv:1904.07842} that make up a complex projective 2-design on \(\mathbb{C}P^{2^n-1}\) \cite{arxiv:quant-ph/0502031}.'
     - code_id: univ_opt_q-ary
       detail: 'Kerdock codes are asymptotically close to the LP and universal-energy bounds \cite[Exam. 12.3.25]{preset:HKSbounds}.'
     - code_id: quaternary_reed_muller
@@ -64,7 +64,7 @@ relations:
     - code_id: zrm
       detail: 'Each Kerdock code is contained in a corresponding ZRM\((2,m)\) code \cite{arxiv:math/0207208}.'
     - code_id: real_projective
-      detail: 'The 12 sets of antipodal pairs of the 24-cell code form a sharp configuration in the projective space \(\mathbb{R}P^3\) \cite{arxiv:math/0607446}. This is a special case of a family of real projective plane codes, constructed using Kerdock codes \cite{preset:Levenshtein82} (cf. \cite{arxiv:1308.3188}).'
+      detail: 'The 12 sets of antipodal pairs of the 24-cell code form a sharp configuration in the projective space \(\mathbb{R}P^3\) \cite{arxiv:math/0607446}. This is a special case of a family of real projective plane codes, constructed using Kerdock codes \cite{preset:Levenshtein82} (cf. \cite{arxiv:1308.3188}). Kerdock sets of \(m\times m\) matrices for even \(m\) yield \(2^{m-1}+1\) real mutually unbiased bases whose union is a real projective 2-design in \(\mathbb{R}P^{2^m-1}\) \cite{arxiv:2105.05879}. Its Walsh-Hadamard structure speeds up preprocessing in a randomized algorithm for matrix-vector products with sparse outputs \cite[Sec. 3]{arxiv:2105.05879}.'
 
 
 # Morevoer, \(t\)-collision secure schemes can be designed to detect a pirated copy once \(t\) users have colluded '
@@ -85,6 +85,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-12-16'
     - user_id: VictorVAlbert
