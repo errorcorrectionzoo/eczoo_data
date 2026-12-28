@@ -23,17 +23,19 @@ description: |
   Each codeword \(w^{(i)}\) corresponds to a user \(u_i\).
   Let \(C\) be a group of users.
   A bit in position \(i\) is undetectable for the group \(C\) when the words assigned to the users in the group match at the same position \(i\).
-  The feasible set of the group \(C\), denoted \(F(C;\Gamma)\) or \(F(C)\), for some user \(u \in C\) contains all of the codewords that match the group's set of undetectable bits.
+  The feasible set \(F(C;\Gamma)\), or \(F(C)\), of the group \(C\) contains all words in \(\mathbb{F}_2^{l}\), not only codewords, that agree with the users' codewords on the group's undetectable bits.
   Finally, if every subset \(S \subset \Gamma\) of size at most \(c\) satisfies \(F(S)\cap\Gamma = S\), then \(\Gamma\) is a \(c\)\textit{-FP} code \cite{doi:10.1007/3-540-44750-4_36}.
 
-  Any \(c\)-FP code must be of length at least \(c\) \cite{doi:10.1007/3-540-44750-4_36}.
+  A \(q\)-ary \(c\)-FP code of length \(2\leq l\leq c\) has at most \(l(q-1)\) codewords \cite[Cor. 3]{doi:10.1137/S0895480101384633}.
+  The code of all weight-one words of length \(l\) attains this bound \cite[Constr. 1]{doi:10.1137/S0895480101384633}.
+  As a result, any binary \(c\)-FP code with more than \(c\) codewords has length greater than \(c\) (see also \cite[Sec. III.A]{doi:10.1109/18.705568}).
   A length-\(l\) \(q\)-ary \(c\)-FP code has at most \(tq^{\lceil l/c \rceil} + O(q^{\lceil l/c \rceil - 1})\) codewords, where \(t\) is an integer between \(1\) and \(c\), and \(t \equiv l\) modulo \(c\) \cite{doi:10.1137/S0895480101384633}.
 
 
 # Even further, the group of users cannot frame a separate user even if they know the unique codeword of the separate user.
 
 features:
-  rate: 'FP codes tend to have large minimum distance and low rate \cite{doi:10.1007/3-540-44750-4_36}. Specifically, for any positive integers \(n\) and \(c\), if \(l = 16c^{2}\log n\), then there exists a \(c\)-FP \( (l,n) \)-code which has rate \((\log n)/l\) \cite{doi:10.1007/3-540-44750-4_36}. See Ref. \cite{arxiv:1411.5782} for other bounds on FP codes.'
+  rate: 'Concatenating an inner \(c\)-FP code with an outer error-correcting code of length \(L\) and minimum distance greater than \(L(1-1/c)\) yields a \(c\)-FP code \cite[Lemma 7]{doi:10.1007/3-540-44750-4_36}. Such outer codes have low rate \cite[Sec. 2.1]{doi:10.1007/3-540-44750-4_36}. For any positive integers \(n\) and \(c\), if \(l = 16c^{2}\log n\), then there exists a \(c\)-FP \( (l,n) \)-code which has rate \((\log n)/l\) \cite{doi:10.1007/3-540-44750-4_36}. See Ref. \cite{arxiv:1411.5782} for other bounds on FP codes.'
 
 
 realizations:
@@ -51,7 +53,7 @@ relations:
         A sufficient condition for an evaluation AG code to be FP can be recast as an instance of the Riemann-Roch equation \cite[Sec. 15.8.2]{preset:HKSag}.
         AG-based constructions of binary \((2,1)\)-separating systems can beat a random-coding lower bound \cite[Thm. 15.8.13]{preset:HKSag}.
     - code_id: kerdock
-      detail: 'Kerdock codes of sufficient order are separating \cite{manual:{A. Krasnopeev and Y. L. Sagalovich, “The Kerdock codes and separating systems”, in Proc. 8th Int. Workshop on Algebraic and Combinatorial Coding Theory, Sept. 2002, pp. 165–167},doi:10.1109/TIT.2004.838106}.'
+      detail: 'Shortened binary Kerdock codes of length \(2^m-1\) are \((2,1)\)-separating if and only if \(m\geq 4\) \cite{manual:{A. Krasnopeev and Y. L. Sagalovich, “The Kerdock codes and separating systems”, in Proc. 8th Int. Workshop on Algebraic and Combinatorial Coding Theory, Sept. 2002, pp. 165–167}}\cite[Thm. 3]{doi:10.1109/TIT.2004.838106}. Unshortened Kerdock codes are not \((2,1)\)-separating because they contain the all-zero and all-one codewords \cite[Sec. I]{doi:10.1109/TIT.2004.838106}.'
 
 # - code_id: traceability
 #   detail: 'FP codes fingerprint digital data and also they help prevent copyrighted information from unauthorized use \cite{arxiv:1411.5782}.

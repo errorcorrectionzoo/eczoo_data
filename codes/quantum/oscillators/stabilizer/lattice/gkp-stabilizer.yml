@@ -18,8 +18,9 @@ description: |
   Multimode GKP code with an infinite-dimensional logical space. Can be obtained by considering an \(n\)-mode GKP code with a finite-dimensional logical space, removing stabilizers such that the logical space becomes infinite dimensional, and applying a Gaussian circuit.
 
   Simple oscillator-into-oscillator GKP codes include GKP-repetition codes and GKP two-mode-squeezing (TMS) codes \cite{arxiv:1903.12615}.
-  Arbitrary oscillator-into-oscillator GKP codes can be reduced to a standard form consisting of a direct sum of GKP TMS codes, up to symplectic transformations \cite{arxiv:2212.11970}.
-  The optimal code design problem of determining the squeezing parameters can be efficiently solved \cite{arxiv:2212.11970}.
+  For iid Gaussian displacement noise, any oscillator-into-oscillator GKP code reduces to a standard form, up to Gaussian unitaries acting separately on the data and on the ancilla modes \cite[Lemma 1 and Thm. 2]{arxiv:2212.11970}.
+  In this form, each data mode is coupled to one ancilla mode by a TMS operation, and the ancilla modes are prepared in a general multimode GKP state \cite{arxiv:2212.11970}.
+  For one data mode and one ancilla mode, the ancilla GKP lattice and TMS gain that minimize the geometric-mean output error can be found efficiently \cite{arxiv:2212.11970}.
 
 protection: |
   Oscillator-into-oscillator GKP codes to protect one or more modes against displacement noise using GKP resource states.
@@ -28,7 +29,7 @@ features:
   encoders:
     - 'Gaussian circuit applied to \(k\) modes storing logical information and \(n-k\) modes initialized in a fixed GKP state.'
   threshold:
-    - 'Thresholds against displacement noise cannot be obtained without ideal (i.e., non-normalizable) codewords \cite{arxiv:2102.05545}.'
+    - 'No threshold against iid Gaussian displacement noise for encodings whose squeezing is bounded independently of the number of modes, under maximum-likelihood error decoding and even with ideal GKP ancilla states \cite{arxiv:2102.05545}. This extends to any ancilla state and decoder, with a lower bound on the residual noise set by the noise variance and the TMS gains of the reduced encoding \cite[Thm. 3]{arxiv:2212.11970}.'
   decoders:
     - 'Syndromes can be read off using ancilla modes, yielding partial information about noise in the logical modes that can then be used in an efficient ML decoding procedure \cite{arxiv:2209.04573}.'
 
@@ -44,7 +45,7 @@ relations:
     - code_id: gkp_concatenated
       detail: 'Oscillator-into-oscillator GKP codes concatenated with qubit-into-oscillator GKP codes can outperform more conventional concatenations of qubit-into-oscillator GKP codes with qubit stabilizer codes \cite{arxiv:2209.04573}.'
     - code_id: dfour_gkp
-      detail: '\(D_4\) hyper-diamond GKP codes may be optimal for oscillator-into-oscillator GKP codes utilizing two ancilla modes \cite{arxiv:2212.11970}.'
+      detail: 'In oscillator-into-oscillator GKP codes with two data and two ancilla modes, \(D_4\) hyper-diamond GKP ancilla states yield lower output noise than products of square or hexagonal GKP states \cite[Sec. 7.2]{arxiv:2212.11970}. With one data and two ancilla modes, two-mode-squeezed products of square or hexagonal GKP states can outperform \(D_4\) ancilla states \cite[Sec. 7.3]{arxiv:2212.11970}.'
     - code_id: hexagonal_gkp
       detail: 'Hexagonal GKP codes may be optimal for oscillator-into-oscillator GKP codes utilizing one ancilla mode \cite{arxiv:2212.11970}.'
 
@@ -53,6 +54,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

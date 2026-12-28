@@ -11,7 +11,7 @@ name: 'Binomial code'
 introduced: '\cite{arxiv:1602.00008}'
 
 description: |
-  Bosonic rotation codes designed to approximately protect against errors consisting of powers of raising and lowering operators up to some maximum power. Binomial codes can be thought of as spin-coherent states embedded into an oscillator \cite{arxiv:1708.05010}.
+  Bosonic rotation codes designed to exactly correct errors consisting of powers of raising, lowering, and number operators up to some maximum power. Binomial codes can be thought of as spin-coherent states embedded into an oscillator \cite{arxiv:1708.05010}.
 
   A simple example of a binomial code is the \textit{"0-2-4"} qubit code with codewords
   \begin{align}
@@ -44,7 +44,7 @@ features:
     - 'Amplitude-mixing error-transparent gates \cite{arxiv:2412.08870}.'
 
   decoders:
-    - 'Photon loss and dephasing errors can be detected by measuring the phase-space rotation \(\exp\left(2\pi\mathrm{i} \hat{n} / (S+1)\right)\) and the check operator \((J_x/J)^2\) in the spin-coherent state language, where \(J\) is the total angular momentum and \(J_x\) is the angular momentum in the \(x\) direction \cite{arxiv:1708.05010}. This type of error correction fails for errors that are products of \hyperref[topic:ad]{photon loss/gain} and dephasing errors. However, for certain \((N,S)\) instances of the binomial code, detection of these types of errors can be done.'
+    - 'Photon loss and dephasing errors can be detected by measuring the phase-space rotation \(\exp\left(2\pi\mathrm{i} \hat{n} / (S+1)\right)\) and the check operator \((J_x/J)^2\) in the spin-coherent state language, where \(J\) is the total angular momentum and \(J_x\) is the angular momentum in the \(x\) direction \cite{arxiv:1708.05010}. This procedure does not correct products of \hyperref[topic:ad]{photon loss/gain} and dephasing errors, while for the \((N,S)=(2,1)\) code, a dedicated scheme corrects all errors in its correctable set \(\{I,\hat{a},\hat{n}\}\) \cite{arxiv:1708.05010}.'
     - 'Recovery can be done via projective measurements and unitary operations in a version of the Cafaro recovery map \cite{arxiv:1602.00008,arxiv:1708.05010}.'
     - 'Syndrome-measurement scheme that is robust to errors on the classical measurement outcomes and that converts the required projective POVM into binary measurements whose redundancy is guaranteed by a classical code \cite{arxiv:2402.04093}.'
 
