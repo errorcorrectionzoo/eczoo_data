@@ -13,10 +13,12 @@ introduced: '\cite{doi:10.1016/0021-8693(78)90220-X}'
 
 description: |
   Member of a \((q(q^2-q+1),(q+1)(q^3+1),2-2/q^2)\) family of spherical codes for any prime-power \(q\).
-  Constructed from generalized quadrangles, which in this case correspond to sets of totally isotropic points and lines in the projective space \(PG(5,q)\) \cite[Exam. 9.4.5]{preset:EricZin}.
-  There exist multiple distinct spherical codes using this construction for \(q>3\) \cite{arxiv:math/0607446,arxiv:2403.16874}.
+  Constructed from generalized quadrangles, which in this case correspond to sets of totally isotropic points and lines in the projective space \(PG(5,q)\) \cite[Sec. 9.4]{preset:EricZin}.
 
-protection: 'CGS isotropic subspace codes saturate the Levenshtein bound \cite[pg. 64]{preset:EricZin}.'
+  The construction applies to any generalized quadrangle with parameters \((q,q^2)\), and non-isomorphic quadrangles yield non-isometric codes \cite{arxiv:math/0607446}.
+  The resulting codes are unique for \(q\leq 3\) but not for \(q=2^k\) with odd \(k>1\) \cite{arxiv:math/0607446}.
+
+protection: 'CGS isotropic subspace codes saturate the Levenshtein bound and are therefore optimal \cite[pg. 64]{preset:EricZin}\cite[Table 1]{arxiv:2403.16874}.'
 
 relations:
   parents:
@@ -24,13 +26,15 @@ relations:
       detail: 'CGS isotropic subspace codes have two distinct inner products between distinct codewords and form spherical 3-designs, so they are sharp configurations \cite[Table 1]{arxiv:math/0607446}.'
   cousins:
     - code_id: projective
-      detail: 'CGS isotropic subspace codes are constructed from incidence matrices of \(PG(5,q)\) \cite[Exam. 9.4.5]{preset:EricZin}.'
+      detail: 'CGS isotropic subspace codes are the normalized projections of the standard basis onto the eigenspace of the negative eigenvalue of the point graph of the generalized quadrangle of totally isotropic points and lines of \(PG(5,q)\) \cite[Sec. 9.4]{preset:EricZin}. Their \((q+1)(q^3+1)\) codewords are thus indexed by these points, which are the distinct columns of a \([(q+1)(q^3+1),6]_q\) projective geometry code.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-12-16'
     - user_id: VictorVAlbert
