@@ -21,8 +21,8 @@ description: |
   In the loosest form of the single-shot property for qubit, modular-qudit, or Galois-qudit codes, given some data error \(e\), ideal data error syndrome \(s\), and measurement error \(m\), there exists an error-correction protocol that outputs a correction \(f\) such that the Hamming weight of the \textit{residual error} \(e-f\) is \textit{polynomial} in the weight of \(m\).
   Note that the \textit{stabilizer-reduced weight} \cite{arxiv:1805.09271} of \(e\) is often used instead of the weight of \(e\), with the justification that many decoders are designed to obtain the minimum-weight error representative.
 
-  A related property is \textit{linear confinement}, which states that low-weight errors cause low-weight syndromes.
-  A code admits \((\gamma,\alpha)\) linear confinement if the (stabilizer-reduced) weight of the syndrome is proportional to the (stabilizer-reduced) weight of the data error (for data errors of weight less than \(\gamma\)) with proportionality constant \(\alpha\).
+  A related property is \textit{linear confinement}, which states that the syndrome weight is bounded below by a constant times the error weight for sufficiently small errors.
+  A code admits \((\gamma,\alpha)\) linear confinement if the weight of the syndrome is at least \(\alpha\) times the stabilizer-reduced weight of the data error for all data errors of stabilizer-reduced weight at most \(\gamma\) \cite{arxiv:2308.08648}.
   Linear confinement is sufficient for being single shot against local stochastic noise, and more general notions of confinement are sufficient for being single shot against adversarial noise \cite{arxiv:2009.11790}.
 
   Under adversarial noise, good soundness of the measurement checks is a sufficient condition for the single-shot property \cite{arxiv:1805.09271}.
