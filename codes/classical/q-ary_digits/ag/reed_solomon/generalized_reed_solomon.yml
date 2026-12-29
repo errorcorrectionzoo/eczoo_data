@@ -19,7 +19,7 @@ description: |
     \mu\to\left( v_{1}f_{\mu}\left(\alpha_{1}\right),v_{2}f_{\mu}\left(\alpha_{2}\right),\cdots,v_{n}f_{\mu}\left(\alpha_{n}\right)\right)~.
   \end{align}
 
-  The dual of a GRS code is another GRS code \cite[pg. 304]{preset:MacSlo}.
+  The dual of a GRS code is another GRS code \cite[pg. 304]{preset:MacSlo}, namely the one on the same points with multipliers \(u_i=1/(v_i\prod_{j\neq i}(\alpha_i-\alpha_j))\) \cite[Thm. 5.1.6]{manual:{J. I. Hall, “Generalized Reed-Solomon codes”, lecture notes \href{https://users.math.msu.edu/users/halljo/classes/codenotes/GRS.pdf}{URL}}}.
 
 #  The algebraic code exploits the bijective correspondence between \( F^k \), the \( k \)-dimensional vector space over \( F \), and \( F_k[x] \), the polynomial ring over \( F \) consisting of univariate polynomials of degree at most \( k  - 1 \). Let \( (\alpha_1, \cdots, \alpha_n) \) be \( n \) distinct nonzero elements of \( F \), and let \( (v_1, \cdots, \v_n) \) be define similarly. The message \( (c_0, \cdots, c_{k-1}) \), which can be represented as the polynomial \( p(x) = c_0 + c_1 x + \cdots + c_{k-1} x^{k-1} \), is encoded as the codeword \( ( v_1 f(\alpha_1), \cdots, v_n f(\alpha_n) ) \).'
 
@@ -28,7 +28,7 @@ protection: 'The code can detect up to \(n-k\) erasures and can correct up to \(
 features:
   rate: 'Binary concatenations of RS outer codes over \(\mathbb{F}_{2^t}\) with random binary linear inner codes, drawn independently for each outer coordinate, asymptotically attain the \hyperref[topic:gv-bound]{GV bound} with high probability \cite{doi:10.1109/TIT.1983.1056765}. This holds whenever the outer rate \(R\) and inner rate \(r\) satisfy \(R\leq (1-H(1-2^{r-1}))/r\), with \(H\) the binary entropy function, which allows every overall rate \(rR\) \cite[Thm. 1]{doi:10.1109/TIT.1983.1056765}.'
   decoders:
-    - 'Sugiyama et al. modification of the extended Euclidean algorithm, which solves the key equation \cite{doi:10.1016/S0019-9958(75)90090-X,doi:10.1017/CBO9780511606267}\cite[Ch. 12, Sec. 9]{preset:MacSlo}.'
+    - 'Sugiyama et al. modification of the extended Euclidean algorithm, which solves the key equation \cite{doi:10.1016/S0019-9958(75)90090-X,doi:10.1017/CBO9780511606267}\cite[Ch. 12, Sec. 9]{preset:MacSlo}\cite[Thm. 5.2.4]{manual:{J. I. Hall, “Generalized Reed-Solomon codes”, lecture notes \href{https://users.math.msu.edu/users/halljo/classes/codenotes/GRS.pdf}{URL}}}. The resulting error locator and evaluator polynomials also determine an error at a zero evaluation point \cite[Prob. 5.2.1]{manual:{J. I. Hall, “Generalized Reed-Solomon codes”, lecture notes \href{https://users.math.msu.edu/users/halljo/classes/codenotes/GRS.pdf}{URL}}}.'
     - 'Gorenstein-Zierler decoder for any evaluation points and multipliers, and the Berlekamp algorithm when no evaluation point is zero \cite[Sec. V]{doi:10.1109/TIT.1975.1055435}.'
     - 'Berlekamp-Massey decoder with runtime of \hyperref[topic:asymptotics]{order} \(O(n^2)\) \cite{doi:10.1109/TIT.1968.1054109,doi:10.1109/TIT.1969.1054260,preset:Berlekamp}.'
     - 'Guruswami-Sudan list decoder \cite{doi:10.1109/18.782097,doi:10.1109/SFCS.1998.743426} and modification by Koetter-Vardy for soft-decision decoding \cite{doi:10.1109/TIT.2003.819332}.'
@@ -67,6 +67,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: jeffareid
+      date: '2026-12-29'
     - user_id: VictorVAlbert
       date: '2026-12-28'
     - user_id: VictorVAlbert
