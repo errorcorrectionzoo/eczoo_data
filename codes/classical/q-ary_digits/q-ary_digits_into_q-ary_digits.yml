@@ -49,13 +49,14 @@ protection: |
   The distance of the code is the index \(j\) of the first nonzero coefficient \(A_j\), while the \textit{dual distance} is the index of the first nonzero coefficient of the dual weight enumerator.
   The \textit{number} of the code is the number of nonzero \(A_j\)'s, corresponding to the number of distinct nonzero distances between codewords.
   The \textit{external distance} is the number of nonzero coefficients of the dual weight enumerator.
-  The distance, dual distance, number and external distance make up the \textit{four fundamental parameters} of a code \cite{doi:10.1016/S0019-9958(73)80007-5}\cite[Ch. 5]{preset:MacSlo}.
+  The distance, dual distance, number and external distance make up the \textit{four fundamental parameters} of a code \cite{doi:10.1016/S0019-9958(73)80007-5}\cite[Ch. 6, Sec. 2]{preset:MacSlo}.
 
   Other types of weight enumerators include the Hamming weight enumerator, Lee weight enumerator, joint weight enumerator, split weight enumerator, and biweight enumerator \cite{preset:MacSlo}.
   \end{defterm}
 
   \subsection{Bounds on code parameters}
-  Bounds on the parameters of an \((n,K,d)_q\) code include the Hamming a.k.a. sphere-packing bound, Singleton bound, Gilbert-Varshamov (GV) bound, Griesmer bound, Plotkin bound, Johnson bound, and various linear programming (LP) bounds; see \cite[Sec. 1.9]{preset:HKSbasics}.
+  Bounds on the parameters of an \((n,K,d)_q\) code include the Hamming a.k.a. sphere-packing bound, Singleton bound, Gilbert-Varshamov (GV) bound, Griesmer bound (for linear codes), Plotkin bound, and various linear programming (LP) bounds \cite[Sec. 1.9]{preset:HKSbasics}.
+  Another such bound, for binary codes, is the Johnson bound \cite{doi:10.1109/TIT.1962.1057714}\cite[Ch. 17, Thm. 13]{preset:MacSlo}.
   A code whose parameters attain the Hamming bound (Singleton bound, Griesmer bound, Johnson bound, Delsarte LP bound) is called a perfect code (an MDS code, a Griesmer code, a nearly perfect code, an \hyperref[code:univ_opt_q-ary]{LP universally optimal code}).
 
   \begin{defterm}{Gilbert-Varshamov (GV) bound}
@@ -93,7 +94,7 @@ notes:
 relations:
   parents:
     - code_id: rings_into_rings
-      detail: 'Galois fields are rings. Codes over algebraic number fields have also been studied \cite{manual:{H. W. Lenstra, “Codes from algebraic number fields”, Mathematics and computer science II, Fundamental contributions in the Netherlands since 4, 94-104 (1945)},manual:{M. A. Tsfasman, “Global fields, codes and sphere packings”, Astérisque 198, 199-200 (1992)},doi:10.1109/TIT.2002.808131}.'
+      detail: 'Galois fields are rings. Codes over finite alphabets constructed from algebraic number fields have also been studied \cite{manual:{H. W. Lenstra, “Codes from algebraic number fields”, in Mathematics and Computer Science II, Fundamental Contributions in the Netherlands since 1945, North-Holland, 95-104 (1986)},manual:{M. A. Tsfasman, “Global fields, codes and sphere packings”, Astérisque 198-200, 373-396 (1992)},doi:10.1109/TIT.2002.808131}.'
     - code_id: sum_rank_metric
       detail: 'A \(q\)-ary code of length \(n\) is a sum-rank-metric code with \(n\) blocks of size \(1\times 1\), for which the sum-rank metric reduces to the Hamming metric \cite{arxiv:1710.03109}.'
   cousins:
@@ -109,6 +110,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-12-16'
     - user_id: VictorVAlbert

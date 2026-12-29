@@ -22,11 +22,13 @@ description: |
 
   The construction on a torus is called the toric code, while the construction on a planar patch with boundaries is called the \textit{planar code} \cite{arxiv:quant-ph/9810055,arxiv:quant-ph/9811052}.
   Boundary segments come in two types, \textit{open} (a.k.a. rough or primal) and \textit{closed} (a.k.a. smooth or dual); logical operators on patches with boundary are naturally described by relative homology classes \cite{arxiv:quant-ph/9811052}.
-  In the homological formulation, a cellulation of a closed surface \(M\) encodes \(k=2-\chi(M)\) qubits, while a cellulation of a surface with boundary encodes \(k=1-\chi(M)\) qubits; cutting handles of closed surfaces yields planar patches with holes \cite{arxiv:quant-ph/0605094}.
+  In the homological formulation, a cellulation of a surface \(M\) encodes \(k=\dim H_1(M,V;\mathbb{Z}_2)\) qubits, where \(V\) is the part of the boundary of one type \cite{arxiv:quant-ph/9811052}.
+  For connected \(M\), this is \(k=2-\chi(M)\) without boundary and \(k=1-\chi(M)\) when all boundaries have one type \cite{arxiv:quant-ph/0605094}.
+  Cutting handles of closed surfaces yields planar patches with holes \cite{arxiv:quant-ph/0605094}.
   A \textit{mixed boundary} consists of an interleaving of the two boundary types \cite{arxiv:1606.07116}.
 
 protection: |
-  The original planar code on a square-lattice patch with different boundary conditions on the vertical and horizontal edges is a \([[L^2+(L-1)^2,1,L]]\) CSS code \cite{arxiv:quant-ph/9810055}.
+  The original planar code on a square-lattice patch with different boundary conditions on the vertical and horizontal edges is a \([[L^2+(L-1)^2,1,L]]\) CSS code \cite{arxiv:quant-ph/9811052,arxiv:quant-ph/0110143}.
   On a closed orientable surface of genus \(g\), the codespace has dimension \(2^{2g}\), i.e., the code encodes \(k=2g\) logical qubits; such higher-genus surfaces have been investigated \cite{arxiv:quant-ph/9811052,arxiv:2307.04418}.
   Planar patches with holes or mixed boundaries can encode multiple logical qubits, and mixed-boundary layouts can reduce planar overhead by about a factor of three compared with punctured square-lattice constructions \cite{arxiv:1606.07116}.
   The surface code has also been shown to be resilient to burst errors \cite{arxiv:2406.18897}.
@@ -54,12 +56,12 @@ features:
     Both the planar and toric codes saturate the \hyperref[topic:bpt-bound]{BPT bound}, which states that \(k d^2 = O(L^2)\) for codes on a 2D lattice of length \(O(L)\).
 
   encoders:
-    - 'A depth-\(L^2\) circuit that grows the code out of a small patch on an \(L\times L\) square lattice using CNOT gates (i.e., "local moves") \cite{arxiv:quant-ph/0110143,arxiv:0712.0348}.'
+    - 'A circuit of \(O(L^2)\) CNOT gates that grows the code out of a small patch on an \(L\times L\) square lattice using local moves, each adding a plaquette or a site \cite{arxiv:quant-ph/0110143}.'
     - 'Teleportation-based state injection into the planar code \cite{arxiv:1202.1016}.'
     - 'Adaptively initialized teleportation, in which one \(X\)-type stabilizer generator is left unmeasured during initialization so that the logical \(Z\) operator of the patch is temporarily three-body \cite[Sec. III.B]{arxiv:2605.21867}. This allows a logical \(ZZ\) measurement against the low-weight logical operators of another code.'
-    - 'Graph-state based adaptive circuit \cite{arxiv:quant-ph/0703143,arxiv:1105.2111}.'
-    - 'For an \(L\times L\) lattice, deterministic state preparation can be done with a geometrically local unitary \(O(L)\)-depth circuit \cite{arxiv:2002.00362,arxiv:2110.02020} or an \(O(\log{L})\)-depth unitary circuit with non-local two-qubit gates \cite{arxiv:0712.0348,arxiv:0806.4583,arxiv:1207.0253} (matching lower bounds \cite{arxiv:quant-ph/0603121,arxiv:quant-ph/0603114,arxiv:1810.03912}). The geometric entanglement measure of a ground state of the surface code scales as \hyperref[topic:asymptotics]{order} \(\Omega(L^2)\) \cite{arxiv:2405.07970}.'
-    - 'Stabilizer measurement-based circuit of linear depth \cite{arxiv:quant-ph/0110143,arxiv:1404.2495}.'
+    - 'Graph-state based adaptive circuit \cite{arxiv:quant-ph/0703143}. Measuring \(X\) on the ancilla qubits of a 2D graph state, prepared with four layers of CZ gates between ancilla and data qubits, yields a surface-code state \cite{arxiv:1207.0253}.'
+    - 'For an \(L\times L\) lattice, deterministic state preparation can be done with a geometrically local unitary \(O(L)\)-depth circuit \cite{arxiv:2002.00362,arxiv:2110.02020} or an \(O(\log{L})\)-depth unitary circuit with non-local two-qubit gates \cite{arxiv:0712.0348,arxiv:0806.4583} (matching lower bounds \cite{arxiv:quant-ph/0603121,arxiv:1810.03912}). The geometric entanglement measure of a ground state of the surface code scales as \hyperref[topic:asymptotics]{order} \(\Omega(L^2)\) \cite{arxiv:2405.07970}.'
+    - 'Stabilizer measurement-based circuit of linear depth \cite{arxiv:quant-ph/0110143}. With noiseless preparation and measurements, an unknown qubit state is encoded by preparing the other qubits in \(|0\rangle\) or \(|+\rangle\), measuring the stabilizers once, and applying Pauli corrections \cite{arxiv:1404.2495}.'
     - 'Any geometrically local unitary circuit on a lattice \(\Lambda\) that prepares a state whose energy density with respect to the surface code Hamiltonian is \(\epsilon\) must have depth of \hyperref[topic:asymptotics]{order} \(\Omega( \min(\sqrt{|\Lambda|}, 1/\epsilon^{\frac{1-\alpha}{2}}) )\) for any \(\alpha>0\) \cite{arxiv:2210.06796}.'
     - 'Single-shot state preparation \cite{arxiv:1904.01502}, with MWPM decoding for such schemes \cite{arxiv:2209.09774}.'
     - 'Various techniques to generate lattices useful for particular architectures \cite{arxiv:2111.13729} or removing lattice defects \cite{arxiv:2211.08468,arxiv:2405.06941} exist.'
@@ -68,30 +70,32 @@ features:
   transversal_gates:
     - 'Folded surface codes, which are local-Clifford equivalent to triangular color codes with three differently colored boundaries, admit transversal \hyperref[topic:clifford]{Clifford gates} \cite{arxiv:1503.02065,arxiv:1603.02286}.'
     - |
-      Fold-transversal initialization of the \(|Y\rangle\) logical state \cite{arxiv:1603.02286,arxiv:2302.07395,arxiv:2302.12292,arxiv:2502.00957}.
+      Fold-transversal initialization of the \(|Y\rangle\) logical state \cite{arxiv:1603.02286,arxiv:2302.07395,arxiv:2502.00957}.
 
 
   general_gates:
     - |
       \hyperref[topic:clifford]{Clifford gates} can be implemented via lattice surgery
-      \cite{arxiv:1111.4022,arxiv:1709.02318,arxiv:1808.02892,arxiv:2109.02746}. Gauging logical operators directly generalizes lattice surgery and recovers conventional surface-code lattice surgery for suitable graph choices \cite{arxiv:2410.02213}.
+      \cite{arxiv:1111.4022,arxiv:1709.02318,arxiv:1808.02892,arxiv:2109.02746}. \hyperref[topic:gauging]{Gauging} logical operators directly generalizes lattice surgery and recovers conventional surface-code lattice surgery for suitable graph choices \cite[Fig. 1(b)]{arxiv:2410.02213}.
     - |
       Logical Hadamard gate \cite{arxiv:1202.2639}.
     - |
       Non-Clifford gates can be implemented using magic-state distillation
-      \cite{arxiv:1905.06903}, Dehn twists \cite{arxiv:1703.00590,arxiv:1806.06078}, or
+      \cite{arxiv:1905.06903} or
       just-in-time decoding \cite{arxiv:1903.11634,arxiv:2412.12529,arxiv:2503.15751}.
+    - |
+      Logical CNOT gates between the two qubits of a handle via Dehn twists \cite{arxiv:1703.00590,arxiv:1806.06078}.
     - |
       Non-stabilizer surface-code states can be prepared by augmenting the code with a quantum double model \cite{arxiv:1811.06738,arxiv:2505.18265}.
     - |
-      ZX calculus \cite{doi:10.1007/978-3-540-70583-3_25,arxiv:0906.4725} can be used to reduce the complexity of surface-code lattice surgery diagrams \cite{arxiv:1704.08670} and
-      to reduce \(T\)-gate counts in magic-state distillation protocols \cite{arxiv:1812.01238,arxiv:1905.08916}.
+      ZX calculus \cite{doi:10.1007/978-3-540-70583-3_25,arxiv:0906.4725} can be used to reduce the complexity of surface-code lattice surgery diagrams \cite{arxiv:1704.08670}.
+      Lattice-surgery diagrams of magic-state factories can be translated into ZX graphs that are easier to verify \cite{arxiv:1812.01238}, and ZX rewrite rules verify delayed-choice CZ and AutoCCZ constructions \cite{arxiv:1905.08916}.
     - |
       Transversal injection method to prepare non-stabilizer states \cite{arxiv:2211.10046}.
     - 'Logical CZ gate from physical CZ gates \cite{arxiv:1508.03468,arxiv:1610.03485,arxiv:2208.07367}, related to the fact that the code admits a cup product structure \cite{arxiv:2410.16250}.'
   # Last sentence in ZX part valid for more general codes; possibly upgrade
     - |
-      Certain gates can be performed adiabatically \cite{arxiv:1406.2690,arxiv:1411.4248,arxiv:1708.02360}, yielding an instance of holonomic quantum computation \cite{arxiv:quant-ph/9904011}.
+      Certain gates can be performed adiabatically \cite{arxiv:1406.2690,arxiv:1411.4248}, yielding an instance of holonomic quantum computation \cite{arxiv:quant-ph/9904011}.
       Fault-tolerant gates should be interpretable as monodromies under a particular notion of parallel transport \cite{arxiv:1309.7062}.
     - |
       A combination of fold-transversal gates, Dehn twists and single-shot logical Pauli measurements generates the logical \hyperref[topic:clifford]{Clifford group} \cite{arxiv:2411.18287}.
@@ -99,14 +103,15 @@ features:
       Magic-state cultivation that avoids grafting \cite{arxiv:2502.01743,arxiv:2503.18657}.
 
   fault_tolerance:
-    - 'Transversal (\hyperref[topic:clifford]{non-Clifford}) \(CCZ\) gate by bringing 2D surface codes together and using just-in-time decoding \cite{arxiv:1903.11634,arxiv:2412.12529}. Gate can be simulated by taking 2D slices out of 3D surface codes \cite{arxiv:2012.08536}.'
+    - 'Fault-tolerant (\hyperref[topic:clifford]{non-Clifford}) \(CCZ\) gate, with depth linear in the code distance, by moving three 2D surface codes through each other while applying physical \(CCZ\) gates and using just-in-time decoding \cite{arxiv:1903.11634,arxiv:2412.12529}. Gate can be simulated by taking 2D slices out of 3D surface codes \cite{arxiv:2012.08536}.'
     - 'Flag fault-tolerant syndrome extraction \cite{arxiv:1708.02246}.'
     - 'Homomorphic measurement protocols for arbitrary surface codes \cite{arxiv:2211.03625}.'
     - 'Non-geometrically local connectivity can reduce overhead cost \cite{arxiv:2211.15465}.'
     - 'Magic-state distillation protocols \cite{arxiv:1208.0928,arxiv:1209.0510,arxiv:2212.00813,arxiv:2403.03991,arxiv:2605.21867}.'
     - 'Magic-state cultivation \cite{arxiv:2409.17595}.'
     - 'Framework of fault tolerance utilizing ZX calculus \cite{doi:10.1007/978-3-540-70583-3_25,arxiv:0906.4725} that is applicable to MBQC, FBQC, and conventional computation versions of the surface code \cite{arxiv:2303.08829}.'
-    - 'Syndrome extraction circuits consisting of CNOT gates and ancillary measurements \cite{arxiv:1208.0928}. Measurement schedules can be optimized using spacetime circuit codes to yield what is known as the \textit{3CX surface code} \cite{arxiv:2302.02192}. Schedules can also be optimized via ZX calculus \cite{doi:10.1007/978-3-540-70583-3_25,arxiv:0906.4725}. Inspired by the honeycomb Floquet code, various weight-two measurement schemes have been designed \cite{arxiv:2007.00307,arxiv:2206.12780,arxiv:2310.12981}, with the scheme in Ref. \cite{arxiv:2206.12780} being a special case of DWR.'
+    - 'Syndrome extraction circuits consisting of CNOT gates and ancillary measurements \cite{arxiv:1208.0928}. Measurement schedules can be optimized using spacetime circuit codes to yield what is known as the \textit{3CX surface code} \cite{arxiv:2302.02192}. Schedules can also be optimized via ZX calculus \cite{doi:10.1007/978-3-540-70583-3_25,arxiv:0906.4725}. Syndrome extraction can be compiled into single-qubit and weight-two Pauli measurements \cite{arxiv:2007.00307,arxiv:2206.12780,arxiv:2310.12981}, with the scheme in Ref. \cite{arxiv:2206.12780} being a special case of dynamical weight reduction \cite{arxiv:2410.12527}.'
+    - 'Syndrome extraction circuits whose single- and two-qubit gates are nonadiabatic holonomic gates mediated by auxiliary qubits \cite{arxiv:1708.02360}.'
     - |
       Below the \(0.57\%\) circuit-level threshold, the logical \(X\) error rate per cycle of a distance-\(d\) code follows the empirical fit \(0.03\,(p/p_{\text{th}})^{(d+1)/2}\) for odd \(d\) \cite[Eq. (11)]{arxiv:1208.0928}.
       With gate fidelities above \(99.9\%\), a logical qubit needs \(10^3\) to \(10^4\) physical qubits to reach a \(10^{-14}\) logical error rate \cite{arxiv:1208.0928}.
@@ -116,14 +121,15 @@ features:
   decoders:
     - 'Using data from multiple syndrome measurements prior to decoding allows for correcting syndrome measurement errors.
       The surface code requires \hyperref[topic:asymptotics]{order} \(O(d)\) extraction rounds in order to gain a reliable estimate, except for transversal Clifford circuits with correlated decoding \cite{arxiv:2406.17653}.
-      Syndrome measurements are \hyperref[topic:effective-distance]{distance-preserving} because syndrome extraction circuits can be designed to avoid \hyperref[topic:effective-distance]{hook errors} \cite{arxiv:quant-ph/0110143}.'
-    - 'Syndrome extraction circuits consist of CNOT gates and ancillary measurements since this is a stabilizer code \cite{arxiv:1208.0928}. Measurement schedules can be optimized using spacetime circuit codes to yield what is known as the \textit{3CX surface code} \cite{arxiv:2302.02192}. Schedules can also be optimized via ZX calculus \cite{doi:10.1007/978-3-540-70583-3_25,arxiv:0906.4725}. Inspired by the honeycomb Floquet code, various weight-two measurement schemes have been designed \cite{arxiv:2007.00307,arxiv:2206.12780,arxiv:2310.12981}, with the scheme in Ref. \cite{arxiv:2206.12780} being a special case of DWR.'
+      Syndrome measurements are \hyperref[topic:effective-distance]{distance-preserving} because syndrome extraction circuits can be designed such that \hyperref[topic:effective-distance]{hook errors} act on pairs of perpendicular, rather than collinear, lattice links \cite{arxiv:quant-ph/0110143}.'
     - 'Fault-tolerant syndrome extraction circuits using three-qubit gates \cite{arxiv:2506.09029,arxiv:2506.09028}.'
     - 'Expanding diamonds decoder correcting errors of some maximum fractal dimension \cite{manual:{A. Landahl, private communication, 2023}}.
       The sub-threshold failure probability scales as \((p/p_{\text{th}})^{d^\beta}\), where \(p_{\text{th}}\) is the threshold and \(\beta = \log_3 2\).'
     - 'Minimum weight perfect-matching (MWPM) \cite{arxiv:quant-ph/0110143,arxiv:1110.5133,arxiv:1202.5602,arxiv:1307.1740} (based on work by Edmonds on finding a matching in a graph \cite{doi:10.4153/CJM-1965-045-4,doi:10.6028/jres.069B.013}), which takes time up to polynomial in \(n\) for the surface code.
       For the case of the surface code, minimum-weight decoding reduces to MWPM \cite{arxiv:quant-ph/0110143,doi:10.4153/CJM-1965-045-4,doi:10.1088/0305-4470/15/2/033}. MWPM solves the MPE decoding problem exactly for independent \(X\) and \(Z\) noise. Minimum-weight decoding is \(NP\)-hard for more general Pauli noise and for transversal-CNOT decoding with Pauli-\(Z\) and measurement bit-flip errors \cite{arxiv:2309.10331,arxiv:2603.22064}. PyMatching is a Python software library for implementing MWPM \cite{arxiv:2105.13082}.'
-    - 'The Bravyi-Suchara-Vargo (BSV) tensor network decoder \cite{arxiv:1405.4883} exactly solves the ML decoding problem under independent \(X,Z\) noise for the surface code and has complexity of \hyperref[topic:asymptotics]{order} \(O(n^2)\); the decoder provides an efficient tensor-network contraction for the partition function resulting from the statistical mechanical mapping, which is known to be solvable for an Ising model on a planar graph \cite{doi:10.1103/PhysRev.88.1332}.
+    - 'The Bravyi-Suchara-Vargo (BSV) matchgate decoder \cite{arxiv:1405.4883} exactly solves the ML decoding problem under independent \(X,Z\) noise for the surface code with complexity of \hyperref[topic:asymptotics]{order} \(O(n^2)\).
+      It computes the partition function resulting from the statistical mechanical mapping, which is known to be solvable for an Ising model on a planar graph \cite{doi:10.1103/PhysRev.88.1332}.'
+    - 'BSV tensor-network decoder, which approximates ML decoding under any i.i.d. Pauli noise using matrix product states of bond dimension \(\chi\), with complexity of \hyperref[topic:asymptotics]{order} \(O(n\chi^3)\) \cite{arxiv:1405.4883}.
       ML decoding \cite{arxiv:quant-ph/0110143} is \(\#P\)-hard in general for the surface code \cite{arxiv:2309.10331}.'
     - 'Union-find decoder \cite{arxiv:1709.06218} uses the \textit{union-find data structure} \cite{doi:10.1145/364099.364331,doi:10.1137/0202024,doi:10.1145/62.2160}, solving the MPE decoding problem exactly for low-weight errors under depolarizing noise. A subsequent modification utilizes the continuous signal obtained in the physical implementation of the stabilizer measurement (as opposed to discretizing the signal into a syndrome bit) \cite{arxiv:2107.13589}. Belief union find is a combination of belief-propagation and union-find \cite{arxiv:2203.04948}.
       Strictly local (as opposed to partially local) union find \cite{arxiv:2305.18534} has a worst-case runtime of \hyperref[topic:asymptotics]{order} \(O(d^3)\) in the distance \(d\).'
@@ -133,16 +139,17 @@ features:
     - 'Linear-time decoder for general noise, including coherent noise and correlated noise \cite{arxiv:1801.01879}.'
     - 'Markov-chain Monte Carlo \cite{arxiv:1202.4316,arxiv:1302.2669}.'
     - 'Cellular automaton decoders \cite{doi:10.7907/AHMQ-EG82,arxiv:1406.2338,arxiv:1511.05579}; see also \cite{arxiv:1512.04528}.'
-    - 'Neural network \cite{arxiv:1610.04238,arxiv:1802.06441,arxiv:2208.01178,arxiv:2208.05758,arxiv:2307.03280,arxiv:2501.14525,arxiv:2506.16113}, reinforcement learning \cite{arxiv:1810.07207,arxiv:1811.12338,arxiv:2212.11890,arxiv:2101.07285}, and transformer-based \cite{arxiv:2311.16082,arxiv:2506.02734} decoders like the AlphaQubit series \cite{arxiv:2310.05900,arxiv:2512.07737}.'
+    - 'Neural network \cite{arxiv:1610.04238,arxiv:1802.06441,arxiv:2101.07285,arxiv:2208.01178,arxiv:2208.05758,arxiv:2307.03280,arxiv:2501.14525,arxiv:2506.16113}, self-attention U-Net \cite{arxiv:2506.02734}, reinforcement learning \cite{arxiv:1810.07207,arxiv:1811.12338,arxiv:2212.11890}, and transformer-based \cite{arxiv:2311.16082} decoders like the AlphaQubit series \cite{arxiv:2310.05900,arxiv:2512.07737}.'
     - 'Lightweight low-latency look-up table (LILLIPUT) decoder for small surface codes \cite{arxiv:2108.06569}.'
     - 'Decoders can be augmented with a pre-decoder \cite{arxiv:2001.11427,arxiv:2208.04660}, which can allow for some processing to be done inside the cryogenic environment of the quantum system \cite{arxiv:2208.08547}.'
-    - 'Sliding-window \cite{arxiv:2209.09219,arxiv:2209.08552}, parallel-window \cite{arxiv:2209.09219}, and predictive-window \cite{arxiv:2412.05115} parallelizable decoders, designed to overcome the backlog problem, can be combined with many inner decoders, such as MWPM or union-find.'
+    - 'Sliding-window \cite{arxiv:2209.09219,arxiv:2209.08552}, parallel-window \cite{arxiv:2209.08552,arxiv:2209.09219}, and predictive-window \cite{arxiv:2412.05115} parallelizable decoders, designed to overcome the backlog problem, can be combined with many inner decoders, such as MWPM or union-find.'
     - 'Modifications of BP:
       generalized belief propagation (GBP) \cite{arxiv:2212.03214}, based on a classical version \cite{preset:Yedidia00};
-      AMBP4, a quaternary version \cite{arxiv:2202.06612} of the MBP decoder \cite{arxiv:2104.13659} of complexity \(O(n\log\log n)\);
+      AMBP4, the adaptive version of the quaternary MBP decoder \cite[Alg. 2]{arxiv:2104.13659} (see also \cite{arxiv:2202.06612}) of complexity \(O(n\log\log n)\);
       blockBP, a combination of BP and tensor-network decoders \cite{arxiv:2402.04834}; machine-learning inspired modifications \cite{arxiv:2407.11523}.
       See Ref. \cite{doi:10.1109/MBITS.2023.3285848} for a review of BP decoders.
-      The min-sum decoder, a simple variant of BP, cannot be used to attain the benefits of codes with distance greater than 9 \cite{arxiv:2406.14968}.'
+      The min-sum decoder, a simple variant of BP, has a decoding radius of one on the toric code \cite{arxiv:2406.14968}.
+      On toric codes of distance \(d \geq 9\), it fails on some weight-four errors that are the unique lowest-weight errors with their syndrome \cite{arxiv:2406.14968}.'
     - 'A color-code decoder can be used for the surface code \cite{arxiv:2306.16476}.'
     - 'Progressive-Proximity Bit-Flipping (PPBF) decoder \cite{arxiv:2402.15924}.'
     - 'Collision clustering decoder \cite{arxiv:2309.05558}.'
@@ -155,8 +162,8 @@ features:
     - 'Circuit-level noise: \(1.8\%\) under correlated CNOT-gate errors and single-qubit depolarizing noise \cite{arxiv:0905.0531} with optimal decoder \cite{arxiv:1609.06373}, and
       \(0.35\%\) under independent \(X,Z\) noise with optimal decoder \cite{arxiv:1609.06373}.
       Also, \(0.57\%\) for depolarizing noise on data and syndrome qubits as well as initialization, gate, and measurement errors under MWPM decoding \cite{arxiv:1208.0928}.
-      Later work gave a rigorous threshold proof for arbitrarily reliable computation under local stochastic circuit noise with physical error rate \(p < 7.4\times 10^{-4}\) \cite{arxiv:1206.0800}.
-      Thresholds of \(0.5-2.9\%\) have been observed for various noise models \cite{arxiv:quant-ph/0207088,arxiv:quant-ph/0610082,arxiv:0803.0272,arxiv:0811.0464,arxiv:1009.3686,arxiv:1311.5003,arxiv:1609.06373}.
+      A rigorous proof gives a threshold lower bound of \(7.4\times 10^{-4}\) under MWPM decoding for circuit-level depolarizing noise, with each gate, initialization and measurement faulty with probability \(p\) \cite{arxiv:1206.0800}.
+      Thresholds of \(0.5-2.9\%\) have been observed for various noise models \cite{arxiv:quant-ph/0207088,arxiv:quant-ph/0610082,arxiv:0803.0272,arxiv:1009.3686,arxiv:1311.5003,arxiv:1609.06373}.
       A threshold of \(0.41\%\) when concatenated with the \([[4,2,2]]\) code \cite{arxiv:1604.04062}.
       The union-find decoder has a finite threshold under circuit-level local stochastic noise \cite{arxiv:2602.20238}.'
     - 'Phenomenological noise: \(3.3\%\) for square tiling \cite{arxiv:quant-ph/0401101}, and \(2.93(2)\%\) using several rounds of syndrome measurement \cite{arxiv:quant-ph/0207088}.'
@@ -199,8 +206,6 @@ relations:
       detail: 'Twist-defect surface codes reduce to surface codes when there are no defects.'
     - code_id: clifford-deformed_surface
       detail: 'CDSC codes are deformations of the surface code via constant-depth \hyperref[topic:clifford]{Clifford circuits} that may not be CSS.'
-    - code_id: lcs
-      detail: 'LCS codes consist of sparsely interconnected stacks of surface codes.'
     - code_id: qudit_surface
       detail: 'The modular-qudit surface code for \(q=2\) reduces to the surface code.'
     - code_id: galois_topological
@@ -224,6 +229,8 @@ relations:
       detail: 'The planar surface code on a square lattice can be obtained from a hypergraph product of two repetition codes with appropriate boundary checks.'
     - code_id: repetition
       detail: 'The planar surface code on a square lattice can be obtained from a hypergraph product of two repetition codes with appropriate boundary checks.'
+    - code_id: lcs
+      detail: 'Lift-connected surface codes are lifted-product codes that sparsely interconnect stacks of surface codes \cite{arxiv:2401.02911}.'
 
 
 # lcs parent is lifted product
@@ -232,6 +239,10 @@ relations:
 # Begin Entry Meta Information
 _meta:
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-12-04'
     - user_id: VictorVAlbert

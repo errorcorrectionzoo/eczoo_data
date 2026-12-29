@@ -33,8 +33,9 @@ protection: 'A lower bound on distance is \(d \geq n- \deg (D)\) \cite[Thm. 15.3
 
 features:
   decoders:
-    - 'Generalization of plane-curve decoder \cite{doi:10.1109/18.32157}. Another decoder \cite{doi:10.1109/18.165441} was later shown to be equivalent in Ref. \cite{doi:10.1007/BFb0087989}. Application of several algorithms in parallel can be used to decode up to half the minimum distance \cite{doi:10.1109/18.45279,doi:10.1109/18.59945}. Computational procedure implementing these decoders is based on an extension of the Berlekamp-Massey algorithm by Sakata \cite{doi:10.1016/S0747-7171(88)80033-6,doi:10.1016/0890-5401(90)90039-K,doi:10.1109/18.86974}.'
-    - 'Decoder based on majority voting of unknown syndromes \cite{doi:10.1109/18.179340} decodes up to half of the minimum distance \cite{doi:10.1109/18.256485}.'
+    - 'Generalization of plane-curve decoder \cite{doi:10.1109/18.32157}. Another decoder \cite{doi:10.1109/18.165441} was later shown to be equivalent in Ref. \cite{doi:10.1007/BFb0087989}. Computational procedure implementing these decoders is based on an extension of the Berlekamp-Massey algorithm by Sakata \cite{doi:10.1016/S0747-7171(88)80033-6,doi:10.1016/0890-5401(90)90039-K,doi:10.1109/18.86974}.'
+    - 'Application of several algorithms in parallel decodes up to half the designed minimum distance on maximal curves \cite{doi:10.1109/18.45279} and on curves over \(\mathbb{F}_q\) with \(q \geq 37\), or \(q \geq 16\) and large genus \cite{doi:10.1109/18.59945}. The required divisors are only shown to exist \cite{doi:10.1109/18.45279,doi:10.1109/18.59945} and have been constructed only in special cases \cite[Rem. 5.6]{doi:10.1109/18.476214}.'
+    - 'Decoder based on majority voting of unknown syndromes decodes up to half of the designed minimum distance, for one-point codes \cite{doi:10.1109/18.179340} and in general \cite[Sec. I]{doi:10.1109/18.476214}. An explicit decoder that iteratively subtracts points from a divisor does the same for codes whose designed minimum distance is at least \(6g\), where \(g\) is the genus of the curve \cite{doi:10.1109/18.256485}.'
     - 'List decoders generalizing Sudan''s RS decoder by Shokrollahi-Wasserman \cite{doi:10.1109/18.748993} and Guruswami-Sudan \cite{doi:10.1109/SFCS.1998.743426}.'
 
 notes:
@@ -45,16 +46,21 @@ relations:
   parents:
     - code_id: evaluation_varieties
       detail: 'Evaluation AG codes are evaluation codes for which \(\cal X\) is an algebraic curve, i.e., an algebraic variety of dimension one \cite{preset:HPAlgCodes}.'
+    - code_id: ag
+      detail: 'Evaluation AG codes are the AG codes obtained from the evaluation construction on an algebraic curve \cite[Defs. 15.3.1 and 15.3.2]{preset:HKSag}.'
   cousins:
     - code_id: q-ary_linear
-      detail: 'The degree of the divisor for evaluation AG codes is restricted to be less than \(n\).
-        When there is no restriction, any \(q\)-ary linear code can be formulated as an evaluation AG code \cite{doi:10.1109/18.79915}.'
+      detail: 'The degree of the divisor for evaluation AG codes is restricted to be less than \(n\). When there is no restriction, any \(q\)-ary linear code can be formulated as an evaluation AG code \cite{doi:10.1109/18.79915}.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: EnJuiKuo

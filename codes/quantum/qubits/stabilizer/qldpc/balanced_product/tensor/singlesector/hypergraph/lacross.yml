@@ -11,18 +11,21 @@ name: 'La-cross code'
 introduced: '\cite{arxiv:2404.13010}'
 
 description: |-
-  La-cross codes are hypergraph products of two copies of a classical seed code with \hyperref[topic:Cyclic-to-polynomial-correspondence]{generating polynomial} \(1+x+x^k\) for some \(k\) \cite{arxiv:2404.13010}.
+  La-cross codes are hypergraph products of two copies of a classical seed code whose parity-check matrix has rows given by shifts of the coefficient vector of the \hyperref[topic:Cyclic-to-polynomial-correspondence]{polynomial} \(h(x)=1+x+x^k\) for some \(k\) \cite{arxiv:2404.13010}.
   They are high-rate quantum LDPC codes with moderate-range, weight-six checks suited to neutral-atom registers.
 
-  A square circulant seed of length \(n\) gives a periodic-boundary code with parameters \([[2n^2,2k^2]]\).
+  A square circulant seed of length \(n\) gives a periodic-boundary code with parameters \([[2n^2,2k^2]]\) when \(h(x)\) divides \(x^n-1\) \cite{arxiv:2404.13010}.
+  For other \(n\), the seed has dimension \(\deg\gcd(h(x),x^n-1)<k\), which can be zero.
   A rectangular full-rank seed \(H\in\mathbb{F}_2^{(n-k)\times n}\) instead gives an open-boundary code with parameters \([[(n-k)^2+n^2,k^2]]\).
 
 relations:
   parents:
     - code_id: hypergraph_product
-      detail: 'La-cross codes are hypergraph products of two identical classical seed codes with generating polynomial \(1+x+x^k\) \cite{arxiv:2404.13010}.'
+      detail: 'La-cross codes are hypergraph products of two identical classical seed codes whose parity-check matrix rows are shifts of the coefficient vector of \(1+x+x^k\) \cite{arxiv:2404.13010}.'
     - code_id: perm_self_dual_css
       detail: 'La-cross codes are permutationally self-dual since both factors of the hypergraph product use the same seed check matrix \cite{arxiv:2404.13010}. Reflecting each of the two grids of qubits about its principal diagonal is an involutive \(XZ\)-duality \cite[Sec. 3.1]{arxiv:2204.10812}.'
+    - code_id: qldpc
+      detail: 'La-cross codes are hypergraph products of sparse cyclic seed codes whose parity-check matrix rows are shifts of the coefficient vector of \(1+x+x^k\), giving weight-six checks and bounded qubit degree \cite{arxiv:2404.13010}.'
   cousins:
     - code_id: qc_ldpc
       detail: 'Periodic-boundary La-cross codes are hypergraph products of classical quasi-cyclic (cyclic) LDPC seed codes \cite{arxiv:2404.13010}.'
@@ -30,6 +33,10 @@ relations:
 
 _meta:
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-09-23'
     - user_id: VictorVAlbert

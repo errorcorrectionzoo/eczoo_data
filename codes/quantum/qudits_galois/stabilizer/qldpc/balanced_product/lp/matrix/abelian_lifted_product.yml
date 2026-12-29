@@ -14,7 +14,6 @@ description: |
   A lifted-product code whose lift group \(G\) is Abelian.
   The one-by-one (scalar) case, built from a pair of single group-algebra elements \(a,b \in \mathbb{F}_q[G]\), yields \hyperref[code:abelian_2bga]{Abelian 2BGA codes}.
   The scalar case with cyclic \(G\) yields \hyperref[code:generalized_bicycle]{GB codes}, whereas general cyclic lifts yield quasi-cyclic LP codes \cite[Sec. III.E]{arxiv:2012.04068}.
-  A particular family with \(G=\mathbb{Z}_{\ell}\) yields codes with parameters \([[n,k=\Theta(\log n),d=\Theta(n/\log n)]]\) \cite{arxiv:2012.04068}.
 
   For odd \(\ell\), the Künneth formula yields a logical basis of any binary LP code over \(\mathbb{Z}_{\ell}\) from the kernels and cokernels of its base matrices over the fields in the Chinese-remainder decomposition of \(\mathbb{F}_2[x]/(x^{\ell}+1)\) \cite[Thm. 5]{arxiv:2607.05386}\cite[Thms. 1 and 2]{arxiv:2607.28605}.
 
@@ -26,11 +25,11 @@ protection: |
   Permanent bounds on the distance of quasi-cyclic LDPC codes \cite{arxiv:0901.4129,arxiv:1407.5364} extend to base codes over any Abelian \(G\) \cite[App. G]{arxiv:2607.28795}.
   For binary codes whose base matrices satisfy the full-rank condition of \hyperref[code:lifted_product]{LP codes}, they bound the LP-code distance \cite[Thm. 8]{arxiv:2607.28795}.
   In particular, a one-row base matrix bounds the distance by the sum of the weights of any two entries that are not both zero \cite[Prop. 4]{arxiv:2607.28795}.
-  Monomial \(m\times n\) base matrices bound the distance by \((m+1)!\) \cite{arxiv:0901.4129}\cite[Cor. 1]{arxiv:2607.28795}.
+  Monomial \(m\times n\) base matrices with \(m<n\) bound the distance by \((m+1)!\) \cite{arxiv:0901.4129}\cite[Cor. 1]{arxiv:2607.28795}.
   Under the same condition, codes \(LP(A,A)\) with a \(2\times 4\) base matrix and check weight at most nine have distance at most 14 \cite[Thm. 13]{arxiv:2607.28795}.
 
 features:
-  rate: 'For cyclic groups \(G=\mathbb{Z}_{\ell}\) with \(\ell=\Theta(n/\log n)\), quasi-cyclic expander LP codes yield families with parameters \([[n,k=\Theta(\log n),d=\Theta(n/\log n)]]\) \cite{arxiv:2012.04068}. Related balanced-product reformulations and other explicit Abelian LP constructions appear in \cite{arxiv:2012.09271,arxiv:2112.01647}.'
+  rate: 'For cyclic groups \(G=\mathbb{Z}_{\ell}\) with \(\ell=\Theta(n/\log n)\), lifted products of a quasi-cyclic expander code and the cyclic repetition code yield families with parameters \([[n,k=\Theta(\log n),d=\Theta(n/\log n)]]\) \cite{arxiv:2012.04068}. Related balanced-product reformulations and other explicit Abelian LP constructions appear in \cite{arxiv:2012.09271,arxiv:2112.01647}.'
 
   general_gates:
     - |
@@ -38,10 +37,9 @@ features:
       The 2D code embeds as a slice of the 3D code via an inclusion chain map \cite{arxiv:2510.07269}.
       Physical CNOTs controlled by the 3D qubits of the slice and targeting their 2D partners form a one-way transversal logical CNOT \cite{arxiv:2510.07269}.
       Whenever the induced map on logical \(Z\) operators is injective, one-bit teleportation through this CNOT switches logical qubits between the two codes \cite{arxiv:2510.07269}.
-    - 'For binary codes over \(\mathbb{Z}_p\) with \(p\) prime, parallel product surgery measures logical Pauli products using a second copy of the code as the ancilla patch, connected through the check matrices of another LP code of the same size \cite[Lem. V.3]{arxiv:2603.05398}.'
+    - 'Parallel product surgery measures logical Pauli products using a second copy of the code as the ancilla patch, connected through the check matrices of another LP code of the same size \cite[Lem. 9]{arxiv:2603.05398}.'
 
   decoders:
-    - 'Ensemble BP decoder mitigating the influence of short cycles of length 4 \cite{arxiv:2401.06874}.'
     - 'Efficient decoder correcting \hyperref[topic:asymptotics]{order} \(\Theta(n/\log n)\) errors \cite{arxiv:2411.04464}.'
 
 
@@ -50,19 +48,25 @@ relations:
     - code_id: lifted_product
   cousins:
     - code_id: qc_ldpc
-      detail: 'QC-LDPC codes can be \hyperref[topic:lifting]{lifted} to yield various Abelian LP codes \cite{arxiv:2111.07029,arxiv:2401.06874,arxiv:2406.14445}. Conversely, the Abelian LP construction yields notable families of QC-LDPC codes \cite{arxiv:2112.01647}.'
-    - code_id: pg_ldpc
-      detail: 'FG-LDPC codes can be used to construct Abelian LP codes \cite{arxiv:2401.06874}.'
+      detail: 'QC-LDPC codes can be \hyperref[topic:lifting]{lifted} to yield various Abelian LP codes \cite{arxiv:2111.07029,arxiv:2406.14445}. Tanner codes on explicit cyclic (\(\mathbb{Z}_{\ell}\)) lifts of expander graphs are good QC-LDPC codes, and their Tanner graphs serve as inputs to Abelian LP codes of almost linear distance \cite{arxiv:2112.01647}.'
     - code_id: expander_lifted_product
-      detail: 'For cyclic groups \(G=\mathbb{Z}_{\ell}\) with \(\ell=\Theta(n/\log n)\), quasi-cyclic expander LP codes yield families with parameters \([[n,k=\Theta(\log n),d=\Theta(n/\log n)]]\) \cite{arxiv:2012.04068}. Related balanced-product reformulations and other explicit Abelian LP constructions appear in \cite{arxiv:2012.09271,arxiv:2112.01647}.'
+      detail: 'For cyclic groups \(G=\mathbb{Z}_{\ell}\) with \(\ell=\Theta(n/\log n)\), lifted products of two \(\mathbb{Z}_{\ell}\)-lifted Tanner codes yield Abelian expander LP codes with parameters \([[n,k=\Theta(n),d=\Theta(n/\log n)]]\) \cite[Conclusions]{arxiv:2111.03654}. Replacing one Tanner code with the cyclic repetition code yields the earlier family with \(k=\Theta(\log n)\) and the same distance \cite{arxiv:2012.04068}. Related balanced-product reformulations and other explicit Abelian LP constructions appear in \cite{arxiv:2012.09271,arxiv:2112.01647}.'
     - code_id: asymmetric_qecc
       detail: 'The Abelian LP construction has been adapted to accommodate noise bias, yielding bias-tailored LP codes \cite{arxiv:2202.01702}.'
+    - code_id: quantum_quasi_cyclic
+      detail: 'Abelian LP codes with a nontrivial lift group are quasi-cyclic quantum codes. Translation by a group element shifts every group-algebra block of coordinates at once, as for cyclic lifts \cite[Sec. III.E]{arxiv:2012.04068}.'
+    - code_id: single_shot
+      detail: 'There is numerical evidence that quantum radial codes, Abelian LP codes built from \(r\times r\) matrices of size-\(s\) circulants, are single shot under circuit-level noise \cite{arxiv:2406.14445}.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-11-18'
     - user_id: VictorVAlbert

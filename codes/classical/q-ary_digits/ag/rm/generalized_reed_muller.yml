@@ -22,7 +22,7 @@ description: |
 
   Since \(\beta^q=\beta\) for any \(\beta\in \mathbb{F}_q\), the above definition is not injective. Replacing each factor in each polynomial as \(x^q\to x\), the above set reduces to the set of all degree-\(\leq r\) polynomials in \(m\) variables such that no term has an exponent \(q\) or higher on any variable.
 
-  The automorphism group of an affine GRM code contains the general affine group \(GA(m,\mathbb{F}_q)\) \cite{doi:10.1016/0012-365X(93)90321-J}.
+  The permutation automorphism group of an affine GRM code of order \(1\leq r\leq m(q-1)-2\) is the general affine group \(GA(m,\mathbb{F}_q)\) \cite{doi:10.1016/0012-365X(93)90321-J}; for the remaining orders, every coordinate permutation is an automorphism.
   For prime \(q\), any nontrivial \(q\)-ary linear code invariant under this group is equivalent to an affine GRM code \cite{doi:10.1109/TIT.1970.1054554}.
 
 protection: 'Code parameters for specific \(m,r\) are given in Refs. \cite{preset:TVNAlgCodes,preset:TVNAlgCodesAdv}\cite[pg. 46]{doi:10.1007/978-94-011-3810-9}.'
@@ -55,8 +55,7 @@ relations:
     - code_id: q-ary_cyclic
       detail: 'Punctured affine GRM codes, i.e., affine GRM codes with nonzero evaluation points, are cyclic, and their extensions recover affine GRM codes \cite[Sec. 2.8]{preset:HKScyclic}\cite[pg. 52]{doi:10.1007/978-94-011-3810-9}.'
     - code_id: q-ary_ltc
-      detail: 'GRM codes for \(r<q\) can be LTCs in the low-error \cite{doi:10.1145/103418.103428,doi:10.1145/278298.278306} and high-error \cite{doi:10.1145/258533.258641,doi:10.1145/258533.258642} regimes.
-        They admit weakly stable presentations of their corresponding groups \cite{arxiv:2311.04681}.'
+      detail: 'GRM codes for \(r<q\) can be LTCs in the low-error \cite{doi:10.1145/103418.103428,doi:10.1145/278298.278306} and high-error \cite{doi:10.1145/258533.258641,doi:10.1145/258533.258642} regimes.'
     - code_id: dual
       detail: 'The dual of an affine GRM code is also an affine GRM code \cite{doi:10.1016/S0019-9958(70)90214-7,arxiv:1204.5467}.'
     - code_id: self_dual
@@ -67,6 +66,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

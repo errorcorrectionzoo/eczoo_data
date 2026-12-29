@@ -17,11 +17,11 @@ alternative_names:
 description: |
   A sum-rank-metric code whose parameters satisfy the sum-rank-metric Singleton bound with equality.
   
-  An \([n\times m,k,d]_q\) code is MSRD if its parameters are such that the sum-rank-metric Singleton bound \cite[Prop. 34]{arxiv:1710.03109},
+  An \(\mathbb{F}_{q^m}\)-linear sum-rank-metric code \(C\subseteq\mathbb{F}_{q^m}^n\) with total length \(n=n_1+\cdots+n_\ell\) and dimension \(k\) over \(\mathbb{F}_{q^m}\) is MSRD if its parameters are such that the sum-rank-metric Singleton bound \cite[Prop. 34]{arxiv:1710.03109},
   \begin{align}
   d_{\text{SR}}(C) \leq n - k + 1~,
   \end{align}
-  becomes an equality, where \(d_{\text{SR}}\) is the sum-rank metric.
+  becomes an equality, where \(d_{\text{SR}}(C)\) is the minimum sum-rank distance of \(C\).
 
   Additive MSRD codes arise from the rank-\(r\) Drinfeld module \(\phi_T=\tau^r\) over \(\mathbb{F}_{q^r}\) in characteristic \((T)\) \cite[Sec. 3.5]{arxiv:2609.01484}.
   Each codeword restricts one endomorphism of \(\tau\)-degree at most \(tm-1\) to the torsion modules \(\phi[\mathfrak{q}_i]\cong\mathbb{F}_{q^m}^r\) of \(\ell\) distinct degree-\(m\) monic irreducible polynomials \(\mathfrak{q}_i\neq T\), one \(r\times r\) block per polynomial.
@@ -31,17 +31,16 @@ description: |
 relations:
   parents:
     - code_id: sum_rank_metric
-  cousins:
-    - code_id: mds
-      detail: 'MSRD codes generalize MDS codes from the Hamming metric to the sum-rank metric.'
-    - code_id: maximum_rank_distance
-      detail: 'MSRD codes generalize MRD codes from the rank metric to the sum-rank metric.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-11-18'
     - user_id: VictorVAlbert

@@ -29,21 +29,33 @@ description: |
   \end{align}
   The \(X\)-type Pauli strings ensure that the resulting Majorana operators satisfy the appropriate anti-commutation relations, namely, \(\{\gamma_i,\gamma_j\} = 2\delta_{ij}\).
 
+  For nearest-neighbor hopping of fermions on a square lattice, numbering the modes along the Mitchison-Durbin pattern minimizes the average Pauli weight of the JW-transformed Hamiltonian \cite[Thm. 1]{arxiv:2110.12792}.
+  For particle-number-conserving systems of \(K\) fermions in \(n\) modes, permutations of the JW basis reduce the number of qubits to \(\lceil \log_2 {n \choose K} \rceil\) \cite{arxiv:2211.04501}.
+
 features:
   encoders:
-    - 'Circuit of depth linear in the number of qubits \(n\).
-      The depth can be reduced for particle-preserving systems \cite{arxiv:2211.04501} and in other contexts \cite{arxiv:2110.12792}.'
+    - 'Circuit of depth linear in the number of qubits \(n\).'
 
 
 relations:
   parents:
     - code_id: fermions_into_qubits
+  cousins:
+    - code_id: nrt
+      detail: 'The JW transformation \cite{doi:10.1007/978-3-662-02781-3_9} maps a Majorana monomial whose highest mode is \(j\) to a Pauli string on qubits \(1,\ldots,j\) that acts nontrivially on qubit \(j\).
+        It thus preserves the NRT weight for a single chain \(1<2<\cdots<n\), i.e., the highest nonzero coordinate, of Majorana monomials and Pauli strings viewed modulo phases as vectors in \((\mathbb{F}_2^2)^n\) \cite{manual:{A. Barg, private communication, 2026}}.
+        The qubit weight is at most the NRT weight, with equality for a single Majorana operator.
+        JW strings cancel in products, so the qubit weight is not a poset weight on the modes: \(\gamma_2\gamma_4\) has qubit weight two, while \(\gamma_4\) has qubit weight three.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
+    - user_id: VictorVAlbert
+      date: '2026-12-17'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

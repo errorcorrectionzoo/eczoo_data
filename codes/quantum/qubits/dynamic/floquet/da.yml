@@ -40,7 +40,7 @@ protection: |
   A temporarily masked stabilizer is a stabilizer whose syndrome cannot be obtained by the given sequence but could possibly be obtained with future measurements.
   A permanently masked stabilizer is a stabilizer whose outcome is irreversibly lost by the given sequence.
 
-  For a masked stabilizer code with a set \(U\) of \(l\) masked stabilizers, its \textit{masked distance} is given by:
+  For a masked stabilizer code with \(l\) masked stabilizers and a set \(U\) of unmasked stabilizers, its \textit{unmasked distance} is given by:
   \begin{equation}
       d_{\mathrm{u}} = \min\:\text{wt}\{ \mathsf{N}(U)\backslash \mathsf{G}\}~.
   \end{equation}
@@ -48,7 +48,7 @@ protection: |
 
 features:
   encoders:
-    - 'A dynamical code with \(r\) stabilizer generators can be initialized by a measurement sequence in at most \(r\) cycles \cite{arxiv:2403.04163}.'
+    - 'A dynamical code with a periodic measurement sequence and \(r\) stabilizer generators is initialized within \(r\) repetitions of that sequence \cite[Sec. 6]{arxiv:2403.04163}.'
 
   general_gates:
   - 'Code bounds for gates in the \term{Clifford hierarchy} (similar to the \hyperref[topic:bk-bound]{BK bounds}) can be formulated for QLDPC codes that are embedded in a \(D\)-dimensional lattice but that admit some long-range connectivity \cite{arxiv:2403.04163}.'
@@ -62,13 +62,14 @@ relations:
   parents:
     - code_id: qubits_into_qubits
     - code_id: qudit_da
+      detail: 'Modular-qudit dynamical codes reduce to dynamical codes for \(q=2\).'
   cousins:
     - code_id: topological_abelian
       detail: 'Useful measurement sequences of dynamical codes can be extracted from topological quantum field theory \cite{arxiv:2307.10353}.'
     - code_id: approximate_qecc
       detail: 'Approximate versions of dynamical codes have been formulated \cite{arxiv:2502.09177}.'
     - code_id: qubit_subsystem_stabilizer
-      detail: 'A dynamical code can be viewed as a subsystem qubit stabilizer code, albeit one with fewer logical qubits.'
+      detail: 'The checks measured by a dynamical code generate the gauge group of a subsystem qubit stabilizer code, which can encode fewer logical qubits than the dynamical code \cite{arxiv:2107.02194}.'
     - code_id: monitored_random_circuits
       detail: 'Both dynamical and monitored random circuit codes can have an instantaneous stabilizer group which evolves through unitary evolution and measurements. However, dynamical codewords are generated via a specific prescribed sequence of measurements, while random-circuit codes maintain a stabilizer group after any measurement. Dynamical codes have the additional capability of detecting errors induced during the measurement process; see \cite[Appx. A]{arxiv:2107.02194}.'
     - code_id: majorana_stab
@@ -78,13 +79,19 @@ relations:
         Using ZX calculus, an \([[n,k,d]]\) qubit stabilizer code admitting stabilizer generators of weight no more than \(m\) can be \textit{Floquetified} into an \([[n+\lceil m/2 \rceil+\ell,k,d^{\prime}]]\) dynamical code with single- and two-qubit operations, where \(\ell \leq \log_{2} m\) and \(d^{\prime} \geq d\) \cite{arxiv:2410.17240} (see also Ref. \cite{arxiv:2307.11136}). 
         A more general locality-preserving \textit{spacetime concatenation} procedure yields a dynamical code out of any qubit stabilizer code by structuring measurement gadgets using low-weight measurements while ensuring the preservation of logical information \cite{arxiv:2504.08918}. 
         In particular, spacetime concatenation reformulates the notion of a dynamical code associated with a stabilizer code in terms of code concatenation for every qubit (spatial concatenation) and measurements between these codes (temporal concatenation), leading to a temporal evolution of the stabilizer state \cite{arxiv:2504.08918}. 
-        A matrix rank condition on the bond operators connecting the gadgets, called the Bond-Kernel-Rank Condition, and a strict locality preservation condition (SLPC), along with preservation of the operator algebra of the stabilizer code under the gadget action, preserves fault-tolerance and the spacetime distance of the code \cite{arxiv:2504.08918}.
+        The \textit{macroscopic logical support condition} (MLSC) requires that no logical operator evolves into a constant-weight operator in spacetime \cite{arxiv:2504.08918}.
+        A dynamical code produced by the gadget-layout algorithm of spacetime concatenation that satisfies the MLSC has spacetime distance at least the distance \(d\) of the underlying stabilizer code \cite[Thm. 1]{arxiv:2504.08918}.
+        A matrix rank condition on the bond operators connecting the gadgets, called the \textit{bond-kernel-rank condition}, only ensures that no logical operator is measured \cite{arxiv:2504.08918}.
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-11-18'
     - user_id: VictorVAlbert

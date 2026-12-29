@@ -12,7 +12,7 @@ name: 'EVENODD code'
 introduced: '\cite{doi:10.1109/12.364531}'
 
 description: |
-  Binary array code \(\mathcal{EO}_2(m)\) with independent horizontal and diagonal parity columns, designed to retain optimal double-erasure protection while simplifying small updates \cite{preset:HPArray}.
+  Binary array code \(\mathcal{EO}_2(m)\) for prime \(m\) with independent horizontal and diagonal parity columns, designed to retain optimal double-erasure protection while simplifying small updates \cite{preset:HPArray}.
 
 protection: |
   Corrects any two erased columns whenever \(m\) is prime, and has minimum column distance three in that case \cite{preset:HPArray}.
@@ -31,6 +31,8 @@ relations:
       detail: 'Generalized EVENODD codes reduce to EVENODD codes for \(r=2\) \cite{preset:HPArray}.'
     - code_id: mds_array
       detail: 'EVENODD codes are examples of MDS array codes \cite{arxiv:1112.0371}.'
+    - code_id: small_distance
+      detail: 'EVENODD codes carry two columns of redundancy, so their column distance is at most three, making them small-distance array codes.'
   cousins:
     - code_id: b_array
       detail: 'EVENODD avoids the recursive parity updates of \(\mathcal{B}_2(m)\) while retaining optimal two-erasure correction \cite{preset:HPArray}.'
@@ -40,6 +42,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

@@ -19,7 +19,7 @@ description: |
   becomes an equality. For example, for a code with one logical bit (\(K=2\)) and \(t=1\), the bound becomes \(n+1 \leq 2^{n-1}\).
   Perfect codes are those for which balls of Hamming radius \(t\) exactly fill the space of all \(2^n\) binary strings.
 
-  Any nontrivial perfect linear binary code is either a binary Hamming code or the binary Golay code \cite[Thm. 3.3.1]{preset:HKSclass}\cite{doi:10.1016/S0019-9958(77)90519-8}.
+  Any nontrivial perfect linear binary code is either a binary Hamming code or the binary Golay code \cite[Thm. 3.3.1]{preset:HKSclass}\cite{doi:10.1137/0124010}\cite{manual:{V. A. Zinoviev and V. K. Leontiev, “On non-existence of perfect codes over Galois fields”, Problems of Control and Information Theory 2, 123–132 (1973)}}.
   The trivial perfect binary codes are codes with one codeword, the full space of \(2^n\) strings, and binary repetition codes of odd length \cite[Sec. 3.3.1]{preset:HKSclass}.
 
   For codes with \(K=2^k\), one can work out an asymptotic Hamming bound in the large-\(n,k,t\) limit,
@@ -37,17 +37,21 @@ relations:
     - code_id: nearly_perfect
       detail: 'Perfect binary codes are nearly perfect, and \(t+1\) divides \(n-t\) for such codes.'
     - code_id: perfect
-    - code_id: orthogonal_array
-      detail: 'Perfect distance-three binary codes of length \(n =2^m-1\) are equivalent to binary orthogonal arrays of strength \(t = 2^{m-1}-1\) \cite{doi:10.1016/S0019-9958(73)80007-5,doi:10.1109/18.335887,arxiv:0903.2749}.'
   cousins:
     - code_id: combinatorial_design
       detail: 'If a perfect binary code contains the zero vector, then its minimum-weight codewords support a Steiner \((t+1)\)-\((n,2t+1,1)\) design, while the minimum-weight codewords in the extended code support a Steiner \((t+2)\)-\((n+1,2t+2,1)\) design \cite[Thm. 5.3.1(b)]{preset:HKSdesigns}.'
+    - code_id: orthogonal_array
+      detail: 'Perfect distance-three binary codes of length \(n =2^m-1\) are equivalent to binary orthogonal arrays OA\(_{\lambda}(t,n,2)\) of strength \(t = 2^{m-1}-1\) and index \(\lambda = 2^{2^{m-1}-m}\) \cite{doi:10.1016/S0019-9958(73)80007-5,doi:10.1109/18.335887}\cite[Thm. 8]{arxiv:0903.2749}.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-10-24'
     - user_id: VictorVAlbert

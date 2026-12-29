@@ -11,7 +11,7 @@ name: 'MDS array code'
 
 
 description: |
-  An \((n,k,m)\) array code whose codewords can be recovered by any \(k\) out of \(n\) nodes, where each node stores a length-\(m\) column of the codeword. MDS array codes are MDS codes when each matrix codeword is treated as a vector by converting each column into a single coordinate via subpacketization.
+  An \((n,k,m)\) array code whose codewords can be recovered by any \(k\) out of \(n\) nodes, where each node stores a length-\(m\) column of the codeword. Treating each length-\(m\) column of an MDS array code as one symbol over an alphabet of size \(q^m\) yields a code that meets the Singleton bound. That code is an MDS code when it is linear over \(\mathbb{F}_{q^m}\).
 
 
 relations:
@@ -19,13 +19,15 @@ relations:
     - code_id: array
   cousins:
     - code_id: mds
-      detail: 'MDS array codes are MDS codes when each matrix codeword is treated as a vector by converting each column into a single coordinate via subpacketization.'
+      detail: 'Treating each length-\(m\) column of an MDS array code as one symbol over an alphabet of size \(q^m\) yields a code that meets the Singleton bound. That code is an MDS code when it is linear over \(\mathbb{F}_{q^m}\).'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

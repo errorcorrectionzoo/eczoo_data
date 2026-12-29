@@ -35,14 +35,14 @@ description: |
   The case \(n=q\), for which the evaluation points exhaust \(\mathbb{F}_q\), is constructed from \hyperref[code:extended_reed_solomon]{extended GRS codes}.
 
 protection: |
-  Galois-qudit RS codes can be adapted for insertion and deletion noise \cite{arxiv:2306.13399}.
+  Galois-qudit RS codes can be adapted to correct multiple deletion errors by reducing them to erasures \cite{arxiv:2306.13399}.
 
 features:
   magic_scaling_exponent: 'Punctured RS codes can be used for magic-state distillation with a spacetime overhead of \((\log \frac{1}{\epsilon})^{\gamma}\), with the magic-state scaling exponent \(\gamma \to 0\) with decreasing \(\epsilon\) \cite{arxiv:2411.03632}.'
 
 
   transversal_gates:
-    - 'There exists an \hyperref[topic:asymptotics]{order} \([[n,\Theta(n),\Theta(n)]]_{n^2}\) punctured RS code family that admits (weakly) transversal \(CCZ_{n^2}\) gates for any three logical qudits \cite{arxiv:2502.01864}. This code can be treated as a qubit code by decomposing each Galois qudit into a Kronecker product of several qubits; see \cite{doi:10.1109/18.959288}\cite[Sec. 5.3]{arxiv:quant-ph/0501074}\cite{preset:GottesmanBook,arxiv:2408.10140,arxiv:2408.09254,preset:Heinrich21}. This yields a qubit code family that is asymptotically good up to poly-logarithmic factors \cite{arxiv:2502.01864}.'
+    - 'There exists an \hyperref[topic:asymptotics]{order} \([[n,\Theta(n),\Theta(n)]]_{n^2}\) punctured RS code family that admits (weakly) transversal \(CCZ_{n^2}\) gates for any three logical qudits \cite{arxiv:2502.01864}. This code can be treated as a qubit code by decomposing each Galois qudit into a Kronecker product of several qubits; see \cite{arxiv:quant-ph/0005008}\cite[Sec. 5.3]{arxiv:quant-ph/0501074}\cite{preset:GottesmanBook,arxiv:2408.10140,arxiv:2408.09254,preset:Heinrich21}. This yields a qubit code family that is asymptotically good up to poly-logarithmic factors \cite{arxiv:2502.01864}.'
     - 'Galois-qudit RS codes can be concatenated with quantum multiplication-friendly codes to yield CSS codes over a constant prime-power alphabet \(q\) admitting a transversal \(CCZ_q\) gate (and, for \(q \geq 5\), also a transversal \(U_q\) gate) with \hyperref[topic:asymptotics]{nearly linear} code dimension and distance, \(k,d = \Omega(n/2^{O(\log^* n)})\), where \(\log^* n\) is the iterated logarithm (the number of times \(\log\) must be applied to \(n\) before the result is \(\leq 1\)) \cite{arxiv:2408.09254}.'
 
   fault_tolerance: 
@@ -55,6 +55,8 @@ features:
 
 relations:
   parents:
+    - code_id: galois_css
+      detail: 'Galois-qudit RS codes are Galois-qudit CSS codes whose \(X\)- and \(Z\)-type stabilizers come from two nested RS codes \(C_2^\perp\subseteq C_1\) over \(\mathbb{F}_q\).'
     - code_id: galois_grs
     - code_id: galois_reed_muller
       detail: 'Galois-qudit RS codes are the Galois-qudit RM codes from the CSS construction with \(m=1\) whose two GRM codes are punctured to the same \(n\) evaluation points. For \(m=1\), GRM codes are extended RS codes \cite{arxiv:quant-ph/0502001}. Every Galois-qudit RS code takes this form when its logical states are labeled by the highest-degree coefficients, possibly after inverting the evaluation points and applying single-Galois-qudit multiplication gates.'
@@ -68,13 +70,17 @@ relations:
     - code_id: quantum_mds
       detail: 'A Galois-qudit RS code is a quantum MDS code when \(n-k_1=k_1-k_2\).'
     - code_id: quantum_concatenated
-      detail: 'Recursive concatenations of Galois-qudit RS codes can be asymptotically good \cite{arxiv:0901.0042}.'
+      detail: 'Concatenating an inner Galois-qudit RS code over \(\mathbb{F}_{2^{2m}}\) with a different outer qubit stabilizer code for each of its \(N=2^{2m}-1\) coordinates yields an asymptotically good family of qubit stabilizer codes as \(m\to\infty\) \cite{arxiv:0901.0042}.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-11-06'
     - user_id: VictorVAlbert

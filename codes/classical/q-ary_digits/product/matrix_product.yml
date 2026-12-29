@@ -11,7 +11,9 @@ name: 'Matrix-product code'
 introduced: '\cite{doi:10.1007/PL00004226}'
 
 description: |
-  Code constructed from \(M\) length-\(n\) \(q\)-ary codes \(C_1,\ldots,C_M\) and an \(M\times N\) \(q\)-ary matrix \(A\), yielding all matrix products \([c_1\,\cdots\,c_M]A\) with \(c_i\in C_i\) and \(N\geq M\). A prominent subclass is the case in which \(A\) is non-singular by columns (NSC).
+  Code constructed from \(M\) length-\(n\) \(q\)-ary codes \(C_1,\ldots,C_M\) and an \(M\times N\) \(q\)-ary matrix \(A\), yielding all matrix products \([c_1\,\cdots\,c_M]A\) with \(c_i\in C_i\) and \(N\geq M\).
+  Reading the entries of each \(n\times N\) product in column-major order makes the code a \(q\)-ary code of length \(nN\) \cite[Sec. 2.1]{doi:10.1007/PL00004226}\cite[Sec. 2]{arxiv:1903.05494}.
+  A prominent subclass is the case in which \(A\) is non-singular by columns (NSC).
 
 #notes:
 #  - 'This code has nothing to do with tensor trains or matrix-product quantum states.'
@@ -23,12 +25,16 @@ features:
 relations:
   parents:
     - code_id: q-ary_digits_into_q-ary_digits
+    - code_id: generalized_concatenated
+      detail: 'A matrix-product code is a generalized concatenated code with outer codes \(C_1,\ldots,C_M\) and inner code spanned by the rows of \(A\), one row per partition level.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

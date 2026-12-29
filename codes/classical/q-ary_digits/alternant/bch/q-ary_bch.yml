@@ -30,8 +30,8 @@ features:
   rate: 'Primitive BCH codes are asymptotically bad \cite[Thm. 2.6.3]{preset:HKScyclic}\cite[pg.~269]{preset:MacSlo}.'
 
   decoders:
-    - 'Berlekamp-Massey decoder with runtime of \hyperref[topic:asymptotics]{order} \(O(n^2)\) \cite{doi:10.1109/TIT.1968.1054109,doi:10.1109/TIT.1969.1054260,preset:Berlekamp} and modification by Burton \cite{doi:10.1109/TIT.1971.1054655}; see also \cite{preset:PetersonWeldon,doi:10.1007/978-3-7091-2945-6}.'
-    - 'Gorenstein-Peterson-Zierler decoder with runtime of \hyperref[topic:asymptotics]{order} \(O(n^3)\) \cite{doi:10.1109/TIT.1960.1057586,doi:10.1137/0109020} (see exposition in Ref. \cite{preset:Blahut}).'
+    - 'Berlekamp-Massey decoder with runtime of \hyperref[topic:asymptotics]{order} \(O(n^2)\) \cite{doi:10.1109/TIT.1968.1054109,doi:10.1109/TIT.1969.1054260,preset:Berlekamp}; see also \cite{preset:PetersonWeldon,doi:10.1007/978-3-7091-2945-6}.'
+    - 'Gorenstein-Peterson-Zierler decoder \cite{doi:10.1109/TIT.1960.1057586,doi:10.1137/0109020} with runtime of \hyperref[topic:asymptotics]{order} \(O(n^4)\) when the number of correctable errors is a fixed fraction of \(n\) \cite[pg. 463]{doi:10.1109/TIT.1960.1057586} (see exposition in Ref. \cite{preset:Blahut}).'
     - 'Sugiyama et al. modification of the extended Euclidean algorithm \cite{doi:10.1016/S0019-9958(75)90090-X,doi:10.1017/CBO9780511606267}.'
 
 notes:
@@ -40,7 +40,7 @@ notes:
   - 'See corresponding MinT database entry \cite{preset:Schurer15b}.'
 
 realizations:
-  - 'DVDs, disk drives, and two-dimensional bar codes \cite{doi:10.1109/TIT.2019.2913389}.'
+  - 'DVDs, disk drives, and two-dimensional bar codes \cite{arxiv:1902.04372}.'
 
 relations:
   parents:
@@ -52,8 +52,7 @@ relations:
       detail: 'Twisted BCH codes are obtained from \(q\)-ary BCH codes via various lengthening and extension procedures.'
     #- code_id: reed_solomon
     #  detail: 'BCH codes are \hyperref[topic:finite-fields]{subfield} subcodes of RS codes.'
-    - code_id: q-ary_ltc
-      detail: 'Duals of BCH codes are locally testable \cite{doi:10.1109/SFCS.2005.16}.'
+    # The q-ary_ltc cousin moved to the binary BCH entry (bch -> binary_ltc): the local-testability result of doi:10.1109/SFCS.2005.16 is proven for duals of binary BCH codes only.
     - code_id: q-ary_linear_over_zq
       detail: 'BCH codes over a prime field \(\mathbb{F}_p\) can also work as codes over the Lee metric \cite{doi:10.1109/18.335966}.'
     # Moved here from the binary BCH entry (bch): the codes holding these designs are nonbinary BCH codes of length q+1 over GF(q).
@@ -65,6 +64,10 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
+    - user_id: VictorVAlbert
+      date: '2026-12-20'
     - user_id: VictorVAlbert
       date: '2026-11-18'
     - user_id: VictorVAlbert

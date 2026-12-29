@@ -22,15 +22,17 @@ protection: |
   Noise channels for which one type of noise is more prominent than the other are called \textit{asymmetric-noise channels} or \textit{biased-noise channels}.
   An example of a noise-biased channel is a Pauli channel of independent \(X\) and \(Z\)-type noise with \(p_X \gg p_Z\) or vice versa.
 
-  In the context of comparing weight as well as of determining distances for noise models biased toward \(X\)- or \(Z\)-type errors, an extended notation for asymmetric CSS block quantum codes is \([[n,k,(d_X,d_Z)]]\) or \([[n,k,d_X/d_Z]]\), where \(d_{X,Z}\) are the \(X\)- and \(Z\)-distances, respectively \cite{arxiv:1207.6512}.
-  An asymmetric Singleton bound and linear programming bounds for asymmetric CSS codes have been formulated \cite{doi:10.1098/rspa.2008.0439}, as well as asymmetric quantum GV bounds \cite{arxiv:1705.04087} and Hamming and Singleton bounds for general asymmetric subsystem codes \cite{arxiv:0803.0764}.
-  Asymmetric MDS codes have been characterized \cite{arxiv:0803.0764,arxiv:1006.1694}.
+  In the context of comparing weight as well as of determining distances for noise models biased toward \(X\)- or \(Z\)-type errors, an extended notation for asymmetric CSS block quantum codes is \([[n,k,(d_X,d_Z)]]\) or \([[n,k,d_X/d_Z]]\) \cite[Sec. II]{arxiv:0804.4316}, where \(d_{X,Z}\) are the \(X\)- and \(Z\)-distances, respectively.
+  For general asymmetric codes, the notation \([[n,k,d_Z/d_X]]\) or \(((n,K,d_Z/d_X))\) lists the \(Z\)-distance first \cite{arxiv:0803.0764,arxiv:1207.6512}.
+  An asymmetric Singleton bound and linear programming bounds for asymmetric CSS codes have been formulated \cite{doi:10.1098/rspa.2008.0439}, as well as asymmetric quantum GV bounds \cite{arxiv:1705.04087}.
+  Asymmetric subsystem codes obey a Singleton bound, and \hyperref[topic:quantum-weight-enumerator]{pure} ones also obey a Hamming bound \cite{arxiv:0803.0764}.
+  Assuming the \hyperref[code:mds]{MDS conjecture}, all possible parameters of \hyperref[topic:quantum-weight-enumerator]{pure} CSS asymmetric MDS codes have been determined \cite{arxiv:1006.1694}.
 
 features:
   general_gates:
     - 'Taking into account noise bias can reduce resource overhead in magic-state distillation schemes \cite{arxiv:1509.05032}.'
-    - 'A CNOT gate continuously connected to the identity cannot be noise-bias-preserving in finite dimensions \cite{arxiv:0806.0383}\cite[Appx. A]{arxiv:1904.09474}.'
-    - 'Qubit gates that preserve noise bias (after but not during each gate) correspond to permutations in the Pauli-\(X\) basis \cite{arxiv:2305.02045}. There is a bias-preserving Hadamard test \cite{arxiv:2305.02045} (see also Ref. \cite{arxiv:2510.07532}).'
+    - 'For two-level systems, every continuous path of unitaries from the identity to the CNOT gate passes through gates that are not noise-bias-preserving \cite[Appx. A]{arxiv:1904.09474} (see also Ref. \cite{arxiv:0710.1301}).'
+    - 'Qubit gates preserving noise bias toward \(X\)-type (\(Z\)-type) errors, after but not necessarily during each gate, permute the Pauli-\(X\) (Pauli-\(Z\)) eigenbasis up to state-dependent phases \cite{arxiv:2305.02045}. There is a bias-preserving Hadamard test \cite{arxiv:2305.02045} (see also Ref. \cite{arxiv:2510.07532}).'
 
   decoders:
     - 'Measurement-free error correction has been optimized for biased noise \cite{arxiv:2505.15669}.'
@@ -40,7 +42,7 @@ features:
 
   fault_tolerance:
     - 'Fault-tolerant noise-bias-preserving computation scheme \cite{arxiv:0806.0383}.'
-    - 'Fault-tolerant circuits converting between asymmetric and symmetric subsystem codes \cite{arxiv:0708.3969,arxiv:0709.3875}.'
+    - 'Fault-tolerant circuits converting between asymmetric and symmetric subsystem codes \cite{arxiv:0708.3969}.'
 
 
 notes:
@@ -55,7 +57,7 @@ relations:
     - code_id: subsystem_surface
       detail: 'Subsystem surface codes perform well against biased circuit-level noise \cite{arxiv:2010.09626}.'
     - code_id: clifford-deformed_surface
-      detail: 'Random Clifford deformation can improve performance of surface codes against biased noise \cite{arxiv:2201.07802,arxiv:2211.02116}.'
+      detail: 'Random Clifford deformations of the 2D surface code \cite{arxiv:2201.07802} and translation-invariant Clifford deformations of the 3D surface code \cite{arxiv:2211.02116} can improve performance against biased noise.'
     - code_id: xysurface
       detail: 'XY surface codes perform well against biased noise \cite{arxiv:1708.08474}.'
     - code_id: xyz_product
@@ -71,7 +73,8 @@ relations:
     - code_id: quantum_mds
       detail: >-
         An asymmetric Singleton bound and linear programming bounds for asymmetric CSS codes have been formulated 
-        \cite{doi:10.1098/rspa.2008.0439}. Asymmetric MDS codes have been characterized \cite{arxiv:1006.1694}.
+        \cite{doi:10.1098/rspa.2008.0439}. Assuming the \hyperref[code:mds]{MDS conjecture}, all possible parameters of
+        \hyperref[topic:quantum-weight-enumerator]{pure} CSS asymmetric MDS codes have been determined \cite{arxiv:1006.1694}.
     - code_id: two_dimensional_hyperbolic_surface
       detail: 'Asymmetric 2D hyperbolic surface codes have been constructed \cite{arxiv:2105.01144}.'
     - code_id: surface
@@ -83,15 +86,15 @@ relations:
     - code_id: galois_css
       detail: 'Most known Galois-qudit AQC families are derived from the asymmetric Galois-qudit CSS construction \cite[Thm. 27.5.2]{preset:HKSquantum}.
         Assuming the \hyperref[code:mds]{MDS conjecture}, all possible parameters for \hyperref[topic:quantum-weight-enumerator]{pure} Galois-qudit CSS asymmetric MDS codes have been determined \cite[Thm. 27.5.3]{preset:HKSquantum}.
-        The determination is unconditional for prime and even \(q\), for which the conjecture has been proven \cite{doi:10.4171/JEMS/316,arxiv:2610.28208}\cite{manual:{P. Kumar, “The MDS conjecture over finite fields of even order”, report and accompanying Lean formalization, Palomar record PALOMAR-2026-10-15-000014, version 1 (2026)}}.'
+        The determination is unconditional for prime and even \(q\), for which the conjecture has been proven \cite{doi:10.4171/JEMS/316}\cite[Thm. 1.7]{arxiv:1511.03623}\cite{arxiv:2610.28208}\cite{manual:{P. Kumar, “The MDS conjecture over finite fields of even order”, report and accompanying Lean formalization, Palomar record PALOMAR-2026-10-15-000014, version 1 (2026)}}.'
     - code_id: quantum_reed_muller
       detail: 'Asymmetric quantum RM codes have been constructed \cite[Lemma 4.1]{doi:10.1098/rspa.2008.0439}.'
     - code_id: pg_ldpc
-      detail: 'FG-LDPC codes can be used to construct asymmetric CSS codes \cite[Lemma 4.1]{doi:10.1098/rspa.2008.0439}\cite{arxiv:0804.4316}.'
+      detail: 'FG-LDPC codes can be used to construct asymmetric CSS codes \cite[Thms. 4.9, 4.11, and 4.15]{doi:10.1098/rspa.2008.0439}\cite{arxiv:0804.4316}.'
     - code_id: quantum_hermitian_ag
       detail: 'One-point and two-point Hermitian codes can be used to construct asymmetric Galois-qudit CSS codes, and the two-point construction can improve on the corresponding one-point codes \cite{arxiv:1102.3605}.'
     - code_id: galois_polynomial
-      detail: 'Asymmetric Galois-qudit RS codes have been constructed \cite{manual:{G. G. La Guardia, R. Palazzo, and C. Lavor, “Nonbinary quantum Reed-Solomon codes”, International Journal of Pure and Applied Mathematics 65(1), 55-63 (2010)}}\cite[Sec. 17.3]{arxiv:0812.5104}\cite{doi:10.1007/s11128-011-0269-3}.'
+      detail: 'Asymmetric Galois-qudit RS codes, including asymmetric MDS codes, have been constructed \cite{arxiv:0803.0764}\cite{manual:{G. G. La Guardia, R. Palazzo, and C. Lavor, “Nonbinary quantum Reed-Solomon codes”, International Journal of Pure and Applied Mathematics 65(1), 55-63 (2010)}}\cite[Sec. 17.3]{arxiv:0812.5104}\cite{doi:10.1007/s11128-011-0269-3}.'
     - code_id: bacon_shor
       detail: >-
         Bacon-Shor code parameters against bit- and phase-noise can be optimized by changing the block geometry, yielding good performance
@@ -120,6 +123,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-11-14'
     - user_id: VictorVAlbert

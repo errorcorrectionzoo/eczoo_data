@@ -8,7 +8,7 @@ physical: oscillators
 logical: qudits
 
 name: 'One-hot quantum code'
-introduced: '\cite{arxiv:2302.07357}'
+#introduced: ''
 
 alternative_names:
   - 'Single-excitation subspace code'
@@ -19,7 +19,7 @@ description: |
   Encoding of a \(q\)-dimensional qudit into the single-excitation subspace of \(q\) modes. The \(j\)th logical state is the multi-mode Fock state with one photon in mode \(j\) and zero photons in the other modes.
   This code is useful for encoding and performing operations on qudits in multiple modes \cite{arxiv:quant-ph/0512209,arxiv:1505.04990,arxiv:1811.04069,arxiv:1812.10495,arxiv:1909.12847}.
 
-  Another name for this code \cite{arxiv:1903.05068}, not used here, is a unary code. This term is reserved for a mapping between the natural numbers \(N\) and binary strings with the first \(N\) coordinates being 1 and the rest 0.
+  Another name for this code, not used here, is a unary code \cite{arxiv:1909.12847}. This term is reserved for a mapping between the natural numbers \(N\) and binary strings with the first \(N\) coordinates being 1 and the rest 0 \cite{arxiv:1903.05068}.
 
 protection: |
   This is an error-detecting code against one \hyperref[topic:ad]{photon loss} event.
@@ -34,6 +34,7 @@ features:
 relations:
   parents:
     - code_id: chuang-leung-yamamoto
+      detail: 'One-hot quantum codes are CLY codes with \(N=1\) total excitation whose \(q\) codewords are the single-photon Fock states of \(q\) modes.'
     - code_id: group_representation
       detail: 'One-hot quantum codes are group-representation codes with the \(G = SU(q)\) subgroup of Gaussian rotations \cite{arxiv:2306.11621}.'
   cousins:
@@ -45,6 +46,10 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

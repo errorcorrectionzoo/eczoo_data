@@ -30,7 +30,7 @@ description: |
   Local Hadamard modifications of alternating tensors yield XZZX surface-code variants, while re-interpreting alternating rows of surface-code physical legs as logical legs yields 2D Bacon-Shor codes and makes their relation to the quantum compass model explicit \cite{arxiv:2109.08158}.
   The same framework also yields flat-geometry perfect-tensor codes, holographic Reed-Muller codes with transversal non-Clifford gates, and a 3D subsystem code built from Steane tensors with localized cube-like stabilizers \cite{arxiv:2109.08158}.
   For example, a simple \( [[4,2,2]] \) stabilizer code can be written as a rank 6 tensor.
-  Attaching two of these via gluing together one logical leg from each can produce a \([[6,4,2]]\) stabilizer code.
+  Attaching two of these via gluing together one physical leg from each, while keeping all four logical legs, produces a \([[6,4,2]]\) stabilizer code.
   Code optimization in this framework can be done using reinforcement learning \cite{arxiv:2305.06378,arxiv:2305.11470}.
 
   To construct a Lego code, the encoding map \(V\) for each code that is to be used in the construction is converted to a tensor by decomposing it using the formula
@@ -49,10 +49,12 @@ features:
     - 'Unitary-circuit encoding exists for a restricted class of tensor networks contractible via isometries \cite{arxiv:2109.08158}.'
 
   transversal_gates:
-    - 'The quantum Lego framework yields an \([[8,1,2]]\) stabilizer code that admits a transversal logical \(T\) gate that originates from that of a trivial (distance-one) \([[7,1]]\) code.
-      This code, in turn, is obtained from the \([[15,1,3]]\) code \cite{arxiv:2310.19538}.'
     - 'Contracting seed codes along Bell edges, Pauli-deformed where needed, preserves a strongly transversal gate of the seeds that leaves each edge state invariant up to a phase \cite{arxiv:2109.08158,arxiv:2308.05152}\cite[Sec. 3]{arxiv:2603.03542}.
       This yields finite-rate families with strongly transversal \(T\), \(SH\), \(K_3\), and \(CCZ\) gates \cite[Sec. 4]{arxiv:2603.03542}.'
+
+  general_gates:
+    - 'Contracting a two-qubit repetition code with a self-traced \([[15,1,3]]\) code, a \([[7,1]]\) code with a transversal \(T\) gate, yields an \([[8,1,2]]\) stabilizer code \cite{arxiv:2310.19538}.
+      Its logical \(T\) gate consists of physical \(T\) gates on six qubits and a diagonal two-qubit gate on the other two, and it maps detectable errors to detectable errors \cite{arxiv:2310.19538}.'
 
   decoders:
     - 'The decoder is created by creating a decoding quantum circuit with dangling legs replaced with input/output wires, and tensors converted to unitary gates. Maximum likelihood decoding can be used when the tensors are stabilizer codes.'
@@ -78,11 +80,11 @@ relations:
     - code_id: rotated_surface
       detail: 'A tensor-network based modification of the rotated surface code improves performance against depolarizing noise by \(\approx 2\%\) \cite{arxiv:2109.11996}.'
     - code_id: triangular_color
-      detail: 'Larger 6.6.6 color codes can be constructed by contracting legs of tensors of smaller codes \cite[Fig. 5]{arxiv:2109.11996}.'
+      detail: 'The \([[19,1,5]]\) 6.6.6 color code can be constructed by contracting legs of tensors of Steane codes and \([[9,0,3]]\) stabilizer states \cite[Fig. 5]{arxiv:2109.11996}. Triangular 6.6.6 color codes of any odd distance can be constructed by contracting Steane-code tensors alone \cite{arxiv:2308.05152}.'
     - code_id: asymmetric_qecc
-      detail: 'Quantum Lego and more general tensor-network code optimization for biased noise can be done using reinforcement learning \cite{arxiv:2305.06378,arxiv:2305.11470}.'
+      detail: 'Quantum Lego code optimization for biased noise can be done using reinforcement learning \cite{arxiv:2305.06378}.'
     - code_id: reinforcement_learning
-      detail: 'Quantum Lego and more general tensor-network code optimization for biased noise can be done using reinforcement learning \cite{arxiv:2305.06378,arxiv:2305.11470}.'
+      detail: 'Quantum Lego and more general tensor-network code optimization can be done using reinforcement learning, both for biased noise \cite{arxiv:2305.06378} and for maximizing code distance \cite{arxiv:2305.06378,arxiv:2305.11470}.'
     - code_id: surface
       detail: 'Planar surface codes arise from finite patches of the toric-code tensor network by contracting boundary legs with stopper tensors or repetition-code boundary tensors \cite{arxiv:2109.08158}. The 2D Bacon-Shor code can also be obtained from a surface-code tensor network by reassigning every other row of dangling physical legs to logical legs; in this quantum-Lego picture, the gauge generators remain weight-two \(XX\) and \(ZZ\) operators and the construction makes explicit a connection to the quantum compass model \cite{arxiv:2109.08158}.'
 
@@ -91,6 +93,10 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
+    - user_id: VictorVAlbert
+      date: '2026-12-18'
     - user_id: VictorVAlbert
       date: '2026-11-18'
     - user_id: VictorVAlbert

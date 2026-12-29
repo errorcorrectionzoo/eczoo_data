@@ -18,7 +18,8 @@ alternative_names:
 description: |
   Spherical \((4,120,(3-\sqrt{5})/2)\) code whose codewords are the vertices of the 600-cell.
   See \cite[Table 1]{arxiv:0911.2289}\cite[Table 3]{doi:10.3390/sym2031423} for realizations of the 120 codewords.
-  A realization of the 600-cell can be given in terms of icosians, which are quaternion coordinates of the 120 elements of the binary icosahedral group \(2I \cong 2.A_5\) (a.k.a. the icosian group) \cite[Ch. 8, pg. 207]{doi:10.1007/978-1-4757-6568-7}\cite{arxiv:2205.04965}.
+  A realization of the 600-cell can be given in terms of unit icosians, i.e., icosians of quaternionic norm 1.
+  These are quaternion coordinates of the 120 elements of the binary icosahedral group \(2I \cong 2.A_5\) (a.k.a. the icosian group) \cite[Ch. 8, pp. 207-208]{doi:10.1007/978-1-4757-6568-7}\cite{arxiv:2205.04965}.
 
   \begin{figure}
     \includegraphics{600cell.svg}
@@ -37,7 +38,8 @@ notes:
 
 relations:
   parents:
-    - code_id: polytope
+    - code_id: vertex_transitive_polytope
+      detail: 'The 600-cell is regular, so its symmetry group \([3,3,5]\cong W(H_4)\), of order 14400, acts transitively on its 120 vertices \cite[Secs. 7.6, 8.5, and 11.7]{preset:coxeter}.'
     - code_id: univ_opt_spherical
       detail: 'The 600-cell is universally optimal, but it is not a spherical sharp configuration \cite[Thm. 12.4.27]{preset:HKSbounds}\cite{arxiv:math/0607446}.'
     - code_id: spherical_design
@@ -50,7 +52,7 @@ relations:
     - code_id: 120cell
       detail: 'Vertices of a 120-cell can be split up into vertices of five 600-cells \cite{preset:coxeter,arxiv:1309.7530}. The 600-cell and 120-cell are dual to each other.'
     - code_id: icosahedron
-      detail: 'A realization of the 600-cell can be done in terms of icosians, which are quaternion coordinates of the 120 elements of the binary icosahedral group \(2I \cong 2.A_5\) (a.k.a. the icosian group) \cite[Ch. 8, pg. 207]{doi:10.1007/978-1-4757-6568-7}\cite{arxiv:2205.04965}.'
+      detail: 'A realization of the 600-cell can be done in terms of unit icosians, i.e., icosians of quaternionic norm 1. These are quaternion coordinates of the 120 elements of the binary icosahedral group \(2I \cong 2.A_5\) (a.k.a. the icosian group) \cite[Ch. 8, pp. 207-208]{doi:10.1007/978-1-4757-6568-7}\cite{arxiv:2205.04965}.'
     - code_id: witting_polytope
       detail: 'The 120 vertices of the 600-cell are the unit icosians, and these icosian units, together with their multiples by \((1-\sqrt{5})/2\), form the 240 minimal vectors of a version of the \(E_8\) lattice, i.e., the Witting polytope \cite[Ch. 8, pg. 210]{doi:10.1007/978-1-4757-6568-7}.'
 
@@ -59,6 +61,10 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: ShubhamPJain

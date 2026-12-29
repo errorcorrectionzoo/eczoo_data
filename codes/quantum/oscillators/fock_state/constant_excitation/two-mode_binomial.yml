@@ -8,7 +8,7 @@ physical: oscillators
 logical: qudits
 
 name: 'Two-mode binomial code'
-introduced: '\cite{arxiv:quant-ph/9811011,doi:10.1103/PhysRevA.56.1114}'
+introduced: '\cite{arxiv:quant-ph/9811011,arxiv:quant-ph/9610043}'
 
 description: |
   Two-mode constant-energy CLY code whose coefficients are square-roots of binomial coefficients.
@@ -23,14 +23,14 @@ description: |
 
   An alternative basis for general codewords is
   \begin{align}
-    |\overline{\mu}\rangle=\frac{1}{2^{J}}\sum_{m=0}^{2J}\left(-1\right)^{\mu m}\sqrt{{2J \choose m}}\left|2J-(S+1)m,(S+1)m\right\rangle~,
+    |\overline{\mu}\rangle=\frac{1}{\sqrt{2^{N+1}}}\sum_{m=0}^{N+1}\left(-1\right)^{\mu m}\sqrt{{N+1 \choose m}}\left|2J-(S+1)m,(S+1)m\right\rangle~,
   \end{align}
   with spacing \(S\) and dephasing error parameter \(N\) such that \(J = \frac{1}{2}(N+1)(S+1)\) \cite{arxiv:1602.00008}.
   The \(S=0\) version can be obtained by applying a \(50:50\) beamsplitter to the highest-weight Fock states \(|2J,0\rangle\) and \(|0,2J\rangle\) \cite{arxiv:1512.07605}; in this case, codewords are two-mode binomial coherent states \cite{doi:10.1088/0305-4470/4/3/009,doi:10.1103/PhysRevA.6.2211,arxiv:2104.10581}.
 
 protection: |
-  The code exactly detects dephasing errors \(\hat{\mathbf{a}}^{\dagger \mathbf{p}}\hat{\mathbf{a}}^{\mathbf{p}}\) whenever \(p_1+p_2<\Delta\) \cite{arxiv:2411.09668}.
-  It also detects \(p_1\) photon loss errors \(\hat{\mathbf{a}}^{\mathbf{p}}\) and \(p_2\) photon gain errors \(\hat{\mathbf{a}}^{\dagger \mathbf{p}}\) whenever \(p_1+p_2\leq S\) \cite{arxiv:2411.09668}.
+  For \(S=0\), the code exactly detects dephasing errors \(\hat{\mathbf{a}}^{\dagger \mathbf{p}}\hat{\mathbf{a}}^{\mathbf{p}}\) whenever \(p_1+p_2\) is less than the total occupation number \(2J\) \cite{arxiv:2411.09668}.
+  It also detects any number of photon losses in a single mode, but it cannot correct single-photon losses since \(\hat{a}_1^{\dagger}\hat{a}_2\) is a logical operator \cite{arxiv:2411.09668}.
 
 features:
   general_gates:
@@ -42,7 +42,7 @@ relations:
     - code_id: chuang-leung-yamamoto
   cousins:
     - code_id: tiger
-      detail: 'The two-mode binomial code for \(S=0\) is a tiger code with \(G = (2,-2)\) and \(H = (1,1)\) \cite{arxiv:2411.09668}. It generalizes to the multinomial code, an \(n\)-mode tiger code encoding a qu\(n\)it in generalized \(SU(n)\) coherent states \cite{arxiv:2411.09668,doi:10.1088/0305-4470/26/2/018}.'
+      detail: 'The two-mode binomial code for \(S=0\) is a tiger code with \(G = (2,-2)\) and \(H = (1,1)\) \cite{arxiv:2411.09668}. It generalizes to the multinomial code, an \(n\)-mode tiger code encoding a qu\(n\)it in generalized \(SU(n)\) coherent states \cite{arxiv:2411.09668,arxiv:hep-th/9208017}.'
     - code_id: binomial
       detail: 'Two-mode binomial codes are two-mode analogues of binomial codes.'
     - code_id: chi2
@@ -59,6 +59,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

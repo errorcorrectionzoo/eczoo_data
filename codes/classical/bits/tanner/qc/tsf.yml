@@ -13,19 +13,29 @@ short_name: 'TSF'
 introduced: '\cite{preset:Tanner01}'
 
 description: |
-  Array QC-LDPC code constructed from a cyclically shifted identity matrix; see \cite[Exam. 21.6.5]{preset:HKSgraphs}.
+  QC-LDPC code whose parity-check matrix is an array of cyclically shifted identity matrices with algebraically chosen shifts \cite[Exam. 21.6.5]{preset:HKSgraphs}.
 
 
 
 relations:
   parents:
+    - code_id: qc_ldpc
+      detail: 'TSF codes are QC-LDPC codes whose circulant permutation shifts \(b^s a^t\) are products of powers of two elements of orders \(j\) and \(k\) modulo a prime.'
+    - code_id: algebraic_ldpc
+      detail: 'TSF codes are constructed deterministically from multiplicative subgroups of a prime field \cite[Exam. 21.6.5]{preset:HKSgraphs}.'
+    - code_id: regular_ldpc
+      detail: 'A TSF parity-check matrix is a \(j\times k\) array of circulant permutation matrices, so its columns have weight \(j\) and its rows weight \(k\).'
+  cousins:
     - code_id: array_ldpc
+      detail: 'TSF and array LDPC codes are both arrays of circulant permutation matrices modulo a prime, with shifts \(b^s a^t\) and \(st\), respectively.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

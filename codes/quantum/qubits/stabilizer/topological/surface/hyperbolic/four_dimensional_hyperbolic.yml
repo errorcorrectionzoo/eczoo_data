@@ -19,30 +19,40 @@ description: |
 
   Then given any cellulation of \(M\), it can naturally be extended to cellulations for each of the manifolds \(M_i\) and used to define CSS codes via the homological construction by choosing the size three chain complex consisting of the \(3,2\) and \(1\)-cells of the cellulations.
 
-  For dense cellulations (i.e. large \(n\)) the number of physical qubits for these codes will scale with the volume of the manifolds.
+  Since each \(M_i\) carries the lift of one fixed cellulation of \(M\), the number of physical qubits \(n\) is proportional to the covering degree, and hence to \(\text{Vol}_4(M_i)\) \cite[Sec. 2]{arxiv:1310.5555}.
   Therefore, bounds on the dimension of the second homology and size of systoles are achieved in terms of \(n\) for large \(n\).
 
 
 protection: 'Protection stems from the relationship between properties of manifolds and CSS codes derived from their cellulation.
-  The number of physical \(k\) qubits and distance \(d\) of the code will scale as \hyperref[topic:asymptotics]{order} \(\Omega(n)\) and \(\Omega(n^\epsilon)\), respectively.
-  A later explicit construction yields codes with \(d \geq c n^{0.2}\), while the same work notes the upper bound \(d = O(n^{0.3})\) for the Guth-Lubotzky construction \cite{arxiv:1610.03870}.'
+  The number of logical qubits \(k\) and distance \(d\) of the code scale as \hyperref[topic:asymptotics]{order} \(\Omega(n)\) and \(\Omega(n^\epsilon)\), respectively \cite[Sec. 2]{arxiv:1310.5555}.
+  For suitable sequences of principal congruence coverings, the distance satisfies \(d \geq c n^{0.2}\) for a constant \(c>0\) \cite[Sec. 8]{arxiv:1610.03870}.
+  The distance of these codes is at most of \hyperref[topic:asymptotics]{order} \(O(n^{0.3})\) \cite[Rem. 20]{arxiv:1310.5555}.'
 
 features:
   rate: 'An explicit construction based on Coxeter groups yields a lower bound of \(13/72\) on the asymptotic rate \cite{arxiv:2001.03568}.'
 
+  decoders:
+    - 'Cellular-automaton and BP decoders \cite[Sec. IV]{arxiv:2001.03568}.'
+
   threshold:
-    - 'Phenomenological noise: data is consistent with a threshold of about \(4\%\) using BP-OSD or cellular-automaton decoders \cite{arxiv:2001.03568}.'
+    - 'Phenomenological noise: data is consistent with a single-shot threshold of about \(4\%\) under BP decoding \cite[Sec. IV.B]{arxiv:2001.03568}.'
 
 
 relations:
   parents:
     - code_id: hyperbolic_surface
+    - code_id: qldpc
+      detail: 'Guth-Lubotzky codes lift a fixed cellulation of a 4D hyperbolic manifold to its finite covers, so check weights and qubit degrees stay bounded \cite{arxiv:1310.5555}.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

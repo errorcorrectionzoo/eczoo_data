@@ -8,7 +8,7 @@ physical: bits
 logical: bits
 
 name: 'Cycle code'
-introduced: '\cite{manual:{T. Kasami, “A topological approach to construction of group codes”, Journal of the Institute of Electrical Communication Engineers of Japan 44, 1316-1321 (1961)},manual:{D. A. Huffman, “A graph-theoretic formulation of binary group codes”, Summaries of papers presented at ICMCI, part 3, 29-30 (1964)},manual:{W. D. Frazer, “A graph theoretic approach to linear codes”, Proc. Second Annual Allerton Conf. On Circuit & System Theory. 1964},doi:10.1109/TIT.1965.1053789,doi:10.1109/TIT.1968.1054190,arxiv:quant-ph/0605094,doi:10.1007/s10623-011-9594-x}'
+introduced: '\cite{manual:{T. Kasami, “A topological approach to construction of group codes”, Journal of the Institute of Electrical Communication Engineers of Japan 44, 1316-1321 (1961)},manual:{D. A. Huffman, “A graph-theoretic formulation of binary group codes”, Summaries of papers presented at ICMCI, part 3, 29-30 (1964)},manual:{W. D. Frazer, “A graph theoretic approach to linear codes”, Proc. Second Annual Allerton Conf. On Circuit & System Theory. 1964},arxiv:quant-ph/0605094,doi:10.1007/s10623-011-9594-x}'
 
 alternative_names:
   - 'Graph theoretic code'
@@ -37,8 +37,6 @@ protection: |
 relations:
   parents:
     - code_id: binary_linear
-    - code_id: projective
-      detail: 'Incidence matrices of graphs have no repeated columns since that would correspond to multi-edges. Therefore, cycle codes can be interpreted as projective codes.'
 #      detail: 'Homology codes are linear codes, but not every linear code can be constructed homologically.'
   cousins:
     - code_id: graph
@@ -53,12 +51,18 @@ relations:
       detail: 'A family of cycle codes saturate the asymptotic Hamming bound \cite{arxiv:quant-ph/0605094}.'
     - code_id: qubit_css
       detail: 'Cycle codes, including the Petersen cycle and Hoffman-Singleton cycle codes, feature in magic-state distillation protocols \cite[Appx. A.2.1]{arxiv:1703.07847}\cite[Sec. VII.A]{arxiv:1709.02789}.'
+    - code_id: projective
+      detail: 'A cycle code is projective exactly when its graph is 3-edge-connected, since the dual of a cycle code is the cut space of the graph.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-28'
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: FengxingZhu

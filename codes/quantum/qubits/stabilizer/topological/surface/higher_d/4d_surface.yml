@@ -41,42 +41,47 @@ protection: |
 features:
   rate: |
     For the open-boundary tesseract family, \(k=1\) and \(n=6d^2-12d^{3/2}+10d-4\sqrt{d}+1\) because \(d=L^2\) and \(n=6L^4-12L^3+10L^2-4L+1\) \cite{arxiv:1708.09286}.
-  encoders:
-    - 'Lindbladian-based dissipative encoding, for which codespace is steady-state space of a Lindbladian \cite{arxiv:1010.2901}.'
   transversal_gates:
     - 'Only logical \hyperref[topic:clifford]{Clifford gates} can be implemented transversally when defined on a hypercubic lattice \cite{arxiv:2010.02238}.'
   general_gates:
-    - 'Logical \(S\) gate using physical \(CS\) gates via the Pontryagin square \cite{arxiv:2112.02137}.'
+    - 'A finite-depth circuit of physical \(CS\) gates, given by the Pontryagin-square operator \(i^{\int \mathcal{P}(b)}\), preserves the codespace and exchanges the magnetic and dyonic loop excitations \cite{arxiv:2112.02137}.'
     - 'On a hypercubic lattice, electromagnetic duality implements a logical Hadamard gate \cite{arxiv:2405.11719}.'
-    - 'On closed 4-manifolds, the gauged-SPT operator \(i^{\int \mathcal{P}(a)}\) realizes logical \(CZ\) gates on \(T^4\) and a logical \(S\) gate on \(\mathbb{CP}^2\) \cite{arxiv:2405.11719}.'
+    - 'On closed 4-manifolds, the \hyperref[topic:gauging]{gauged}-SPT operator \(i^{\int \mathcal{P}(a)}\) realizes logical \(CZ\) gates on \(T^4\) and a logical \(S\) gate on \(\mathbb{CP}^2\) \cite{arxiv:2405.11719}.'
     - 'Single-shot lattice surgery for the 4D loop toric code can be formulated using the fault-complex formalism \cite{arxiv:2410.12963}.'
   decoders:
     - 'A local recovery procedure that dispenses with fast classical processing, and can even be formulated without explicit measurements, is possible when the code is realized in four or more spatial dimensions \cite{arxiv:quant-ph/0110143}.'
-    - 'Single-shot repair-syndrome decoder for the open-boundary/tesseract code, followed by RG decoding on the repaired syndrome \cite{arxiv:1708.09286}.'
+    - 'Single-shot repair-syndrome decoder for the open-boundary/tesseract code, which closes the syndrome curve by minimum-weight perfect matching and then finds a surface it bounds, e.g., with the RG decoder \cite{arxiv:1708.09286}.'
     - 'Local automaton decoder \cite{arxiv:1609.00510} based on Toom''s rule for the classical 2D repetition code \cite{preset:Toom74,preset:Toom80,doi:10.1007/978-1-4612-2168-5_18,doi:10.1147/rd.481.0005}.'
     - 'Local automaton decoder obtained from reinforcement learning \cite{arxiv:2408.09524}.'
+    - 'Lindbladian-based dissipative decoder that protects an encoded state using a local master equation based on a 4D quantum analogue of Toom''s rule \cite{arxiv:1010.2901}.'
   code_capacity_threshold:
     - 'Independent \(X,Z\) noise: \(2.117\%\) with Hastings decoder \cite{arxiv:1609.00510} and \(7.3\%\) with RG decoder for the open-boundary 4D tesseract code \cite{arxiv:1708.09286}.
       It is conjectured via a statistical-mechanical mapping that the optimal ML decoder yields a threshold of \(11.003\%\) \cite{arxiv:hep-th/0310279}.'
   threshold:
-    - 'Phenomenological noise model for the open-boundary 4D tesseract code: \(4.35\%\) with RG decoder \cite{arxiv:1708.09286}, and \(4.3\%\) under improved BP-OSD decoder \cite{arxiv:2206.03122}.'
+    - 'Phenomenological noise model: \(4.35\%\) with RG decoder for the open-boundary 4D tesseract code \cite{arxiv:1708.09286}.
+      The periodic 4D toric code has a sustainable threshold of at least \(4.3\%\) with single-stage BP-OSD decoder \cite{arxiv:2206.03122}.'
     - 'Gate-based depolarizing noise: \(0.31\%\) with RG decoder for the open-boundary 4D tesseract code \cite{arxiv:1708.09286}.'
     - '\(1.59\%\) for independent \(X,Z\) noise and faulty syndrome measurements using the Hastings decoder \cite{arxiv:1609.00510}.'
+    - 'Depolarizing noise during continuous dissipative correction: critical noise rate of about \(0.004\) times the correction rate with the 4D quantum Toom''s-rule Lindbladian decoder for the periodic 4D toric code \cite{arxiv:1010.2901}.'
 
 
 realizations:
-  - 'Trapped ions: single-shot QEC realized using a \([[33,1,4]]\) rotated version of the loop toric code on the Quantinuum H2 device \cite{arxiv:2408.08865}.'
+  - 'Trapped ions: single-shot QEC realized using the \([[33,1,4]]\) open-boundary tesseract version of the loop toric code on the Quantinuum H2 device \cite{arxiv:2408.08865}.'
 
 
 relations:
   parents:
     - code_id: higher_dimensional_surface
-      detail: 'The 4D loop toric code realizes 4D \(\mathbb{Z}_2\) gauge theory with only loop excitations \cite{arxiv:2112.02137}.'
+      detail: 'The 4D loop toric code is the homological code with qubits on the plaquettes of a 4D cellulation. Both its \(X\)-type and \(Z\)-type logical operators are therefore 2D membranes.'
     - code_id: 4d_stabilizer
     - code_id: single_shot
-      detail: 'Single-shot QEC has been realized using the \([[33,1,4]]\) loop toric code on the Quantinuum H2 device \cite{arxiv:2408.08865}.'
+      detail: 'The 4D loop toric code is single-shot because its loop-like syndromes obey local metacheck constraints, so noisy syndromes can be repaired before decoding \cite{arxiv:1708.09286}.'
     - code_id: topological_abelian
       detail: 'The 4D loop toric code realizes 4D \(\mathbb{Z}_2\) gauge theory with only loop excitations \cite{arxiv:2112.02137}.'
+    - code_id: self_correct
+      detail: 'The 4D loop toric code is self-correcting because, as for the classical 2D Ising model, creating a logical error requires an energy barrier growing with system size \cite{arxiv:quant-ph/0110143,arxiv:0811.0033}.'
+    - code_id: qldpc
+      detail: 'In the hypercubic realization of the 4D loop toric code, bulk stabilizer generators have weight six and each qubit participates in eight checks \cite{arxiv:1708.09286}.'
   cousins:
     - code_id: multisector_hypergraph
       detail: 'The 4D loop planar (toric) code on a hypercubic lattice can be obtained from a particular choice of chain complex from a hypergraph product of four repetition codes \cite{arxiv:1810.01519}.'
@@ -94,6 +99,10 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

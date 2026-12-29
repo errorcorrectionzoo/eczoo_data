@@ -18,7 +18,8 @@ description: |
   A subsystem version of the color code.
 
   Subsystem color codes form a \((d,e)\) family on punctured \(D\)-colexes, or equivalently on suitably colored simplicial \(D\)-balls, encoding one logical qubit and interpolating between conventional and subsystem color codes via gauge fixing \cite{arxiv:1311.0879}.
-  Examples include 2D subsystem color codes obtained by expanding the vertices of a two-colex embedded in a surface of genus \(g\), where each vertex is split into a triangle and each edge into a pair of edges.
+  A separate construction, outside the \((d,e)\) family, yields 2D subsystem color codes from a two-colex embedded in a surface of genus \(g\) \cite{arxiv:0908.4246}.
+  Each vertex of the two-colex is expanded into a triangle and each edge into a pair of edges.
   
   The stabilizer group may contain generators of unbounded weight, distinguishing these codes from stabilizer codes with bounded-weight generators for which some logical qubits were re-assigned to be gauge qubits.
 
@@ -30,14 +31,13 @@ features:
   decoders:
     - 'Clustering decoder \cite{arxiv:1503.08217}.'
     - 'Erasure decoder \cite{doi:10.1109/ITW46852.2021.9457583}.'
-    - 'Gauge-fixing decoders \cite{arxiv:2111.14594,doi:10.1109/ITW46852.2021.9457583}.'
+    - 'Gauge-fixing decoders \cite{arxiv:2111.14594}.'
 
 
 relations:
   parents:
-    - code_id: qubit_subsystem_css
-    - code_id: qudit_subsystem_color
-      detail: 'Modular-qudit subsystem color codes reduce to subsystem color codes for \(q=2\).'
+    - code_id: qubit_subsystem_stabilizer
+      detail: 'Subsystem color codes have gauge generators supported on cells of color-code lattices or of lattices obtained from them by expanding vertices \cite{arxiv:0908.4246,arxiv:1311.0879}.'
   cousins:
     - code_id: color
       detail: 'Gauge fixing relates subsystem color codes to conventional color codes defined on the same lattice \cite{arxiv:1311.0879}.'
@@ -50,6 +50,10 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

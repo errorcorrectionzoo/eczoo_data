@@ -13,37 +13,37 @@ introduced: '\cite{arxiv:quant-ph/9505011,arxiv:quant-ph/9604031,arxiv:quant-ph/
 description: |
   Two-mode bosonic code encoding a logical qubit in Fock states with one excitation.
   The logical-zero state is represented by \(|10\rangle\), while the logical-one state is represented by \(|01\rangle\).
-  This encoding is often realized in temporal or spatial modes, corresponding to a \textit{time-bin} or \textit{frequency-bin} encoding.
+  This encoding is often realized in spatial, temporal, or frequency modes, corresponding to a \textit{path}, \textit{time-bin}, or \textit{frequency-bin} encoding, respectively \cite{arxiv:1907.06331}.
   Two different types of photon polarization can also be used.
 
-  This code is a DFS \cite{arxiv:quant-ph/9807004,arxiv:quant-ph/9902041,arxiv:quant-ph/9908064,arxiv:quant-ph/0007013} with respect to phase errors \cite{arxiv:quant-ph/9702001,arxiv:quant-ph/0210072}.
+  This code is a DFS \cite{arxiv:quant-ph/9807004,arxiv:quant-ph/9902041,arxiv:quant-ph/9908064,arxiv:quant-ph/0007013} with respect to collective phase errors, i.e., identical phase rotations on both modes \cite{arxiv:quant-ph/9702001,arxiv:quant-ph/0210072}.
 
 protection: |
   This is an error-detecting code against one \hyperref[topic:ad]{photon loss} event; it is often used in photonic quantum devices because of its ease of realization. A single loss event can be detected because, after the loss occurs, the output state \(|00\rangle\) is orthogonal to the codespace. Recovery is not possible, so a successful run of a quantum circuit is conditioned on not losing a photon during the circuit.
 
   Photon loss from a dual-rail or polarization encoding maps the qubit outside its two-dimensional codespace into a vacuum state, so it is naturally modeled as an erasure rather than as a qubit amplitude-damping channel \cite[Ch. 1]{preset:GottesmanBook}.
 
-  For Deutsch''s  problem specifically, this code protects against errors resulting in states that have the correct photon number, but in the wrong modes \cite{arxiv:quant-ph/9505011}.
+  For Deutsch''s problem specifically, post-selection also rejects outputs with the correct photon number but a misplaced scratch-pad photon, while a misplaced photon in the query qubit goes undetected \cite{arxiv:quant-ph/9505011}.
 
 features:
   encoders:
     - 'Optimal control pulses \cite{arxiv:2311.04423}'
   general_gates:
     - 'General gates are performed using two-body Hamiltonian rotations \cite{arxiv:quant-ph/0103039,arxiv:quant-ph/0210072}.'
-    - 'Bosonic gates include beamsplitters \cite{doi:10.1038/s41467-023-41104-0} and Kerr nonlinearities. In particular, a cross Kerr rotation at angle \(\pi\) induces a \(CZ\) gate. Universal quantum computing can be achieved using the KLM protocol \cite{doi:10.1038/35051009} with only linear optical elements and photon detectors.'
-    - 'Photon-number-conserving universal quantum logic can be implemented using continuous-time quantum walks on dual-rail transmon arrays \cite{doi:10.1038/s41534-025-01147-1}.'
+    - 'Bosonic gates include beamsplitters \cite{arxiv:2303.00959} and Kerr nonlinearities. In particular, a cross Kerr rotation at angle \(\pi\) induces a \(CZ\) gate. Universal quantum computing can be achieved using the KLM protocol \cite{doi:10.1038/35051009} with only linear optical elements and photon detectors.'
+    - 'Photon-number-conserving universal quantum logic can be implemented using continuous-time quantum walks on dual-rail transmon arrays \cite{arxiv:2501.08904}.'
     - 'Dynamical-decoupling protocols \cite{arxiv:quant-ph/0112054,arxiv:quant-ph/0210072,arxiv:0712.1480}.'
     - 'A probabilistic CZ gate via a non-linear sign-shift gate, which transforms the Fock states \( \alpha|0\rangle+\beta|1\rangle+\gamma|2\rangle\) into \(\alpha|0\rangle+\beta|1\rangle-\gamma|2\rangle \), followed by measurement \cite{arxiv:quant-ph/0307015}.'
-    - 'Error-detecting \(CCZ\) and \(cSWAP\) gates using three-level ancilla \cite{arxiv:2212.11196}.'
-    - 'Cavity-assisted bias-preserving CNOT gate \cite{arxiv:2503.10935}.'
+    - 'Error-detecting logical \(ZZ(\theta)\) gate built from an ancilla-controlled joint-parity unitary, using a three-level ancilla and a beamsplitter between one mode of each qubit \cite[Appx. A]{arxiv:2212.11196}.'
+    - 'Bias-preserving error-detectable SWAP-Wait-SWAP \(CZ\) gate, which temporarily swaps a control-qubit excitation into a coupler mode that has a cross-Kerr coupling to the target qubit \cite{arxiv:2503.10935}.'
 
   fault_tolerance:
-    - 'Dual-rail qubits can be used to convert leakage and \hyperref[topic:ad]{AD} noise into erasure noise \cite{arxiv:0710.1052,arxiv:2208.05461}.'
+    - 'Dual-rail qubits can be used to convert leakage and \hyperref[topic:ad]{AD} noise into erasure noise \cite[Lemma 1]{arxiv:1001.2356}\cite{arxiv:2208.05461}.'
 
 realizations:
   - 'The dual-rail code is ubiquitous in linear-optical quantum devices and is behind the KLM protocol, one of the first proposals for fault-tolerant computation.
     See reviews \cite{arxiv:quant-ph/0512104,arxiv:quant-ph/0512071,arxiv:1907.06331} for more details.'
-  - 'Superconducting circuit devices: Gates have been demonstrated in the Schoelkopf group at Yale University \cite{doi:10.1038/s41467-023-41104-0}. Error detection has been demonstrated in 3D cavities in the Devoret group at Yale University \cite{arxiv:2311.04423} and Amazon Web Services \cite{arxiv:2307.08737} using transmon qubits, following earlier theoretical proposals \cite{arxiv:2212.12077,arxiv:2208.05461}. GHZ and Bell states as well as universal gates have been implemented on a four-qubit dual-rail code by the Yu group \cite{arxiv:2504.12099}. Logical readout in 3D cavities has been demonstrated by Quantum Circuits Inc. \cite{arxiv:2307.03169}. Cavity-assisted bias-preserving CNOT gate has been demonstrated \cite{arxiv:2503.10935}.'
+  - 'Superconducting circuit devices: Gates have been demonstrated in the Schoelkopf group at Yale University \cite{arxiv:2303.00959}. Error detection has been demonstrated in 3D cavities in the Devoret group at Yale University \cite{arxiv:2311.04423} and in pairs of resonantly coupled tunable transmons at Amazon Web Services \cite{arxiv:2307.08737}. These experiments follow earlier theoretical proposals \cite{arxiv:2212.12077,arxiv:2208.05461}. GHZ and Bell states as well as universal gates have been implemented on a four-qubit dual-rail code by the Yu group \cite{arxiv:2504.12099}. Logical readout in 3D cavities has been demonstrated by Quantum Circuits Inc. \cite{arxiv:2307.03169}. The SWAP-Wait-SWAP \(CZ\) gate has been demonstrated between dual-rail cavity qubits by Quantum Circuits Inc. \cite{arxiv:2503.10935}.'
   - 'Photonic platforms: state preparation and measurement fidelity of \(99.98\%\) in the C telecom band by PsiQuantum \cite{arxiv:2404.17570}.'
 
 # notes:
@@ -57,24 +57,26 @@ relations:
       detail: 'The two-mode binomial code for \(S=N=0\) reduces to the dual-rail code.'
   cousins:
     - code_id: oscillators_concatenated
-      detail: 'The KLM protocol, one of the first protocols for fault-tolerant quantum computation, utilizes concatenations of the dual-rail code with a stabilizer code such as the Steane code \cite{doi:10.1038/35051009,arxiv:quant-ph/0405112,arxiv:quant-ph/0502101}. Concatenating the dual-rail code with an \([[n,k,d]]\) stabilizer code yields an \([[2n,k,d]]\) constant-excitation code \cite{arxiv:2010.00538} that protects against \(d-1\) \hyperref[topic:ad]{AD} errors \cite{arxiv:1001.2356}. Using the concatenation convention of the Zoo, concatenating the inner dual-rail code with an outer single-mode bosonic code yields several gates that are independent of the outer code \cite{arxiv:1605.09278}.'
+      detail: 'The KLM protocol, one of the first protocols for fault-tolerant quantum computation, utilizes concatenations of the dual-rail code with a stabilizer code such as the Steane code \cite{doi:10.1038/35051009,arxiv:quant-ph/0405112,arxiv:quant-ph/0502101}. Concatenating the dual-rail code with an \([[n,k,d]]\) stabilizer code yields an \([[2n,k,d'']]\) constant-excitation code with \(d\leq d''\leq 2d\) \cite{arxiv:2010.00538}\cite[Thm. 14]{arxiv:2011.00197} that protects against \(d-1\) \hyperref[topic:ad]{AD} errors \cite{arxiv:1001.2356}. Using the concatenation convention of the Zoo, concatenating the inner dual-rail code with an outer single-mode bosonic code yields several gates that are independent of the outer code \cite{arxiv:1605.09278}.'
     - code_id: steane
       detail: 'The KLM protocol, one of the first protocols for fault-tolerant quantum computation, utilizes concatenations of the dual-rail code with a stabilizer code such as the Steane code \cite{doi:10.1038/35051009,arxiv:quant-ph/0405112,arxiv:quant-ph/0502101}.' 
     - code_id: single-mode
       detail: 'Using the concatenation convention of the Zoo, concatenating the inner dual-rail code with an outer single-mode bosonic code yields several gates that are independent of the outer code \cite{arxiv:1605.09278}.'
     - code_id: ampdamp
-      detail: 'Dual-rail qubits can be used to convert leakage and \hyperref[topic:ad]{AD} noise into erasure noise \cite{arxiv:0710.1052,arxiv:2208.05461}. Concatenating the dual-rail code with an \([[n,k,d]]\) stabilizer code yields an \([[2n,k,d]]\) constant-excitation code \cite{arxiv:2010.00538} that protects against \(d-1\) \hyperref[topic:ad]{AD} errors \cite{arxiv:1001.2356}.'
+      detail: 'Dual-rail qubits can be used to convert leakage and \hyperref[topic:ad]{AD} noise into erasure noise \cite[Lemma 1]{arxiv:1001.2356}\cite{arxiv:2208.05461}. Concatenating the dual-rail code with an \([[n,k,d]]\) stabilizer code yields an \([[2n,k,d'']]\) constant-excitation code with \(d\leq d''\leq 2d\) \cite{arxiv:2010.00538}\cite[Thm. 14]{arxiv:2011.00197} that protects against \(d-1\) \hyperref[topic:ad]{AD} errors \cite{arxiv:1001.2356}.'
     - code_id: quantum_parity
       detail: 'An \([[8,1,2]]\) QPC correcting a single \hyperref[topic:ad]{AD} error is equivalent to a concatenation of the \(\{|\overline{01}\rangle,|\overline{11}\rangle\}\) (constant-excitation) subcode of the \([[4,2,2]]\) code with the dual-rail code \cite{arxiv:quant-ph/0103042,arxiv:quant-ph/0501184,arxiv:2010.00538}. More generally, an \([[m^2,1,m]]\) QPC corrects \(m-1\) \hyperref[topic:ad]{AD} errors \cite{arxiv:1001.2356}.'
     - code_id: stab_4_2_2
       detail: 'An \([[8,1,2]]\) QPC correcting a single \hyperref[topic:ad]{AD} error is equivalent to a concatenation of the \(\{|\overline{01}\rangle,|\overline{11}\rangle\}\) (constant-excitation) subcode of the \([[4,2,2]]\) code with the dual-rail code \cite{arxiv:quant-ph/0103042,arxiv:quant-ph/0501184,arxiv:2010.00538}. More generally, an \([[m^2,1,m]]\) QPC corrects \(m-1\) \hyperref[topic:ad]{AD} errors \cite{arxiv:1001.2356}.'
     - code_id: cluster_state
-      detail: 'The KLM protocol can be combined with cluster states in various ways to yield MBQC protocols \cite{arxiv:quant-ph/0303008,arxiv:quant-ph/0402005,arxiv:quant-ph/0405157}; see review \cite{arxiv:1907.06331}.'
+      detail: 'The KLM protocol can be combined with cluster states in various ways to yield MBQC protocols \cite{arxiv:quant-ph/0303008,arxiv:quant-ph/0402005}. Photonic cluster states can also be built without KLM teleported gates, by probabilistic fusion (i.e., parity-check) measurements on polarization-entangled Bell pairs \cite{arxiv:quant-ph/0405157}. See Ref. \cite{arxiv:1907.06331} for a review.'
     - code_id: quantum_repetition
       detail: 'The dual-rail code is an error space of the quantum repetition code for \(n=2\) and is stabilized by \(-ZZ\).'
 
 _meta:
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-11-14'
     - user_id: VictorVAlbert

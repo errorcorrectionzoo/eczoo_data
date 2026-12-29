@@ -14,7 +14,7 @@ introduced: '\cite{arxiv:2003.05451}'
 description: |
   An approximate quantum error-correcting code that protects the encoded interior of a black hole from computationally bounded exterior observers.
   Under the assumption that the Hawking radiation emitted by an old black hole is pseudorandom, there exists a subspace of the radiation system that encodes the black hole interior, entangled with the late outgoing Hawking quanta.
-  The logical operators of this code, called ghost operators in \cite{arxiv:2003.05451}, commute with efficient operations acting on the radiation, protecting the interior up to corrections exponentially small in the black hole's entropy.
+  The logical operators of this code, called ghost operators in \cite{arxiv:2003.05451}, commute with efficient, low-Kraus-rank operations acting on the radiation, protecting the interior up to corrections exponentially small in the black hole's entropy.
   The construction is state dependent: the encoding depends on the state that collapsed to form the black hole \cite{arxiv:2003.05451}.
 
   The code was analyzed in a toy model in which a polynomial-size qubit circuit prepares the radiation and the remaining black hole \cite[Sec. 5]{arxiv:2003.05451}.
@@ -22,6 +22,7 @@ description: |
 
 protection: |
   Protection relies on the pseudorandomness of the radiation and on restricting noise to efficient quantum computations acting on the radiation alone.
+  The noise must also have Kraus rank much smaller than the Hilbert-space dimension of the remaining black hole \cite[Sec. 7.2]{arxiv:2003.05451}.
   Such operations commute with the interior logical algebra up to errors exponentially small in the remaining black-hole entropy \cite{arxiv:2003.05451}.
 
 
@@ -30,10 +31,16 @@ relations:
     - code_id: qubits_into_qubits
     - code_id: holographic
       detail: 'The robustness of KPT codes does not rely on arguments from holographic duality, but such codes do aim to describe interiors of black holes.'
+    - code_id: approximate_qecc
+      detail: 'KPT codes are approximate QECCs whose ghost logical operators commute with efficient, low-Kraus-rank radiation operations up to corrections exponentially small in the black-hole entropy \cite{arxiv:2003.05451}.'
 
 
 _meta:
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-12-09'
     - user_id: VictorVAlbert

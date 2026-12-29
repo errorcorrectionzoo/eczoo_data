@@ -22,7 +22,8 @@ description: |
   For example, for a binary \(q=2\) code with one logical bit (\(K=2\)) and \(t=1\), the bound becomes \(n+1 \leq 2^{n-1}\).
   Perfect codes are those for which balls of Hamming radius \(t\) exactly fill the space of all \(n\) \(q\)-ary strings.
 
-  Any perfect linear code over \(\mathbb{F}_q\) is either a repetition code, a Hamming code, or a binary or ternary Golay code \cite[Thm. 3.3.1]{preset:HKSclass}\cite{doi:10.1016/S0019-9958(77)90519-8}.
+  The trivial perfect codes are codes with a single codeword, the space of all \(q\)-ary strings of length \(n\), and binary repetition codes of odd length \cite[Sec. 3.3.1]{preset:HKSclass}.
+  Any nontrivial perfect linear code over \(\mathbb{F}_q\) is a Hamming code or a binary or ternary Golay code \cite[Thm. 3.3.1]{preset:HKSclass}\cite{doi:10.1137/0124010}\cite{manual:{V. A. Zinoviev and V. K. Leontiev, “On non-existence of perfect codes over Galois fields”, Problems of Control and Information Theory 2, 123–132 (1973)}}.
   If \(q\) is a prime power, any nontrivial perfect unrestricted code that is not equivalent to a linear code has the same length, size, and minimum distance as a Hamming code \cite[Thm. 3.3.1]{preset:HKSclass}; see \cite[pg. 100]{preset:HKSdesigns} for more details.
   There are many nonlinear perfect codes \cite{doi:10.1147/rd.31.0025,doi:10.1016/S0019-9958(68)90167-8,manual:{B. Lindström, “On group and nongroup perfect codes in q symbols”, Mathematica Scandinavica 25(2), 149-158 (1969)},doi:10.1016/0012-365X(84)90121-3,doi:10.1137/0607013,doi:10.1007/BF02579339,manual:{J. M. Laborde and M. Schützenberger, “Une nouvelle famille de codes binaires, parfaits, non linéaires”, Comptes rendus des séances de l'Académie des sciences, Série 1, Mathématique 297(1), 67-70 (1983)},preset:Vasilyev62,preset:Krotov00,doi:10.1137/0604040,doi:10.1109/18.335887,arxiv:math/0608278,arxiv:0806.2513}.
 
@@ -36,12 +37,20 @@ relations:
       detail: 'Perfect codes and extended perfect codes are completely regular \cite{arxiv:1703.08684}.'
     - code_id: covering
       detail: 'Perfect codes are covering codes with the minimum number of codewords.'
+    - code_id: univ_opt_q-ary
+      detail: 'Perfect codes are LP universally optimal, minimizing all completely monotonic potentials among codes of the same size and length \cite{arxiv:1212.1913}.'
+    - code_id: orthogonal_array
+      detail: 'A perfect code is an orthogonal array whose strength is one less than the smallest root of its Lloyd polynomial \cite{doi:10.1016/S0019-9958(73)80007-5}.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-28'
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

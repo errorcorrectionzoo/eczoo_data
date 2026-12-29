@@ -28,7 +28,10 @@ protection: |
     G H^{\text{T}} = 0 \mod 2~.
   \end{align}
 
-  The decision problem corresponding to finding the minimum distance is also \(NP\)-complete \cite{doi:10.1109/18.641542}, and approximating the weight enumerator is \(\#P\)-complete \cite{arxiv:cs/0304044}.
+  The decision problem corresponding to finding the minimum distance is also \(NP\)-complete \cite{doi:10.1109/18.641542}.
+  Approximating the weight enumerator of an \([n,k]\) code to within additive error \(2^{\alpha n}\) is \(\#P\)-hard under Turing reductions \cite{arxiv:cs/0304044}.
+  This holds for any constant \(0<\alpha<1\) when the evaluation point \(e^{i\pi\phi}\), with rational \(\phi\), is part of the input \cite[Cor. 1]{arxiv:cs/0304044}.
+  At the single point \(e^{i\pi/4}\), it holds for \(0<\alpha<\log_2|1+e^{i\pi/4}|\approx 0.88\) \cite[Cor. 2]{arxiv:cs/0304044}.
 
   There are several standard procedures for increasing or decreasing the length of an \([n,k,d]\) code \cite[Ch. 1]{preset:MacSlo}:
   \begin{enumerate}[(1)]
@@ -43,14 +46,15 @@ features:
   rate: |
     A family of linear codes \(C_i = [n_i,k_i,d_i]\) is \textit{asymptotically good} if the asymptotic rate \(\lim_{i\to\infty} k_i/n_i\) and asymptotic distance \(\lim_{i\to\infty} d_i/n_i\) are both positive. Nearly all good linear binary codes for the asymmetric channel are also good for the symmetric channel \cite{preset:Varshamov65}; this is not the case for non-binary codes \cite{arxiv:1310.7536}.
 
-    Binary linear codes on \(D\)-dimensional Euclidean lattices are limited by the \textit{classical Bravyi-Poulin-Terhal (BPT) bound} \cite{arxiv:0909.5200,arxiv:2309.16411}, which states that \(d = O(n^{1-1/D})\) and that \(k d^{1/D} = O(n)\) (using \hyperref[topic:asymptotics]{asymptotic notation}). 
+    Binary linear codes on \(D\)-dimensional Euclidean lattices are limited by the \textit{classical Bravyi-Poulin-Terhal (BPT) bound} \cite{arxiv:0909.5200,arxiv:2309.16411}, which states that \(k d^{1/D} = O(n)\) (using \hyperref[topic:asymptotics]{asymptotic notation}). 
     This bound is the classical analogue of the \hyperref[topic:bpt-bound]{BPT bound} for qubit stabilizer codes and the \hyperref[topic:subsystem-bt-bound]{subsystem BT bound} for subsystem qubit stabilizer codes.
 
 
   decoders:
     - 'Decoding an arbitrary linear binary code is \(NP\)-complete \cite{doi:10.1109/TIT.1978.1055873,manual:{G. S. Evseev, “Complexity of decoding for linear codes”, Problems of Information Transmission 19(1), 1-6 (1983)}}.'
     - 'Slepian''s standard-array decoding \cite{doi:10.1002/j.1538-7305.1960.tb03958.x}.'
-    - 'Recursive maximum likelihood decoding \cite{arxiv:1408.1310}.'
+    - 'Recursive maximum-likelihood decoding \cite{doi:10.1109/18.661515}.'
+    - 'Two-phase maximum-likelihood soft-decision decoding based on trellises of a supercode \cite{arxiv:1408.1310}.'
     - 'Deep learning \cite{arxiv:1607.04793} and a transformer graph neural net (GNN) for soft decoding \cite{arxiv:2203.14966}.'
     - 'Chase decoding, which uses channel measurement information \cite{doi:10.1109/TIT.1972.1054746}.'
 # Decoding being NP hard is discussed in Bruss Leuchs
@@ -80,6 +84,10 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-08-24'
     - user_id: VictorVAlbert

@@ -18,17 +18,19 @@ description: |
 features:
   decoders:
     - 'Efficient probabilistic decoder \cite{manual:{P. Gaborit, G. Murat, O. Ruatta, and G. Zemor, “Low rank parity check codes and their application to cryptography”, in Proceedings of the Workshop on Coding and Cryptography WCC (2013)}}.'
-    - 'Mixed decoder \cite{doi:10.1007/978-3-319-11659-4_6}.'
+    - 'Mixed decoder \cite{arxiv:1606.00629}.'
 
 
 realizations:
   - 'Cryptosystem \cite{manual:{P. Gaborit, G. Murat, O. Ruatta, and G. Zemor, “Low rank parity check codes and their application to cryptography”, in Proceedings of the Workshop on Coding and Cryptography WCC (2013)}} that is a rank-metric analogue of NTRU \cite{doi:10.1007/BFb0054868} and MDPC \cite{doi:10.1109/ISIT.2013.6620590} cryptosystems.'
-  - 'Post-quantum cryptography \cite{doi:10.1007/978-3-319-11659-4_6}.'
+  - 'Post-quantum cryptography \cite{arxiv:1606.00629}.'
 
 
 relations:
   parents:
     - code_id: rank_metric
+    - code_id: q-ary_linear
+      detail: 'LRPC codes are \(\mathbb{F}_{q^m}\)-linear codes whose parity-check entries span a low-dimensional \(\mathbb{F}_q\)-subspace of \(\mathbb{F}_{q^m}\), with errors measured in the rank metric.'
   cousins:
     - code_id: ldpc
       detail: 'LRPC codes are rank-metric analogues of LDPC codes \cite{manual:{P. Gaborit, G. Murat, O. Ruatta, and G. Zemor, “Low rank parity check codes and their application to cryptography”, in Proceedings of the Workshop on Coding and Cryptography WCC (2013)}}.'
@@ -38,6 +40,10 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: MazinKarjikar

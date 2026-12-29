@@ -33,7 +33,7 @@ description: |
           \\
       \(\Theta (\sqrt{n}/\log n)\) & \(\Omega (\sqrt{n} \log n)\) & \hyperref[code:ramanujan_tensor_product]{high-dimensional expander (HDX)}
           \\
-      \(\Theta (\sqrt{n})\) & \(\Omega (\sqrt{n} \log^c n)\) & \hyperref[code:iterated_ramanujan]{tensor-product HDX}
+      \(\Theta (\sqrt{n}/\log^{c/2} n)\) & \(\Omega (\sqrt{n} \log^{c/2} n)\) & \hyperref[code:iterated_ramanujan]{tensor-product HDX}
           \\
       \(\Theta (n^{3/5}/\text{polylog}(n) )\) & \(\Omega (n^{3/5}/\text{polylog}(n) )\) & \hyperref[code:fiber_bundle]{fiber-bundle}
           \\
@@ -65,7 +65,7 @@ protection: |
 features:
   decoders:
     - 'Non-binary decoding algorithm for CSS-type QLDPC codes \cite{doi:10.1109/ACCESS.2015.2503267}.'
-    - 'GD-CSS Decoder for Galois-qudit CSS QLDPC codes \cite{arxiv:2507.11534,manual:{K. Kasai, “GD-CSS Decoder (Quantum Error Correction using Non-binary LDPC over GF(q)) Software Package”, 2025 \href{https://github.com/kasaikenta/gd-css-decoder}{URL}}}'
+    - 'GD-CSS Decoder for Galois-qudit CSS QLDPC codes \cite{manual:{K. Kasai, “GD-CSS Decoder (Quantum Error Correction using Non-binary LDPC over GF(q)) Software Package”, 2025 \href{https://github.com/kasaikenta/gd-css-decoder}{URL}}}.'
 
 notes:
   - 'Infleqtion QLDPC software library for estimating distance and creating various qubit and Galois-qudit QLDPC CSS codes \cite{manual:{M. A. Perlin, qLDPC Software Package, 2023 \href{https://github.com/Infleqtion/qLDPC}{URL}}}'
@@ -79,14 +79,12 @@ relations:
       detail: 'QLDPC codes are QLWC codes for which the number of stabilizer generators that each site participates in is bounded by a constant as \(n\to\infty\).'
   cousins:
     - code_id: quantum_locally_recoverable
-      detail: 'Finite-dimensional block QLDPC stabilizer codes are QLRCs whose locality \(r \leq w\), where \(w\) is the maximum stabilizer-generator weight \cite{arxiv:2311.08653}.'
+      detail: 'Finite-dimensional block QLDPC stabilizer codes of distance at least two are QLRCs whose locality is bounded by a constant multiple of the maximum stabilizer-generator weight \(w\) \cite{arxiv:2311.08653}.'
     - code_id: q-ary_ldpc
-      detail: 'Galois-qudit QLDPC codes are quantum analogues of \(q\)-ary LDPC codes.'
+      detail: 'QLDPC codes are quantum analogues of \(q\)-ary LDPC codes, with sparse stabilizer generators in place of sparse parity checks.'
     - code_id: topological
       detail: 'Topological codes are not generally defined using Pauli strings or their qudit and bosonic generalizations. However, for appropriate tessellations, the codespace is the ground-state subspace of a geometrically local Hamiltonian. In this sense, topological codes are QLDPC codes. Geometrically local commuting-projector code Hamiltonians on Euclidean manifolds are stable with respect to small perturbations when they satisfy the \hyperref[topic:tqo]{TQO conditions}, meaning that a notion of a phase can be defined \cite{arxiv:1001.4363,arxiv:1001.0344,arxiv:1810.02428,arxiv:2010.15337}.
         This notion can be extended to semi-hyperbolic manifolds \cite{arxiv:2405.19412} and non-geometrically local QLDPC codes exhibiting check soundness \cite{arxiv:2411.01002} (see also \cite{arxiv:2411.02384}).'
-    - code_id: dynamic_gen
-      detail: 'QLDPC codes can arise from a dynamical process \cite{arxiv:2004.09560}.'
     - code_id: hamiltonian
       detail: 'QLDPC code Hamiltonians can be simulated, with the help of perturbation theory, by two-dimensional Hamiltonians with non-commuting terms whose interactions scale with \(n\) \cite{arxiv:2308.13277}.'
 
@@ -95,6 +93,10 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

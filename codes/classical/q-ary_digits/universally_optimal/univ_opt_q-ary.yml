@@ -8,20 +8,21 @@ physical: q-ary_digits
 logical: q-ary_digits
 
 name: 'Universally optimal \(q\)-ary code'
-introduced: '\cite{preset:Levenshtein83,doi:10.1109/18.412678,doi:10.1007/BF00053379,preset:HPLevBounds,doi:10.1007/s10623-016-0286-4,doi:10.1109/18.915662,arxiv:1212.1913}'
+introduced: '\cite{preset:Levenshtein83,doi:10.1109/18.412678,doi:10.1007/BF00053379,preset:HPLevBounds,arxiv:1510.03406,doi:10.1109/18.915662,arxiv:1212.1913}'
 
 description: |
-  A \(q\)-ary code that (weakly) minimizes all completely monotonic potentials on Hamming space \cite{arxiv:1212.1913}.
-  Equivalently, its binomial moments are minimal among all codes with the same size and block length \cite[Lemma 4]{arxiv:1212.1913}.
+  A \(q\)-ary code that (weakly) minimizes a broad class of potential energies on Hamming space that are completely monotone functions of the distance.
+  In the strictest sense, the class contains all potentials that are completely monotonic in the discrete sense of Ref. \cite{arxiv:1212.1913}, and the condition is equivalent to minimal binomial moments among all codes with the same size and block length \cite[Lemma 4]{arxiv:1212.1913}.
+  Other works use potentials that are completely monotone functions on \((0,n]\) in the continuous sense, a narrower class \cite{arxiv:1510.03406}.
 
   All codes that attain the linear programming (LP) bound by Delsarte \cite{preset:Delsarte72} are universally optimal \cite{arxiv:1212.1913}.
   Such codes are called \textit{LP universally optimal} or \textit{extremal}.
   If universal optimality is proved by these LP bounds, then deleting any one codeword yields another universally optimal code \cite[Thm. 2]{arxiv:1212.1913}.
-  However, not all universally optimal codes attain the Delsarte LP bound (for example, the \([23,12,7]\) Golay code \cite[Table 12.1]{preset:HKSbounds}\cite{arxiv:1212.1913}).
+  However, not all universally optimal codes are LP universally optimal, e.g., the binary code \(\{00,01,11\}\) \cite[Sec. VI]{arxiv:1212.1913}.
   See \cite[Table 12.1]{preset:HKSbounds}\cite[Table 1]{arxiv:1212.1913} for a list of (LP) universally optimal codes.
   See \cite[Sec. 12.3]{preset:HKSbounds} for further discussion.
 
-  All codes that attain the Levenshtein bound \cite{preset:Levenshtein83,doi:10.1109/18.412678,doi:10.1007/BF00053379,preset:HPLevBounds}, which estimates the solution to Delsarte's linear program, are universally optimal \cite{doi:10.1007/s10623-016-0286-4}; see \cite[Thm. 12.3.23]{preset:HKSbounds}.
+  All codes that attain the Levenshtein bound \cite{preset:Levenshtein83,doi:10.1109/18.412678,doi:10.1007/BF00053379,preset:HPLevBounds}, which estimates the solution to Delsarte's linear program, are universally optimal in the continuous sense \cite{arxiv:1510.03406}; see \cite[Thm. 12.3.23]{preset:HKSbounds}.
   However, not all universally optimal codes attain the Levenshtein bound.
 
 
@@ -35,6 +36,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

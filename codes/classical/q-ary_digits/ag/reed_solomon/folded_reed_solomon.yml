@@ -14,7 +14,7 @@ introduced: '\cite{doi:10.1109/TIT.2003.819333}'
 description: |
   A code obtained from an RS code by bundling consecutive symbols into larger alphabet symbols. This preserves the algebraic structure of the parent RS code while lowering the block length over an extension alphabet, and it is a key ingredient in capacity-approaching list-decoding constructions.
 
-  An \([n/m,k]_{q^m}\) FRS code is obtained from an \([n,k]_q\) RS code by grouping consecutive evaluations, thereby reducing the block length over a larger alphabet. In this case, the evaluation points are powers of a field element \(\gamma\), namely \(\gamma^0,\gamma^1,\ldots,\gamma^{n-1}\). Each codeword \(\mu\) of an \(m\)-folded RS code is a string of \(n/m\) symbols, with each symbol being a block of values of a polynomial \(f_\mu\) at consecutive powers of \(\gamma\),
+  An \((n/m,q^k)_{q^m}\) FRS code is obtained from an \([n,k]_q\) RS code by grouping \(m\) consecutive evaluations, thereby reducing the block length over a larger alphabet while preserving the rate \(k/n\) \cite[Sec. 2.1]{arxiv:cs/0511072}. In this case, the evaluation points are powers of a field element \(\gamma\), namely \(\gamma^0,\gamma^1,\ldots,\gamma^{n-1}\). Each codeword \(\mu\) of an \(m\)-folded RS code is a string of \(n/m\) symbols, with each symbol being a block of values of a polynomial \(f_\mu\) at consecutive powers of \(\gamma\),
   \begin{align}
   \begin{split}
     \mu\to&\Big(\left(f_{\mu}(\gamma^{0}),\cdots,f_{\mu}(\gamma^{m-1})\right),\left(f_{\mu}(\gamma^{m}),\cdots,f_{\mu}(\gamma^{2m-1})\right)\cdots\\&\cdots,\left(f_{\mu}(\gamma^{n-m}),\cdots,f_{\mu}(\gamma^{n-1})\right)\Big)~.
@@ -25,8 +25,7 @@ features:
   rate: 'FRS codes achieve relaxed generalized Singleton bounds \cite{arxiv:2408.15925}.'
   decoders:
     - 'Guruswami and Rudra \cite{arxiv:cs/0511072,manual:{A. Rudra, “List Decoding and Property Testing of Error Correcting Codes”, PhD thesis, University of Washington, 2007}} achieved list-decoding up to \(1-\frac{k}{n}-\epsilon\) fraction of errors using the Parvaresh-Vardy algorithm \cite{doi:10.1109/SFCS.2005.29}; see Ref. \cite{arxiv:1106.0436} for a randomized construction.'
-    - 'List-decoding works up to the Johnson bound using the Guruswami-Sudan algorithm \cite{arxiv:2103.07930}.'
-    - 'Folded RS codes, concatenated with suitable inner codes, can be efficiently list-decoded up to the Blokh-Zyablov bound \cite{arxiv:cs/0511072,doi:10.1109/TIT.2008.2008124}.'
+    - 'Concatenations of FRS outer codes with suitable inner codes can be efficiently list-decoded up to the Zyablov bound \cite[Sec. 5.2]{arxiv:cs/0511072}. Multilevel concatenations of several FRS outer codes with a nested list-decodable inner code can be efficiently list-decoded up to the larger Blokh-Zyablov bound \cite{doi:10.1109/TIT.2008.2008124}.'
 
 notes:
   - 'See the book \cite{manual:{V. Guruswami, A. Rudra, and M. Sudan, \emph{Essential coding theory} (2012) \href{https://cse.buffalo.edu/faculty/atri/courses/coding-theory/book/}{URL}}} for an introduction to FRS codes.'
@@ -34,8 +33,13 @@ notes:
 
 relations:
   parents:
+    - code_id: polynomial_ideal
+      detail: 'FRS codes are polynomial-ideal codes whose \(i\)th symbol is the residue modulo \(\prod_{j=0}^{m-1}(x-\gamma^{(i-1)m+j})\), the product of the linear polynomials of the RS evaluation points folded into that symbol \cite[Sec. 3.1]{arxiv:2103.07930}.'
+  cousins:
+    - code_id: interleaved_reed_solomon
+      detail: 'An \(m\)-folded RS code is the subcode of an \(m\)-interleaved RS code whose \(j\)th polynomial is \(f(\gamma^{j-1}x)\) for a single message polynomial \(f\).'
     - code_id: group
-      detail: 'FRS codes are polynomial ideal codes whose corresponding polynomial is a product of the polynomials of the RS codes that are being folded \cite{arxiv:2103.07930}.'
+      detail: 'Unfolding an FRS code of length \(n=q-1\) with primitive \(\gamma\) gives a cyclic RS code, which is an Abelian group-algebra code \cite[Exam. 16.4.9]{preset:HKSalgebra}.'
 
 # - code_id: q-ary_linear
 #   detail: 'Folding an RS code yields a code that is no longer linear over \(\mathbb{F}_q\) but is linear over \(\mathbb{F}_{q^m}\).'
@@ -44,6 +48,10 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

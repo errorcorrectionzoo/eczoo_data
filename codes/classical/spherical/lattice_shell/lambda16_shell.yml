@@ -10,7 +10,7 @@ logical: reals
 name: '\(\Lambda_{16}\) lattice-shell code'
 
 description: |
-  Spherical code whose codewords are points on the \(\Lambda_{16}\) Barnes-Wall lattice normalized to lie on the unit sphere.
+  Spherical code whose codewords are the vectors of one or more shells of the \(\Lambda_{16}\) Barnes-Wall lattice, normalized to lie on the unit sphere.
 
   The minimal shell of the lattice yields the \((16,4320,1)\) code.
 
@@ -18,17 +18,21 @@ description: |
 relations:
   parents:
     - code_id: lattice_shell
-    - code_id: sidelnikov
-      detail: 'The minimal \(\Lambda_{16}\) lattice-shell code is equivalent to the real Clifford subgroup-orbit code for \(n=16\).'
+    - code_id: spherical_design
+      detail: 'Every shell of the \(\Lambda_{16}\) lattice is a union of orbits of its automorphism group, an index-two subgroup of the \hyperref[topic:clifford]{real Clifford group}, so it forms a spherical 7-design \cite{doi:10.1023/A:1018723416627}. Every union of shells is also a spherical 7-design.'
   cousins:
     - code_id: lambda16
-      detail: 'The \(\Lambda_{16}\) lattice-shell code is obtained from a shell of the \(\Lambda_{16}\) lattice.'
+      detail: 'The \(\Lambda_{16}\) lattice-shell code is obtained from one or more shells of the \(\Lambda_{16}\) lattice.'
+    - code_id: sidelnikov
+      detail: 'The minimal \(\Lambda_{16}\) lattice-shell code is equivalent to the real Clifford subgroup-orbit code for \(n=16\) \cite[Sec. 8.10]{preset:EricZin}\cite{arxiv:math/0001038}.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

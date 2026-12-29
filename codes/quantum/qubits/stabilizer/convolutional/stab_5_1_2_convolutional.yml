@@ -11,7 +11,8 @@ name: '\((5,1,2)\)-convolutional code'
 introduced: '\cite{arxiv:quant-ph/0304189}'
 
 description: |-
-  Family of quantum convolutional codes that are 1D lattice generalizations of the five-qubit perfect code, with the former's lattice-translation symmetry being the extension of the latter's cyclic permutation symmetry.
+  Family of rate-\(1/5\) quantum convolutional codes \cite{arxiv:quant-ph/0304189} that are 1D lattice generalizations of the five-qubit perfect code.
+  Each five-qubit unit cell contributes four successive one-site shifts of \(ZXXZ\) as stabilizer generators.
 
   Their stabilizer generators for semi-open boundary conditions are
   \begin{align}
@@ -20,9 +21,10 @@ description: |-
     Z & X & X & Z & I & I & I & \cdots\\
     I & Z & X & X & Z & I & I & \cdots\\
     I & I & Z & X & X & Z & I & \cdots\\
-    \vdots & \vdots & \vdots & \vdots & \vdots & \vdots & \vdots & \ddots
-    \end{array}~.
+    I & I & I & Z & X & X & Z & \cdots
+    \end{array}~,
   \end{align}
+  together with all translations of the last four generators by multiples of five qubits \cite{arxiv:quant-ph/0304189}.
 
 relations:
   parents:
@@ -33,6 +35,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

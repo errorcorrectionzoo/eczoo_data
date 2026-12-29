@@ -28,7 +28,7 @@ features:
     - 'Operators forming the information group can be used to track how logical information is encoded \cite{arxiv:0912.2017}.'
 
   general_gates:
-    - '1D modular-qudit cluster states \cite{arxiv:quant-ph/0304054,arxiv:quant-ph/0512155} are resources for universal MBQC.'
+    - 'Modular-qudit cluster states on 2D lattices are resources for universal MBQC, while those on 1D lattices suffice for arbitrary single-qudit gates \cite{arxiv:quant-ph/0304054,arxiv:quant-ph/0512155}.'
 
 realizations:
   - 'Quantum computation with cluster states has been realized using photons in the time and frequency domains \cite{doi:10.1038/s41567-018-0347-x}.'
@@ -39,9 +39,9 @@ relations:
   parents:
     - code_id: qudit_stabilizer
       detail: 'Modular-qudit cluster-state codes are particular modular-qudit stabilizer codes.
-        Any modular-qudit stabilizer code is equivalent to a graph quantum code for \(G=\mathbb{Z}_q\) via a single-modular-qudit Clifford circuit \cite{arxiv:quant-ph/0111080} (see also \cite{arxiv:quant-ph/0703112}).'
+        Any modular-qudit stabilizer code for prime \(q\) is equivalent to a graph quantum code for \(G=\mathbb{Z}_q\) via a single-modular-qudit Clifford circuit \cite[Thm. 1]{arxiv:quant-ph/0703112} (see also \cite{arxiv:quant-ph/0111080}).'
     - code_id: qudit_cws
-      detail: 'A type of modular-qudit cluster-state code can be built from a modular-qudit cluster state by applying the modular-qudit CWS construction using a linear \(q\)-ary code, in which codewords are obtained by applying modular-qudit \(Z\)-type operators defined by the code to the modular-qudit cluster state; see, e.g., Ref. \cite{arxiv:2304.08363}.'
+      detail: 'A type of modular-qudit cluster-state code can be built from a modular-qudit cluster state by applying the modular-qudit CWS construction using a linear \(q\)-ary code. Its codewords are obtained by applying modular-qudit \(Z\)-type operators defined by the code to the cluster state; see, e.g., Ref. \cite{arxiv:2304.08363} for \(q=2\).'
     - code_id: graph_quantum
       detail: 'Graph quantum codes for \(G=\mathbb{Z}_q\) reduce to modular-qudit cluster-state codes.'
     - code_id: hopf_cluster_state
@@ -49,16 +49,18 @@ relations:
   cousins:
     - code_id: spt
       detail: |
-        Qudit cluster states defined on 1D lattices are representatives of various SPT phases \cite{arxiv:1503.06794}. 
+        Modular-qudit cluster states on 1D lattices, built by alternating \(CZ^x\) and \(CZ^{q-x}\) gates, represent \(\mathbb{Z}_q\times\mathbb{Z}_q\) SPT phases labeled by \(x\) \cite[Prop. 1]{arxiv:1609.07174} (see Ref. \cite{arxiv:1503.06794} for \(q=2\)).
     - code_id: 1d_stabilizer
       detail: |
-        Qudit cluster states defined on 1D lattices are representatives of various 1D SPT phases \cite{arxiv:1503.06794}. 
+        Modular-qudit cluster states on 1D lattices, built by alternating \(CZ^x\) and \(CZ^{q-x}\) gates, represent 1D \(\mathbb{Z}_q\times\mathbb{Z}_q\) SPT phases labeled by \(x\) \cite[Prop. 1]{arxiv:1609.07174} (see Ref. \cite{arxiv:1503.06794} for \(q=2\)).
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

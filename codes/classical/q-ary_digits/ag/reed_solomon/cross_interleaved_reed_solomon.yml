@@ -1,0 +1,45 @@
+#######################################################
+## This is a code entry in the error correction zoo. ##
+##       https://github.com/errorcorrectionzoo       ##
+#######################################################
+
+code_id: cross_interleaved_reed_solomon
+physical: q-ary_digits
+logical: q-ary_digits
+
+name: 'Cross-interleaved RS (CIRS) code'
+short_name: 'CIRS'
+introduced: '\cite{manual:{L. B. Vries and K. Odaka, 1982, June, “CIRC-the error-correcting code for the compact disc digital audio system”. In Audio Engineering Society Conference: 1st International Conference: Digital Audio. Audio Engineering Society},manual:{K. Odaka, Y. Sako, I. Iwamoto, T. Doi, and L. B. Vries, "Error Correctable Data Transmission Method", U.S. Patent US4413340A (1983)}}'
+
+description: |
+  A code constructed from two shortened RS codes and two forms of interleaving. In a 2D array visualization, the columns are codewords of one component code. The other component code runs diagonally, skipping the rows that hold the parity symbols of the column code \cite{preset:HPArray}.
+
+protection: |
+  Can correct burst errors by first decoding one RS component and then treating residual failures as erasures for the other component \cite{preset:HPArray}.
+
+realizations:
+  - 'Compact discs (CDs); see \cite[Sec. 5.6]{doi:10.1017/CBO9780511807077}\cite{preset:HPArray}\cite[Ch. 4]{doi:10.1109/9780470546345}.'
+
+relations:
+  parents:
+    - code_id: q-ary_linear
+      detail: 'The CIRS encoder, built from two shortened RS encoders and two interleavers, is \(\mathbb{F}_q\)-linear.'
+  cousins:
+    - code_id: array
+      detail: 'The CIRS code can also be visualized as a 2D array code \cite{preset:HPArray}.'
+    - code_id: interleaved_reed_solomon
+      detail: 'CIRS codewords can be arranged in a 2D array whose columns are codewords of one shortened RS code. The diagonals, excluding the rows that hold the parity symbols of the column code, are codewords of another shortened RS code \cite{preset:HPArray}.'
+
+
+# Begin Entry Meta Information
+_meta:
+  # Change log - most recent first
+  changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
+    - user_id: VictorVAlbert
+      date: '2026-06-08'
+    - user_id: VictorVAlbert
+      date: '2024-08-14'

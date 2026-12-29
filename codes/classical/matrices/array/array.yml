@@ -19,7 +19,7 @@ description: |
   Each column of a matrix codeword is typically treated as a single codeword coordinate via subpacketization (defined below) and represents a large data block.
   Array codes are denoted by \((n,k,m)\), where \(n\) is the number of nodes, \(k\) is the number of nodes needed to recover the data, and \(m\) is the column dimension of each codeword a.k.a. the subpacketization level.
 
-  Classical array codes also include block and convolutional families whose parity checks run along rows, columns, or diagonals, with applications to burst correction, multitrack magnetic recording, and disk arrays \cite{preset:HPArray}.
+  Related block and convolutional codes whose parity checks run along rows, columns, or diagonals of an array are used for burst correction and multitrack magnetic recording \cite{preset:HPArray}.
 
 protection: |
   Since they are designed to protect against corruption of nodes in a distributed storage network, many array codes are analyzed in terms of their erasure capabilities.
@@ -40,7 +40,7 @@ relations:
     - code_id: distributed_storage
   cousins:
     - code_id: tensor
-      detail: 'Classical block array codes form a subclass of product codes, i.e., tensor-product codes \cite{preset:HPArray}.'
+      detail: 'Tensor products of two single parity-check codes, with parities along rows and columns, are basic examples of array codes, while many other array codes, such as \hyperref[code:evenodd]{EVENODD codes}, also use diagonal parities \cite{preset:HPArray}.'
     - code_id: reed_solomon
       detail: 'RS codes over \(q=2^m\) are used in RAID 6 \cite{preset:Anvin07,preset:DDFspec09}; see \cite{preset:HPArray}.'
 
@@ -49,6 +49,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

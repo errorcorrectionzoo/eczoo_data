@@ -9,10 +9,10 @@ physical: oscillators
 logical: qubits
 
 name: 'Chuang-Leung-Yamamoto (CLY) code'
-introduced: '\cite{doi:10.1103/PhysRevA.56.1114}'
+introduced: '\cite{arxiv:quant-ph/9610043}'
 
 description: |
-  Bosonic Fock-state code that encodes \(k\) qubits into \(n\) oscillators, with each oscillator restricted to having at most \(N\) excitations. Codewords are superpositions of oscillator Fock states which have exactly \(N\) total excitations, and are either uniform (i.e., balanced) superpositions or unbalanced superpositions.
+  Bosonic Fock-state code that encodes a \(K\)-dimensional logical space, often \(k\) qubits, into \(n\) oscillators, with each oscillator restricted to having at most \(N\) excitations. Codewords are superpositions of oscillator Fock states which have exactly \(N\) total excitations, and are either uniform (i.e., balanced) superpositions or unbalanced superpositions.
 
   Codes can be denoted as \([[N,n,2^k,d]]\), which conflicts with \hyperref[code:stabilizer]{stabilizer code} notation.
 
@@ -26,11 +26,13 @@ description: |
 
 
 protection: |
-  Protects against \hyperref[topic:ad]{AD} for up to \(t = d-1\) excitation losses. Defining the \textit{spacing} between two Fock states \(|u_1\cdots u_n\rangle\) and \(|v_1\cdots v_n\rangle\),
+  Protects against \hyperref[topic:ad]{AD} for up to \(t = d-1\) excitation losses provided that all occupation-number moments \(\langle \hat{n}_{j_1} \cdots \hat{n}_{j_s} \rangle\) of order \(s \leq t\) are the same for all codewords \cite[Thm. 1]{arxiv:quant-ph/9610043}.
+  Defining the \textit{spacing} between two Fock states \(|u_1\cdots u_n\rangle\) and \(|v_1\cdots v_n\rangle\),
   \begin{align}
   \text{Spacing}(u,v) = \frac{1}{2}\sum_{i=1}^n |u_i - v_i|,
   \end{align}
-  the code distance \(d\) can be defined as the minimal spacing between Fock states making up the codewords.
+  the code distance \(d\) can be defined as the minimal spacing between Fock states making up different codewords.
+  The distance by itself only ensures that different codewords remain orthogonal after up to \(d-1\) losses \cite[Thm. 2]{arxiv:quant-ph/9610043}.
 
 features:
   rate: 'Code rate is \(\frac{k}{n \log_2(N+1)}\). To correct the loss of up to \(t\) excitations with \(K+1\) codewords, a code exists with scaling \(N \sim t^3 K/2\).'
@@ -54,6 +56,10 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

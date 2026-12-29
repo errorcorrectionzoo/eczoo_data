@@ -45,7 +45,7 @@ protection: |
   An equivalent version of this code can suppress errors in adiabatic quantum computation by being used as an excited-state space of a particular Hamiltonian \cite{arxiv:2412.07764}.
 
 features:
-  magic_scaling_exponent: 'Various magic-state distillation protocols exist for the \([[4,2,2]]\) qubit code and the \(C_6\) code in what are known as Meier-Eastin-Knill (MEK) protocols \cite{arxiv:1204.4221,arxiv:1703.07847}.
+  magic_scaling_exponent: 'Various magic-state distillation protocols exist for the \([[4,2,2]]\) qubit code in what are known as Meier-Eastin-Knill (MEK) protocols \cite{arxiv:1204.4221,arxiv:1703.07847}.
     In the inner/outer-code formulation of Ref. \cite{arxiv:1703.07847}, the \([[4,2,2]]\) code is a hyperbolic self-dual inner code for quadratic distillation.
     For example, the magic-state yield parameter is \(\gamma = \log_2 5 \approx 2.322\) for a protocol using the \([[10,2,2]]\) code \cite[Box 2]{arxiv:1612.07330}; see also \cite[Table IV]{arxiv:1709.02789}.'
 
@@ -66,20 +66,21 @@ features:
     - 'Erasure decoder \cite{arxiv:quant-ph/0306098}.'
 
   fault_tolerance:
-    - 'Preparation of certain states, both magic and non-magic, along with transversal gates can be performed fault-tolerantly, but requires post-selection because the code cannot correct arbitrary single-qubit errors \cite{arxiv:1610.03507}.
-      Magic states can be injected into surface and color codes since the code is a small instance of both \cite{arxiv:2305.13581}.'
-    - 'Knill''s \(C_4/C_6\) architecture uses the \([[4,2,2]]\) code at the first level and the \(C_6\) code at higher levels, together with error-correcting teleportation \cite{arxiv:quant-ph/0410199}. Later work refined the postselected-threshold analysis \cite{arxiv:quant-ph/0608018,arxiv:quant-ph/0703264} (see also Ref. \cite{arxiv:quant-ph/0612073}).'
+    - 'Preparation of the logical stabilizer states \(|\overline{00}\rangle\), \(|\overline{0+}\rangle\), and \((|\overline{00}\rangle+|\overline{11}\rangle)/\sqrt{2}\), along with transversal gates, can be performed fault-tolerantly using five qubits on a ring.
+      It requires post-selection \cite{arxiv:1610.03507}.'
+    - 'The CZ magic state can be prepared with a flag circuit that detects any single error \cite{arxiv:2305.13581}.
+      It can be injected directly into the color code, and into the surface and heavy-hex codes after a fault-tolerant transfer onto two \([[4,1,2]]\) LNCY codes \cite{arxiv:2305.13581}.'
+    - 'Knill''s \(C_4/C_6\) architecture uses the \([[4,2,2]]\) code at the first level and the \(C_6\) code at higher levels, together with error-correcting teleportation \cite{arxiv:quant-ph/0410199}. A positive threshold was later proven for Knill-type postselected schemes \cite{arxiv:quant-ph/0703264} (see also Refs. \cite{arxiv:quant-ph/0608018,arxiv:quant-ph/0612073}).'
     - 'Concatenating quantum Hamming codes on top of the \([[4,2,2]]\) and \(C_6\) codes yields fault-tolerant quantum computation with constant space and quasi-polylogarithmic time overheads \cite{arxiv:2402.09606}. In the optimized protocol of Ref. \cite{arxiv:2402.09606}, a level-five \(C_4/C_6\) code underlies concatenated quantum Hamming codes \(\mathcal{Q}_5,\mathcal{Q}_6,\mathcal{Q}_7,\mathcal{Q}_7\), yielding a \(2.5\%\) threshold and space overheads \(162\) and \(373\) physical qubits per logical qubit at physical error rate \(0.1\%\) for logical CNOT error rates \(10^{-10}\) and \(10^{-24}\), respectively.'
     - 'Fault-tolerant implementation of the Deutsch-Jozsa algorithm \cite{arxiv:2412.04791}.'
 
 
 realizations:
   - 'See also \cite[Tab. I]{arxiv:2412.07670} for more details on each experimental realization.'
-  - 'Trapped-ion device by IonQ \cite{arxiv:1611.06946}.'
+  - 'Trapped-ion device by the Monroe group at the University of Maryland \cite{arxiv:1611.06946}.'
   - 'Logical state preparation and flag-qubit error correction realized in superconducting-circuit devices by IBM \cite{arxiv:1705.09259,arxiv:1705.08957,arxiv:1806.02359,arxiv:2110.04285}.'
   - 'The CZ magic state has been realized on an IBM heavy-hex superconducting circuit device \cite{arxiv:2305.13581}.'
   - 'CPC gadgets for the \([[4,2,2]]\) code have been implemented on the IBM 5Q superconducting device \cite{arxiv:1709.01866}.'
-  - 'An FPGA implementation of the collision clustering decoder \cite{arxiv:2309.05558} realized on a Rigetti superconducting device \cite{arxiv:2410.05202}.'
   - |
     Neutral atom arrays: error detection, erasure correction, and post-selected fault-tolerant circuits demonstrated on 24 logical qubits on a 256-qubit device by Atom Computing and Microsoft Quantum, with each qubit encoded in the \([[4,2,2]]\) code \cite{arxiv:2411.11822}. 
     Post-selected fault-tolerant realization of a benchmarking protocol \cite{arxiv:1610.03507}, preparation of the ground state of the single-impurity Anderson impurity model, and post-selected fault-tolerant logical Bell-state preparation demonstrated on one copy of the \([[4,2,2]]\) code on a device by Infleqtion \cite{arxiv:2412.07670}.
@@ -89,8 +90,11 @@ realizations:
     Stabilizer measurement with a flying ancilla \cite{arxiv:2603.15561}.
     Quantum kernels for a machine-learning differential-equation solver, including non-Clifford logical rotations, by Pasqal \cite{arxiv:2605.21276}.
   - 'The \([[4,2,2]]\) code has been implemented on a star topology using superconducting devices and microwave cavities \cite{arxiv:2503.12869}.'
-  - 'Trapped-ion processor by AQT: modular logical-state teleportation between two four-qubit error-detecting code blocks without mid-circuit measurements \cite{arxiv:2506.22600}.'
+  - 'Trapped-ion processor at the University of Innsbruck: injection of a logical Hadamard gate into the \([[8,3,2]]\) code using an auxiliary \([[4,2,2]]\) block prepared in \(|\overline{+0}\rangle\), without mid-circuit measurements \cite{arxiv:2506.22600}.'
 
+
+notes:
+  - 'Concatenating the \([[4,2,2]]\) code with the \([[6,2,2]]\) \(C_6\) code yields a single-error-correcting code for \(SU(2)\) lattice gauge theory truncated at \(j_{\max}=1/2\) that is locally the \([[12,2,4]]\) carbon code \cite[Sec. VI]{arxiv:2511.13721}.'
 
 relations:
   parents:
@@ -123,12 +127,12 @@ relations:
       detail: 'The toric code can be constructed by arranging \([[4,2,2]]\) tensors on a square lattice and recovering the star and plaquette operators by operator pushing \cite{arxiv:2109.08158}.'
     - code_id: qubit_concatenated
       detail: |
-        Concatenations of \([[4,2,2]]\) and \(C_6\) codes yield fault-tolerant quantum computation schemes \cite{arxiv:quant-ph/0410199} admitting a post-selected threshold \cite{arxiv:quant-ph/0608018,arxiv:quant-ph/0703264} (see also Ref. \cite{arxiv:quant-ph/0612073}).
+        Concatenations of \([[4,2,2]]\) and \(C_6\) codes yield fault-tolerant quantum computation schemes \cite{arxiv:quant-ph/0410199} admitting a post-selected threshold \cite{arxiv:quant-ph/0703264} (see also Refs. \cite{arxiv:quant-ph/0608018,arxiv:quant-ph/0612073}).
         Concatenating quantum Hamming codes on top of the \([[4,2,2]]\) and \(C_6\) codes yields fault-tolerant quantum computation with constant space and quasi-polylogarithmic time overheads \cite{arxiv:2402.09606}. In the optimized protocol of Ref. \cite{arxiv:2402.09606}, a level-five \(C_4/C_6\) code underlies concatenated quantum Hamming codes \(\mathcal{Q}_5,\mathcal{Q}_6,\mathcal{Q}_7,\mathcal{Q}_7\), yielding a \(2.5\%\) threshold and space overheads \(162\) and \(373\) physical qubits per logical qubit at physical error rate \(0.1\%\) for logical CNOT error rates \(10^{-10}\) and \(10^{-24}\), respectively.
         Concatenating the \([[4,2,2]]\) code with the surface code is equivalent to removing stabilizer generators from the 4.8.8 color code \cite{arxiv:1604.04062}.
         The \([[4,2,2]]\) code can be concatenated with two copies of the surface code to yield the 4.6.12 color code \cite{arxiv:1604.04062}.
     - code_id: stab_6_2_2
-      detail: 'Concatenations of \([[4,2,2]]\) and \(C_6\) codes yield fault-tolerant quantum computation schemes \cite{arxiv:quant-ph/0410199} admitting a post-selected threshold \cite{arxiv:quant-ph/0608018,arxiv:quant-ph/0703264} (see also Ref. \cite{arxiv:quant-ph/0612073}) and the Meier-Eastin-Knill (MEK) magic-state distillation protocols \cite{arxiv:1204.4221}. Concatenating quantum Hamming codes on top of the \([[4,2,2]]\) and \(C_6\) codes yields fault-tolerant quantum computation with constant space and quasi-polylogarithmic time overheads \cite{arxiv:2402.09606}. In the optimized protocol of Ref. \cite{arxiv:2402.09606}, a level-five \(C_4/C_6\) code underlies concatenated quantum Hamming codes \(\mathcal{Q}_5,\mathcal{Q}_6,\mathcal{Q}_7,\mathcal{Q}_7\), yielding a \(2.5\%\) threshold and space overheads \(162\) and \(373\) physical qubits per logical qubit at physical error rate \(0.1\%\) for logical CNOT error rates \(10^{-10}\) and \(10^{-24}\), respectively.'
+      detail: 'Concatenations of \([[4,2,2]]\) and \(C_6\) codes yield fault-tolerant quantum computation schemes \cite{arxiv:quant-ph/0410199} admitting a post-selected threshold \cite{arxiv:quant-ph/0703264} (see also Refs. \cite{arxiv:quant-ph/0608018,arxiv:quant-ph/0612073}). Concatenating quantum Hamming codes on top of the \([[4,2,2]]\) and \(C_6\) codes yields fault-tolerant quantum computation with constant space and quasi-polylogarithmic time overheads \cite{arxiv:2402.09606}. In the optimized protocol of Ref. \cite{arxiv:2402.09606}, a level-five \(C_4/C_6\) code underlies concatenated quantum Hamming codes \(\mathcal{Q}_5,\mathcal{Q}_6,\mathcal{Q}_7,\mathcal{Q}_7\), yielding a \(2.5\%\) threshold and space overheads \(162\) and \(373\) physical qubits per logical qubit at physical error rate \(0.1\%\) for logical CNOT error rates \(10^{-10}\) and \(10^{-24}\), respectively.'
     - code_id: steane
       detail: 'The Steane code can be built from two \([[4,2,2]]\) codes in the quantum Lego code framework \cite{arxiv:2109.08158}. Ref. \cite{arxiv:2402.09606} also introduces a \(C_4\)/Steane concatenated code, obtained by concatenating the \([[4,2,2]]\) code with the Steane code, as an underlying code for further concatenation with quantum Hamming codes.'
     - code_id: stab_6_4_2
@@ -137,12 +141,16 @@ relations:
       detail: 'CPC gadgets for the \([[4,2,2]]\) code have been implemented on the IBM 5Q superconducting device \cite{arxiv:1709.01866}.'
     - code_id: jump
       detail: 'A \(((4,3,1))_2\) jump code is a subcode of the \([[4,2,2]]\) code and contains the \([[4,1,2]]\) LNCY code as a subcode \cite{arxiv:quant-ph/0208140}.'
+    - code_id: gauss_law
+      detail: 'The \([[4,2,2]]\) codespace is spanned by four-qubit representations of the gauge-invariant states at a three-link vertex of \(SU(2)\) lattice gauge theory truncated at \(j_{\max}=1/2\) \cite[Sec. VI]{arxiv:2511.13721}. Its stabilizers thus impose Gauss'' law at the vertex, as the checks of the Gauss'' law code do for a fermionic \(\mathbb{Z}_2\) gauge theory.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-11-16'
     - user_id: VictorVAlbert

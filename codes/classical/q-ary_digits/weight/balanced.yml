@@ -11,7 +11,9 @@ name: 'Balanced code'
 introduced: '\cite{doi:10.1109/TIT.1986.1057136}'
 
 description: |
-  An even-length-\(n\) \(q\)-ary code whose nonzero codewords all have a Hamming weight of \(n/2\).
+  A length-\(n\) binary code whose codewords all have Hamming weight \(\lfloor n/2 \rfloor\) \cite{doi:10.1109/TIT.1986.1057136}.
+  The term is also used for even-length \(q\)-ary codes whose nonzero codewords all have Hamming weight \(n/2\).
+
   A code is \(\epsilon\)\textit{-balanced} if the relative weight (i.e., weight divided by \(n\)) of all nonzero codewords lies in the interval \([\frac{1-\epsilon}{2},\frac{1+\epsilon}{2}]\).
   A code is \(\gamma\)\textit{-unbiased} if the relative weight lies in the interval \((\frac{1}{2}-\frac{1}{n^{\gamma}},\frac{1}{2}+\frac{1}{n^{\gamma}})\).
 
@@ -31,7 +33,8 @@ relations:
     - code_id: q-ary_digits_into_q-ary_digits
   cousins:
     - code_id: q-ary_constant_weight
-      detail: 'Balanced codes are not automatically constant-weight because they may contain the zero codeword.'
+      detail: 'Balanced codes in the original binary sense, whose codewords all have weight \(\lfloor n/2 \rfloor\), are constant-weight codes \cite{doi:10.1109/TIT.1986.1057136}.
+        Codes in which only the nonzero codewords have weight \(n/2\) are not automatically constant-weight because they may contain the zero codeword.'
     - code_id: ltc
       detail: 'Random low-rate unbiased linear codes are LTCs \cite{doi:10.1145/1806689.1806748}.'
 
@@ -39,6 +42,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

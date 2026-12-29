@@ -29,14 +29,15 @@ description: |
   Logical states of an order-\(N\) number-phase qubit encoding are \(|\overline{0}\rangle= \sum_{m=0}^{2N-1} |\phi = m\pi/N\rangle\) and \(|\overline{1}\rangle = \sum_{m=0}^{2N-1} (-1)^m |\phi=m\pi/N\rangle\). By performing the summation over \(m\), one finds that \(|\overline{0}\rangle\) is supported on Fock states \(|2kN\rangle\), while \(|\overline{1}\rangle\) is supported on states \(|(2k+1)N\rangle\), for \(k \geq 0\).
 
 protection: |
-  Number-phase codes detect up to \(N\) \hyperref[topic:ad]{photon loss} or gain errors, and approximately correct rotations up to \(\theta = \pi/N\).
+  Number-phase codes detect up to \(N-1\) \hyperref[topic:ad]{photon loss} or gain errors and, in the ideal case, rotations by angles \(\theta<\pi/N\) \cite[Sec. VI.A]{arxiv:1901.08071}\cite[Sec. II.A]{arxiv:2206.01751}.
+  They approximately correct rotations that are small compared to \(\pi/(2N)\) \cite[Sec. VII]{arxiv:1901.08071}.
   However, the code is only approximately error-correcting due to the non-orthogonality of Pegg-Barnett phase states \cite{doi:10.1088/0305-4470/19/18/030}, which act as the angular position states in the number-phase interpretation of the oscillator.
 
 
 features:
 
   decoders:
-    - 'Modular phase measurement done in the logical \(X\), or dual, basis has zero uncertainty in the case of ideal number-phase codes. This is equivalent to a quantum measurement of the spectrum of the Susskind-Glogower phase operator \cite{arxiv:1901.08071}. Approximate number-phase codes are characterized by vanishing phase uncertainty \cite{arxiv:1901.08071}. Such measurements can be utilized for Knill error correction (a.k.a. telecorrection \cite{arxiv:quant-ph/0601066}), which is based on teleportation \cite{arxiv:quant-ph/0410199,arxiv:quant-ph/0312190}. This type of error correction avoids the complicated correction procedures typical in Fock-state codes, but requires a supply of clean codewords \cite{arxiv:1901.08071}. Performance of this method was analyzed in Ref. \cite{arxiv:2108.01009}, and it was extended in Ref. \cite{arxiv:2412.15134}.'
+    - 'Modular phase measurement done in the logical \(X\), or dual, basis has zero uncertainty in the case of ideal number-phase codes. This is equivalent to a quantum measurement of the spectrum of the Susskind-Glogower phase operator \cite{arxiv:1901.08071}. Approximate number-phase codes are characterized by vanishing phase uncertainty \cite{arxiv:1901.08071}. Such measurements can be utilized for Knill error correction (see also telecorrection \cite{arxiv:quant-ph/0601066}), which is based on teleportation \cite{arxiv:quant-ph/0410199,arxiv:quant-ph/0312190}. This type of error correction avoids the complicated correction procedures typical in Fock-state codes, but requires a supply of clean codewords \cite{arxiv:1901.08071}. Performance of this method was analyzed in Ref. \cite{arxiv:2108.01009}, and it was extended in Ref. \cite{arxiv:2412.15134}.'
     - 'Number measurement can be done by extracting modular number information using a CROT gate \(\mathrm{e}^{(2\pi \mathrm{i} / NM) \hat n \otimes \hat n}\) and performing phase measurements \cite{preset:Helstrom,doi:10.1007/978-88-7642-378-9} on an ancillary mode \cite{arxiv:1901.08071}.'
 
   fault_tolerance:
@@ -55,7 +56,7 @@ relations:
     - code_id: rotor_gkp
       detail: 'Number-phase codes are obtained by projecting planar-rotor GKP codes onto the non-negative angular-momentum subspace and identifying that subspace with oscillator Fock space \cite[Ex. 3]{arxiv:2311.07679}.'
     - code_id: oscillator_stabilizer
-      detail: 'Number-phase codewords span the joint right eigenspace of the \(N\)th power of the Susskind-Glogower phase operator and the bosonic rotation operator \cite{arxiv:1901.08071}. These operators no longer form a group since the phase operator is not unitary.'
+      detail: 'Number-phase codewords span the joint \(+1\) right eigenspace of the \(2N\)th power of the Susskind-Glogower phase operator and the bosonic rotation operator \(\mathrm{e}^{2\pi \mathrm{i} \hat{n}/N}\) \cite[Sec. III.A]{arxiv:1901.08071}\cite[Ex. 3]{arxiv:2311.07679}. These operators no longer form a group since the phase operator is not unitary.'
     - code_id: gkp
       detail: 'Square-lattice GKP codes utilize translational symmetry in phase space, while number-phase codes utilize rotational symmetry. The two are related via a mapping \cite{arxiv:2206.01751}.'
     - code_id: gkp-stabilizer
@@ -68,6 +69,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

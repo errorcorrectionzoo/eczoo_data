@@ -20,7 +20,7 @@ description: |
 protection: |
   Protects against errors in the Kendall tau distance on the space of permutations.
   The Kendall distance between permutations \(\sigma\) and \(\pi\) is defined as the minimum number of adjacent transpositions required to change \(\sigma\) into \(\pi\).
-  Various bounds have been developed \cite{doi:10.1016/0097-3165(79)90012-8,arxiv:0908.4094}, including LP bounds \cite{doi:10.1006/eujc.1998.0272,arxiv:1912.04500}.
+  Various bounds have been developed \cite{doi:10.1016/0097-3165(79)90012-8,arxiv:0908.4094}, including LP bounds for the Hamming distance, i.e., the number of positions in which two permutations differ \cite{doi:10.1006/eujc.1998.0272,arxiv:1912.04500}.
   The mapping to inversion vectors is not distance preserving, but the \(\ell_1\) distance between inversion vectors is a lower bound on the Kendall tau distance \cite{arxiv:0908.4094}.
 
   Other distances include the Ulam distance \cite{doi:10.1515/dma.1992.2.3.241}.
@@ -38,6 +38,8 @@ relations:
       detail: 'Codes in permutations are group-alphabet codes for the symmetric group \(G=S_n\).'
     - code_id: symmetric_space
       detail: 'The permutation group can be viewed as a finite symmetric space \(G/H\) with \(G = S_n \times S_n\) and \(H=S_n\) \cite{doi:10.1006/eujc.1998.0272,arxiv:1912.04500}\cite[Table 3]{arxiv:1007.2905}.'
+    - code_id: ecc_finite
+      detail: 'Codes in permutations are finite ECCs, since the symmetric group \(S_n\) of permutations of \(n\) objects is finite.'
   cousins:
     - code_id: convolutional
       detail: 'Convolutional codes in permutations have been constructed \cite{doi:10.1109/TCOMM.2005.858683}.'
@@ -51,6 +53,10 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: JiaxinHuang

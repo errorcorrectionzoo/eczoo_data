@@ -13,7 +13,13 @@ introduced: '\cite{manual:{P. Elias. Coding for noisy channels. IRE Convention R
 alternative_names:
   - 'Tree code'
 
-description: 'Infinite-block code that is formed using generator polynomials over a finite field. The encoder slides across contiguous subsets of the input string (like a convolutional neural network), evaluating the polynomials on that window to obtain parity bits. These parity bits are the encoded information.'
+description: |
+  Infinite-block code that is formed using generator polynomials over a finite field.
+  The encoder slides across contiguous subsets of the input string (like a convolutional neural network), evaluating the polynomials on that window to obtain parity bits.
+  These parity bits are the encoded information.
+
+  Equivalently, an \([n,k]\) convolutional code is a \(k\)-dimensional subspace of \(\mathbb{F}_q((z))^n\) spanned by the rows of a polynomial generator matrix \cite{doi:10.1109/TIT.1970.1054541}.
+  Here, \(\mathbb{F}_q((z))\) is the field of Laurent series in the delay variable \(z\), whose powers label time steps.
 
 protection: |
   There are linear programming bounds for convolutional codes \cite{doi:10.1109/TIT.1979.1056004}.
@@ -26,25 +32,24 @@ features:
     - 'Evaluation on the generator polynomials. Can be implemented with a small number of XOR gates'
 
   decoders:
-    - 'Decoders based on the Viterbi algorithm (trellis decoding) were developed first, which result in the most-likely codeword for the encoded bits \cite{doi:10.1109/TIT.1967.1054010}.'
+    - 'Sequential decoders, such as the Fano algorithm \cite{doi:10.1109/TIT.1963.1057827}, which predate the Viterbi algorithm \cite[Secs. II.C and II.E]{doi:10.5815/ijcnis.2014.07.03}.'
+    - 'Decoders based on the Viterbi algorithm (trellis decoding), which output the most likely codeword given the received bits \cite{doi:10.1109/TIT.1967.1054010}.'
     - 'BCJR decoder, also a trellis-based decoder \cite{doi:10.1109/TIT.1974.1055186}.'
 
 realizations:
-  - 'A type of convolutional code used in Real-time Application networks \cite{doi:10.5815/ijcnis.2014.07.03}.'
   - 'Mobile and radio communications (3G networks) use convolutional codes concatenated with RS codes to obtain suitable performance \cite{doi:10.1002/0470866969}.'
   - 'A convolutional code with rate 1/2 was used for deep-space and satellite communication \cite{manual:{Butman, Deutsch, and Miller. Performance of concatenated codes for deep space missions. 1981}}'
 
 notes:
-  - 'There are connections between convolutional codes and statistical mechanical models \cite{doi:10.1103/PhysRevLett.70.2968,doi:10.1093/acprof:oso/9780198570837.001.0001,doi:10.1093/acprof:oso/9780198509417.001.0001}.'
+  - 'There are connections between convolutional codes and statistical mechanical models \cite{doi:10.1103/PhysRevLett.70.2968,doi:10.1093/acprof:oso/9780198509417.001.0001}.'
   - 'See books \cite{manual:{S. Lin, \emph{An introduction to error-correcting codes} (Prentice Hall, 1970)},preset:PetersonWeldon} for introductions to convolutional codes.'
 
 
 relations:
   parents:
-    - code_id: ecc
+    - code_id: geometrically_local_classical
+      detail: 'Over the field \(\mathbb{F}_q((z))\) of Laurent series, every convolutional code is the kernel of a polynomial parity-check matrix, namely an encoder of its dual code \cite{doi:10.1109/TIT.1970.1054541}. Each parity check therefore acts on a bounded window of consecutive time steps of a one-dimensional infinite lattice. In the polynomial-module convention, the codes with polynomial parity-check matrices are exactly the noncatastrophic ones \cite[Thm. 2.8]{arxiv:2001.08281}.'
   cousins:
-    - code_id: q-ary_digits_into_q-ary_digits
-      detail: 'Convolutional codes for finite block size reduce to \(q\)-ary codes.'
     - code_id: quantum_convolutional
       detail: 'Quantum convolutional codes are quantum analogues of convolutional codes.'
     - code_id: reed_solomon
@@ -55,6 +60,10 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

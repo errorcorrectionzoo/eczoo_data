@@ -18,10 +18,10 @@ description: |
 
   The small classical codes used in the construction of good QLDPC codes are required to have a certain product-expansion property \cite[Lemma 10 in]{arxiv:2111.03654}; it is proven that random codes satisfy said property in the thermodynamic limit.
 
-protection: 'Code performance strongly depends on \(G\). Certain non-Abelian groups yield asymptotically good QLDPC codes with parameters \([[n,k=\Theta(n),d=\Theta(n)]]\) \cite{arxiv:2111.03654}. For cyclic Abelian groups \(G=\mathbb{Z}_{\ell}\) with \(\ell=\Theta(n/\log n)\), quasi-cyclic expander LP codes yield families with parameters \([[n,k=\Theta(\log n),d=\Theta(n/\log n)]]\) \cite{arxiv:2012.04068}.'
+protection: 'Code performance strongly depends on \(G\). Certain non-Abelian groups yield asymptotically good QLDPC codes with parameters \([[n,k=\Theta(n),d=\Theta(n)]]\) \cite{arxiv:2111.03654}. For cyclic groups \(G=\mathbb{Z}_{\ell}\) with \(\ell=\Theta(n/\log n)\), lifted products of two \(\mathbb{Z}_{\ell}\)-lifted Tanner codes yield quasi-cyclic codes with parameters \([[n,k=\Theta(n),d=\Theta(n/\log n)]]\) \cite[Conclusions]{arxiv:2111.03654}.'
 
 features:
-  rate: 'Expander lifted-product codes for non-Abelian groups include the first examples \cite{arxiv:2111.03654} of (asymptotically) \textit{good QLDPC codes}, i.e., codes with asymptotically constant rate and linear distance. For cyclic Abelian groups \(G=\mathbb{Z}_{\ell}\) with \(\ell=\Theta(n/\log n)\), quasi-cyclic expander LP codes yield families with parameters \([[n,k=\Theta(\log n),d=\Theta(n/\log n)]]\) \cite{arxiv:2012.04068}. Related balanced-product reformulations and other explicit Abelian LP constructions appear in \cite{arxiv:2012.09271,arxiv:2112.01647}.'
+  rate: 'Expander lifted-product codes for non-Abelian groups include the first examples \cite{arxiv:2111.03654} of (asymptotically) \textit{good QLDPC codes}, i.e., codes with asymptotically constant rate and linear distance. Related balanced-product reformulations and other explicit Abelian LP constructions appear in \cite{arxiv:2012.09271,arxiv:2112.01647}.'
 
   general_gates:
     - 'Certain qubit expander LP codes can admit a cup product structure and can thus have logical gates in the \term{Clifford hierarchy} implemented by constant-depth Clifford circuits \cite{arxiv:2410.16250}.'
@@ -39,6 +39,8 @@ notes:
 relations:
   parents:
     - code_id: lifted_product
+    - code_id: general_qldpc
+      detail: 'Expander LP codes are QLDPC codes because both input expander codes are defined on bounded-degree expander graphs.'
   cousins:
     - code_id: good_qldpc
       detail: 'Lifted products of certain classical Tanner codes are the first asymptotically good QLDPC codes.'
@@ -50,12 +52,18 @@ relations:
       detail: 'Expander lifted-product codes are quantum CSS codes that utilize short classical codes in their construction which need to satisfy some properties \cite[Lemma 10]{arxiv:2111.03654}. It is shown that such codes exist, but they are not explicitly constructed. Such codes can be obtained by repeated random sampling or by performing a search of all codes of desired length. Nevertheless, since the length of the desired short codes does not scale with \(n\), this construction is effectively explicit.'
     - code_id: topological
       detail: 'Expander lifted-product codes are expected to realize topological quantum spin glass order \cite{arxiv:2412.13248}.'
+    - code_id: quantum_random
+      detail: 'Expander LP codes are random quantum codes when their short local codes are sampled at random, though exhaustive search makes the construction effectively explicit.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

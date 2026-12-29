@@ -19,12 +19,12 @@ description: |
   The code's generators are few-body operators associated to the stars and plaquettes, respectively, of a tessellation of a two-dimensional surface (with a qudit of dimension \( |G| \) located at each edge of the tessellation).
   The original Hamiltonian can be re-expressed via \hyperref[topic:group-pauli]{group-based right- and left-multiplication \(X\)-type as well as \(Z\)-type error} operators \cite[Sec. 3.3]{arxiv:2111.12096}.
 
-  The physical Hilbert space has dimension \( |G|^E  \), where \( E \) is the number of  edges in the tessellation. The dimension of the code space is the number of orbits of the conjugation action of \( G \) on \( \text{Hom}(\pi_1(\Sigma),G) \), the set of group homomorphisms from the fundamental group of the surface \( \Sigma \) into the finite group \( G \) \cite{arxiv:1908.02829,arxiv:2509.10876} (see also Ref. \cite{arxiv:0909.3305}). When \( G \) is Abelian, the formula for the dimension simplifies to \( |G|^{2g} \), where \( g \) is the genus of the surface \( \Sigma \).
+  The physical Hilbert space has dimension \( |G|^E  \), where \( E \) is the number of  edges in the tessellation. The dimension of the code space is the number of orbits of the conjugation action of \( G \) on \( \text{Hom}(\pi_1(\Sigma),G) \), the set of group homomorphisms from the fundamental group of the surface \( \Sigma \) into the finite group \( G \) \cite{arxiv:1908.02829,arxiv:2509.10876}. When \( G \) is Abelian, the formula for the dimension simplifies to \( |G|^{2g} \), where \( g \) is the genus of the surface \( \Sigma \).
 
   The codespace is the ground-state subspace of the quantum double model Hamiltonian, while local excitations are characterized by anyons.
-  Different types of anyons are labeled by irreducible representations of the group's quantum double algebra, \(D(G)\) (a.k.a. Drinfeld center) \cite{arxiv:hep-th/9203046,arxiv:quant-ph/9707021,arxiv:1006.5479,arxiv:2310.19661}.
+  Different types of anyons are labeled by irreducible representations of the group's quantum double algebra, \(D(G)\) (a.k.a. Drinfeld double) \cite{arxiv:hep-th/9203046,arxiv:quant-ph/9707021,arxiv:1006.5479,arxiv:2310.19661}.
   Ribbon operators create particle-antiparticle pairs at their endpoints, and braiding followed by fusion of the resulting anyons furnishes the fault-tolerant computational primitive of the original model \cite{arxiv:quant-ph/9707021}.
-  Not all isomorphic non-Abelian groups give rise to different quantum doubles \cite{arxiv:math/0605530}.
+  Some non-isomorphic non-Abelian groups yield braided-equivalent anyon theories \cite{arxiv:math/0605530}.
 
   For non-Abelian groups, alternative constructions are possible, encoding information in the fusion space of the low-energy anyonic quasiparticle excitations of the model \cite{doi:10.1007/3-540-49208-9_31,arxiv:quant-ph/0306063,doi:10.1017/CBO9780511792908}.
   The fusion space of such non-Abelian anyons has dimension greater than one, allowing for topological quantum computation of logical information stored in the fusion outcomes.
@@ -39,11 +39,12 @@ protection: |
   
 features:
   encoders:
-    - 'A depth-\(L^2\) circuit that grows the code out of a small patch on an \(L\times L\) square lattice using CMULT gates (i.e., "local moves") \cite{arxiv:0712.0348,arxiv:1101.0527}.'
-    - 'For an \(L\times L\) lattice, deterministic state preparation can be done with a geometrically local unitary \(O(L)\)-depth circuit \cite{arxiv:0901.1345,arxiv:1101.0527} or an \(O(\log{L})\)-depth unitary circuit with non-local two-qubit gates \cite{arxiv:0712.0348,arxiv:0806.4583}.'
+    - 'A circuit of \(O(L^2)\) CMULT gates that grows the code out of a small patch on an \(L\times L\) square lattice using elementary plaquette and vertex moves \cite{arxiv:0712.0348,arxiv:1101.0527}.'
+    - 'For an \(L\times L\) lattice, deterministic state preparation can be done with a geometrically local \(O(L)\)-depth circuit that uses ancilla measurements and local corrections \cite{arxiv:0901.1345}.
+      It can also be done with an \(O(\log{L})\)-depth unitary circuit with non-local two-qubit gates \cite{arxiv:0712.0348,arxiv:0806.4583}.'
     - 'For any group \(G\) of nilpotency class two, states can be initialized with a single round of adaptive measurements \cite{arxiv:2209.06202}.'
     - 'For any solvable group \(G\), ground-state preparation and anyon-pair creation can be done with an adaptive constant-depth circuit with geometrically local gates and measurements throughout \cite{arxiv:2112.01519,arxiv:2205.01933} (see Ref. \cite{arxiv:2112.03061} for specific dihedral groups).
-      Anyon-pair creation requires an adaptive circuit for any non-Abelian \(G\) \cite{arxiv:2205.01933} (see also Ref. \cite{arxiv:1810.01986}).'
+      For any non-Abelian \(G\), pairs of certain anyons cannot be created at arbitrary separation by a non-adaptive constant-depth local circuit \cite{arxiv:2205.01933} (see also Ref. \cite{arxiv:1810.01986}).'
     - 'For non-solvable groups, states may not be preparable with an adaptive constant-depth circuit with geometrically local gates and measurements throughout \cite{arxiv:2209.06202}.'
 
   general_gates:
@@ -52,7 +53,8 @@ features:
     - 'For any solvable group \(G\), topological charge measurements can be done with an adaptive constant-depth circuit with geometrically local gates and measurements throughout \cite{arxiv:2205.01933}.'
 
   code_capacity_threshold:
-    - 'Behavior under particular \(X\)-type noise (namely, diffusion of an anyon that squares to the trivial anyon) is related to the phase diagram of a disordered \(D_4\) rotor model \cite{arxiv:2409.12230,arxiv:2409.12948}.'
+    - 'At the maximal error rate, behavior under \(X\)-type noise that left-multiplies edges by an element \(g\) with \(g^2=e\) is related to random \(O(N)\) loop models with \(N=|[g]|\), the size of the conjugacy class of \(g\) \cite{arxiv:2409.12230}.
+      This \(N\) is the quantum dimension of the created flux anyons \cite{arxiv:2409.12230}.'
 
 
 notes:
@@ -66,18 +68,19 @@ relations:
       detail: 'The anyon theory corresponding to a quantum-double code is a TQD with trivial cocycle.'
     - code_id: hopf_quantum_double
       detail: 'Hopf-algebra quantum-double codes reduce to quantum-double codes when the Hopf algebra is a \hyperref[topic:group-algebra]{group algebra}.
-        Quantum-double codes for non-Abelian groups \(G\) are dual to Hopf-algebra quantum-double codes for Hopf algebras based on \(\text{Rep}(G)\) under the Tannaka-Krein duality \cite{arxiv:0907.2670}\cite[Fig. 1]{arxiv:1006.5823}.'
+        Under electric-magnetic duality, quantum-double codes for non-Abelian groups \(G\) are dual to Hopf-algebra quantum-double codes on the dual lattice for the Hopf algebra of functions on \(G\) \cite[Fig. 1]{arxiv:1006.5823}.
+        A Fourier transform, enabled by Tannaka-Krein duality, maps quantum-double codes to extended string-net models based on \(\text{Rep}(G)\) \cite{arxiv:0907.2670}\cite[Sec. 7]{arxiv:1006.5823}.'
     - code_id: monomial_stabilizer
       detail: 'The quantum-double codespace is the joint \(+1\) eigenspace of a finite pure monomial group, namely, the group generated by the diagonal plaquette-flux indicator unitaries \(2B_p-1\) together with vertex-based permutation operators representing group multiplication \cite{arxiv:1108.0531}. Purity of the group implies that the codespace admits an orbit basis of equal superpositions \cite{arxiv:1108.0531}. For the unique ground state of the model on a sphere, this description yields efficient classical algorithms for sampling and for estimating expectation values of local observables \cite{arxiv:1108.0531}.'
   cousins:
     - code_id: hamiltonian
-      detail: 'Quantum double code Hamiltonians can be simulated, with the help of perturbation theory and the \([[4,1,1,2]]\) subsystem code, by two-dimensional two-body Hamiltonians with non-commuting terms \cite{arxiv:1011.1942}.'
+      detail: 'Quantum double code Hamiltonians can be simulated, with the help of perturbation theory, by two-dimensional two-body Hamiltonians with non-commuting terms \cite{arxiv:1011.1942}. The construction uses the \([[4,1,1,2]]\) subsystem code for \(G=\mathbb{Z}_2\) and four-qudit analogues of it for general \(G\) \cite{arxiv:1011.1942}.'
     - code_id: subsystem_group_quantum
       detail: 'Subsystem versions of quantum-double codes have been formulated \cite{doi:10.5446/35287}.'
     - code_id: bacon_shor_4
-      detail: 'Quantum double code Hamiltonians can be simulated, with the help of perturbation theory and the four-qubit subsystem code, by two-dimensional two-body Hamiltonians with non-commuting terms \cite{arxiv:1011.1942}.'
+      detail: 'Quantum double code Hamiltonians can be simulated, with the help of perturbation theory, by two-dimensional two-body Hamiltonians with non-commuting terms \cite{arxiv:1011.1942}. The construction uses the four-qubit subsystem code for \(G=\mathbb{Z}_2\) and four-qudit analogues of it for general \(G\) \cite{arxiv:1011.1942}.'
     - code_id: spt
-      detail: 'The \(Q\) quantum double model can be obtained by gauging \cite{arxiv:1202.3120,arxiv:1407.1025,arxiv:1603.04442,arxiv:1603.05182,arxiv:1605.01640,arxiv:1805.01836,arxiv:1806.08679,arXiv:2108.11402,arxiv:2310.16032,arxiv:2410.02213} symmetries of a Type I and Type III \(\mathbb{Z}_2^3\) SPT \cite{arXiv:hep-th/9511201,arxiv:2411.04181}.'
+      detail: 'The \(Q\) quantum double model can be obtained by \hyperref[topic:gauging]{gauging} symmetries of a \(\mathbb{Z}_2^3\) SPT whose cocycle is the product of a Type-I cocycle and the Type-III cocycle \cite[Sec. 2.8.3]{arxiv:hep-th/9511195}\cite[Table I and Sec. V.C]{arxiv:2411.04181}.'
     - code_id: tqd_abelian
       detail: 'A Type-III \(\mathbb{Z}_2^3\) Abelian TQD realizes the same topological order as the \(G=D_4\) quantum double model \cite{arxiv:hep-th/9511195,arxiv:1508.03468}. There is a sufficient condition for when a Type-III TQD can be realized as a quantum double model \cite{arxiv:2408.09353}.'
 
@@ -90,6 +93,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-11-14'
     - user_id: VictorVAlbert

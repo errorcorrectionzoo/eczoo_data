@@ -19,7 +19,7 @@ description: |
 #protection: 'Random codes can protect against random errors, e.g. from Binary Symmetry Channel (BSC), discrete memoryless channel.'
 
 features:
-  rate: Typical random codes (TRC) or typical random linear codes (TLC) refer to codes in the respective ensemble that satisfy a certain minimum-distance property. The relative fraction of typical codes in the ensemble approaches one as \(n\) goes to infinity \cite{doi:10.1002/j.1538-7305.1948.tb01338.x} (see also Ref. \cite{doi:10.1109/TIT.2002.800480}). Asymptotically, given relative distance \(\delta=d/n\), the maximum rate for a TRC is \(R=\frac{1}{2}R_{GV}(\delta)\), where \(R_{GV}(\delta)=1-h(\delta)\) is the Gilbert-Varshamov (GV) bound and \(h(\delta)\) is the binary entropy function. The maximum rate for a TLC is \(R=R_{GV}(\delta)\), meaning that TLCs achieve the \hyperref[topic:gv-bound]{asymptotic GV bound}.
+  rate: Typical random codes (TRC) or typical random linear codes (TLC) refer to codes in the respective ensemble that satisfy a certain minimum-distance property. The relative fraction of typical codes in the ensemble approaches one as \(n\) goes to infinity \cite{doi:10.1109/TIT.2002.800480}\cite[Sec. 2.1]{preset:Gallager63}. Asymptotically, given relative distance \(\delta=d/n\), the maximum rate for a TRC is \(R=\frac{1}{2}R_{GV}(\delta)\), where \(R_{GV}(\delta)=1-h(\delta)\) is the Gilbert-Varshamov (GV) bound and \(h(\delta)\) is the binary entropy function. The maximum rate for a TLC is \(R=R_{GV}(\delta)\), meaning that TLCs achieve the \hyperref[topic:gv-bound]{asymptotic GV bound}.
 
   decoders:
     - 'Ball-collision decoding \cite{doi:10.1007/978-3-642-22792-9_42}.'
@@ -27,11 +27,11 @@ features:
 
 realizations:
   - 'Distributed storage systems \cite{doi:10.1109/TPDS.2008.251}.'
-  - 'Classical and quantum cryptography based on the learning-with-errors problem, which is related to decoding a random linear code \cite{doi:10.1145/1568318.1568324}.'
+  - 'Classical and quantum cryptography based on the learning-with-errors problem, which is related to decoding a random linear code \cite{arxiv:2401.03703}.'
   - 'Random codes can be used to realize secure computation \cite{doi:10.1007/978-3-540-72540-4_17}.'
 
 notes:
-  - 'Shannon''s pioneering work \cite{doi:10.1002/j.1538-7305.1948.tb01338.x} analyzes the distance distribution of the code given a rate. Given \(n\) and rate \(R\), the minimum distance of a TRC is governed asymptotically by the \hyperref[topic:gv-bound]{GV bound} \(d=n\delta_{GV}(2R)\), where \(\delta_{GV}(x)=h^{-1}(1-x)\) for \(0\leq x \leq 1\). For a TLC, the minimum distance is similarly governed by \(d=n\delta_{GV}(R)\).'
+  - 'Averaging the frequency of errors over an ensemble of random codes shows that codes with arbitrarily small error frequency exist at any rate below channel capacity \cite[Thm. 11]{doi:10.1002/j.1538-7305.1948.tb01338.x}. Given \(n\) and rate \(R\), the minimum distance of a TRC is governed asymptotically by the \hyperref[topic:gv-bound]{GV bound} \(d=n\delta_{GV}(2R)\), where \(\delta_{GV}(x)=h^{-1}(1-x)\) for \(0\leq x \leq 1\) \cite[Thm. 2.1]{doi:10.1109/TIT.2002.800480}. For a TLC, the minimum distance is similarly governed by \(d=n\delta_{GV}(R)\) \cite[Sec. II.C]{doi:10.1109/TIT.2002.800480}\cite[Sec. 2.1]{preset:Gallager63}.'
 
 relations:
   parents:
@@ -42,6 +42,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

@@ -21,7 +21,7 @@ description: |
 protection: |
   A block quantum code over a finite alphabet \(\Sigma\) with \textit{distance} \(d\) detects errors acting on up to \(d-1\) subsystems, corrects erasure errors on up to \(d-1\) subsystems, or corrects errors acting on up to \(\lfloor (d-1)/2 \rfloor\) subsystems.
   The subsystems that are erased are known to the receiver, and erasures of subsystems at unknown locations are called \textit{deletion errors} \cite{arxiv:2001.08405,arxiv:2004.00814,arxiv:2102.02494,arxiv:2102.03015}.
-  More general forms of noise are caused by \textit{insertion errors} \cite{arxiv:2001.08405,arxiv:2004.00814,arxiv:2102.02494,arxiv:2102.03015}, where subsystems are inserted into the block, and \textit{synchronization errors} (a.k.a. misalignment) \cite{arxiv:1206.0260,arxiv:1304.0502}, where the code block is misplaced in a larger block by one or more locations.
+  More general forms of noise are caused by \textit{insertion errors} \cite{arxiv:1901.00984}, where subsystems are inserted into the block, and \textit{synchronization errors} (a.k.a. misalignment) \cite{arxiv:1206.0260,arxiv:1304.0502}, where the code block is misplaced in a larger block by one or more locations.
   There are relations between deletion and insertion errors \cite{arxiv:2105.07214,arxiv:2501.07027}.
 
   The \textit{weight} of an operator on a tensor-product Hilbert space is the number of subsystems on which the operator acts non-trivially.
@@ -31,7 +31,7 @@ protection: |
   In the case of \textit{local stochastic noise}, the probability decreases rapidly (typically, exponentially) with the number of subsystems that an error acts on.
   On the other hand, the \textit{adversarial noise} model consists of errors acting on at most a fixed number of subsystems.
   Independent channels that are close to the identity can be approximated by adversarial \(t\)-subsystem error maps with an error that is exponentially small in \(t+1\), motivating the study of \(t\)-subsystem errors even when the physical noise is memoryless \cite[Ch. 1]{preset:GottesmanBook}.
-  Errors acting on subsystems in a geometrically local region are called \textit{burst errors} \cite{arxiv:quant-ph/0002020,doi:10.1109/18.771250}.
+  Errors acting on subsystems in a geometrically local region are called \textit{burst errors} \cite{arxiv:quant-ph/0002020,arxiv:quant-ph/9704019}.
 
   \subsection{Bounds on code parameters}
   Bounds on finite dimensional block code performance include the quantum Singleton bound, quantum Hamming bound, \hyperref[topic:quantum-gv-bound]{quantum GV bound}, various quantum linear programming (LP) bounds \cite{arxiv:quant-ph/9611001,arxiv:quant-ph/9709049} (see the book \cite{preset:GottesmanBook}), and other bounds \cite{doi:10.1109/TIT.2005.862086,arxiv:1007.3655}.
@@ -44,7 +44,7 @@ protection: |
 
   \begin{defterm}{Quantum GV bound}
   \label{topic:quantum-gv-bound}
-  The \hyperref[topic:quantum-gv-bound]{quantum GV bound} \cite{doi:10.1109/TIT.2004.838088} (see also Refs. \cite{arxiv:quant-ph/9602022,arxiv:quant-ph/9906131,doi:10.7907/m0xg-zs21,doi:10.1109/18.959288,doi:10.1016/j.jmaa.2007.08.023}) for Galois qudits states that, for \(n>k\geq2\) with \(n\equiv k\pmod 2\), a \hyperref[topic:quantum-weight-enumerator]{pure} \([[n,k,d]]_q\) Galois-qudit stabilizer code exists if
+  The \hyperref[topic:quantum-gv-bound]{quantum GV bound} \cite{doi:10.1109/TIT.2004.838088} (see also Refs. \cite{arxiv:quant-ph/9602022,arxiv:quant-ph/9906131,doi:10.7907/m0xg-zs21,arxiv:quant-ph/0005008,doi:10.1016/j.jmaa.2007.08.023}) for Galois qudits states that, for \(n>k\geq2\) with \(n\equiv k\pmod 2\), a \hyperref[topic:quantum-weight-enumerator]{pure} \([[n,k,d]]_q\) Galois-qudit stabilizer code exists if
   \begin{align}
     \frac{q^{n-k+2}-1}{q^{2}-1}>\sum_{j=1}^{d-1}(q^{2}-1)^{j-1}\binom{n}{j}~.
   \end{align}
@@ -70,7 +70,7 @@ features:
 
 
 notes:
-  - 'Tables of linear-programming upper bounds on general block quantum codes for various \(n\), \(k\), and \(q\), based on algorithms developed in Refs. \cite{doi:10.1007/978-3-540-37634-7_13,arxiv:2405.15057}, are maintained by M. Grassl at this \href{https://www.codetables.de/}{website}. A Magma implementation exists at this \href{https://magma.maths.usyd.edu.au/magma/handbook/text/1976}{website}.'
+  - 'Tables of linear-programming upper bounds on general block quantum codes for various \(n\), \(k\), and \(q\), together with lower bounds from explicit constructions and code searches, e.g., Refs. \cite{doi:10.1007/978-3-540-37634-7_13,arxiv:2405.15057}, are maintained by M. Grassl at this \href{https://www.codetables.de/}{website}. A Magma implementation exists at this \href{https://magma.maths.usyd.edu.au/magma/handbook/text/1976}{website}.'
   - 'States of block quantum codes can be classified in terms of the complexity of their underlying encoding circuit; see the Complexity Zoo Exhibit on Classes of Quantum States and Probability Distributions \cite{manual:{S. Aaronson, The Complexity Zoo, \href{https://complexityzoo.net/}{URL}}}.'
 
 
@@ -84,6 +84,10 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
+    - user_id: VictorVAlbert
+      date: '2026-12-20'
     - user_id: VictorVAlbert
       date: '2026-12-16'
     - user_id: VictorVAlbert

@@ -58,20 +58,26 @@ relations:
     - code_id: qudit_stabilizer
       detail: |
         Modular-qudit CSS codes are modular-qudit stabilizer codes whose stabilizer groups admit a generating set of pure-\(X\) and pure-\(Z\) Pauli strings. 
-        Any \([[n,k,d]]_{\mathbb{Z}_q}\) stabilizer code can be mapped onto a \([[2n,2k,d^{\prime}]]_{\mathbb{Z}_q}\) \hyperref[code:two_block_quantum]{two-block CSS code} with \(d\leq d^{\prime}\leq 2d\) via \hyperref[topic:symplectic-doubling]{symplectic doubling}, which preserves geometric locality of a code up to a constant factor.
+        Any \([[n,k,d]]_{\mathbb{Z}_q}\) stabilizer code can be mapped onto a \([[2n,2k,d^{\prime}]]_{\mathbb{Z}_q}\) CSS code with \(d\leq d^{\prime}\leq 2d\) via \hyperref[topic:symplectic-doubling]{symplectic doubling}, which preserves geometric locality of a code up to a constant factor.
     - code_id: css
     # Add Leonid's reverse mapping to stabilizers
   cousins:
     - code_id: two_block_quantum
-      detail: 'Any \([[n,k,d]]_{\mathbb{Z}_q}\) stabilizer code can be mapped onto a \([[2n,2k,d^{\prime}]]_{\mathbb{Z}_q}\) \hyperref[code:two_block_quantum]{two-block CSS code} with \(d\leq d^{\prime}\leq 2d\) via \hyperref[topic:symplectic-doubling]{symplectic doubling}, which preserves geometric locality of a code up to a constant factor.'
+      detail: 'Any \([[n,k,d]]_{\mathbb{Z}_q}\) stabilizer code can be mapped onto a \([[2n,2k,d^{\prime}]]_{\mathbb{Z}_q}\) CSS code with \(d\leq d^{\prime}\leq 2d\) via \hyperref[topic:symplectic-doubling]{symplectic doubling}, which preserves geometric locality of a code up to a constant factor. A stabilizer generator matrix \((A|B)\) yields the CSS check matrices \(H_X=(A,B)\) and \(H_Z=(B,-A)\) \cite{arxiv:2311.18003}. Two-block CSS codes instead use \(H_X=(A,B)\) and \(H_Z=(B^T,-A^T)\) for a pair of commuting square matrices \(A\) and \(B\).'
     - code_id: q-ary_linear_over_zq
       detail: 'The modular-qudit CSS construction uses two related \(q\)-ary linear codes over \(\mathbb{Z}_q\), \(C_X\) and \(C_Z\).'
+    - code_id: holographic
+      detail: 'For odd prime \(p\), averaging over an ensemble of 2D Narain CFTs defined by classical even self-dual codes over \(\mathbb{Z}_p\times\mathbb{Z}_p\) is dual to 3D Chern-Simons gravity, i.e., Chern-Simons theory summed over handlebody topologies. The path integrals of these CFTs, viewed as vectors in the Chern-Simons Hilbert space of \(p\)-dimensional qudits, are CSS stabilizer states, and the path integral on each handlebody is also a stabilizer state \cite{arxiv:2504.08724}.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-08-24'
     - user_id: VictorVAlbert

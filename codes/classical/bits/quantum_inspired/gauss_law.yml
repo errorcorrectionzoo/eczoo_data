@@ -12,14 +12,19 @@ introduced: '\cite{arxiv:2112.05186,arxiv:2405.19293}'
 
 description: |
   An \([m+Dm,Dm,3]\) linear binary code for \(m\geq 3^D\), defined by the Gauss' law constraint of a \(D\)-dimensional fermionic \(\mathbb{Z}_2\) gauge theory \cite[Thm. 1]{arxiv:2405.19293}.
-  The code can be rephrased as a distance-one stabilizer code whose stabilizers consist of gauge-group elements.
+  The code can be rephrased as a stabilizer code whose stabilizers consist of gauge-group elements and commute with every \(Z\) error \cite[Thm. 1]{arxiv:2405.19293}.
   It can be concatenated to form a stabilizer code for fault-tolerant quantum simulation of the underlying gauge theory \cite{arxiv:2112.05186,arxiv:2405.19293}.
 
 
 relations:
   parents:
-    - code_id: binary_linear
+    - code_id: ldpc
+      detail: 'Each Gauss'' law check involves one matter bit and its \(2D\) incident link bits, and each link bit enters two checks, so the parity-check matrix is sparse.'
     - code_id: quantum_inspired
+    - code_id: small_distance
+      detail: 'The Gauss'' law code has distance three for all \(m\geq 3^D\) lattice sites \cite[Thm. 1]{arxiv:2405.19293}.'
+    - code_id: geometrically_local_classical
+      detail: 'Each Gauss'' law check acts on the matter bit at one site of a \(D\)-dimensional lattice and on the link bits incident to that site \cite{arxiv:2405.19293}.'
   cousins:
     - code_id: topological_abelian
       detail: 'Gauge-group elements of a \(D\)-dimensional fermionic \(\mathbb{Z}_2\) gauge theory can arise from a single-error-correcting linear binary code \cite[Thm. 1]{arxiv:2405.19293}. There is a general correspondence between stabilizer codes and gauge theory, with the stabilizer group playing the role of the gauge group \cite{arxiv:2412.15317}, and with the Gauss'' law code being a specific example.'
@@ -35,6 +40,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-11-18'
     - user_id: VictorVAlbert

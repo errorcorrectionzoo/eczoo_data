@@ -7,7 +7,7 @@ code_id: cv_cluster_state
 physical: oscillators
 
 name: 'Analog cluster-state code'
-introduced: '\cite{doi:10.1103/PhysRevA.73.032318,arxiv:quant-ph/0605198,arxiv:0903.3233}'
+introduced: '\cite{arxiv:quant-ph/0501112,arxiv:quant-ph/0605198,arxiv:0903.3233}'
 
 alternative_names:
   - 'CV cluster-state code'
@@ -27,7 +27,7 @@ description: |
   where the neighborhood \(N(j)\) is the set of vertices which share an edge with \(j\), and where \(V_{jk}\) is a weighted (real-valued) adjacency matrix of a graph \cite{arxiv:1912.06463}.
 
   Analog cluster states, like cluster states, can be defined on various geometries.
-  Analog cluster states defined on a 1D array of modes are called quantum wires \cite{arxiv:0804.4468,arxiv:0811.2799}, not to be confused with the Kitaev quantum wire, a fermion code.
+  Analog cluster states defined on a 1D array of modes are called quantum wires \cite{arxiv:0811.2799}, not to be confused with the Kitaev quantum wire, a fermion code.
   Analog cluster states defined on a 1D ladder are sometimes called dual-rail, not to be confused with the dual-rail code.
 
 protection: |
@@ -37,10 +37,11 @@ features:
   encoders:
     - 'Initialization of all modes in momentum eigenstates and action of gates of the form \(\exp(iV_{jk}\hat{x}_{j}\hat{x}_{k})\). The normalizable version substitutes momentum eigenstates with finitely squeezed states.'
     - 'Squeezers and beam-splitters \cite{arxiv:quant-ph/0610119,arxiv:1007.3434}.'
+    - 'Single multimode optical parametric oscillator (OPO), whose optical frequency comb provides the modes of the cluster state \cite{arxiv:0804.4468}.'
   general_gates:
     - 'Combination of linear-optical gates and homodyne measurements on subsets of vertices \cite{arxiv:quant-ph/0605198,arxiv:0903.3233}.'
     - 'Gaussian operations can be realized as operations acting on graphs underlying a cluster state. They can be done in any order, demonstrating parallelism \cite{arxiv:quant-ph/0605198,arxiv:0903.3233}.'
-    - 'Magic-state distillation is required for universal computation \cite{arxiv:quant-ph/0605198,arxiv:0903.3233}.'
+    - 'Universal computation requires adding a non-Gaussian element, e.g., a single-mode non-Gaussian measurement such as photon counting \cite{arxiv:quant-ph/0605198,arxiv:0903.3233} or cubic phase states embedded in the cluster \cite{arxiv:0903.3233}.'
 
 realizations:
   - 'Analog cluster states on a number of modes ranging from tens to millions \cite{arxiv:1306.3366,arxiv:1311.2957,arxiv:1606.06688} have been synthesized in photonic degrees of freedom. A \(12\times N\) mode cluster state, where \(N\) is the number of clock cycles of the experiment, has been realized in a photonic device by Xanadu \cite{doi:10.1038/s41586-024-08406-9}.'
@@ -54,20 +55,22 @@ notes:
 relations:
   parents:
     - code_id: analog_stabilizer
-      detail: 'Analog cluster-state codes are particular analog stabilizer codes. Any analog stabilizer state is equivalent to an analog cluster state under a single-mode Gaussian circuit \cite{arxiv:2503.15698}. Relaxing the real weighted adjacency matrix of an analog cluster state to be complex yields a description of a general analog (i.e., Gaussian) stabilizer state \cite{arxiv:1007.0725}. Pure Gaussian states, which are normalizable approximate versions of analog stabilizer states, are not equivalent to finitely squeezed analog cluster states via Gaussian local unitaries \cite{arxiv:1912.06463}.'
+      detail: 'Analog cluster-state codes are particular analog stabilizer codes. Any analog stabilizer state is equivalent to an analog cluster state under a single-mode Gaussian circuit \cite{arxiv:2503.15698}. Relaxing the real weighted adjacency matrix of an analog cluster state to be a complex symmetric matrix with positive-definite imaginary part yields a description of a general pure Gaussian state, up to displacements \cite{arxiv:1007.0725}. Not all pure Gaussian states, which are normalizable approximate versions of analog stabilizer states, are equivalent to finitely squeezed analog cluster states via Gaussian local unitaries \cite{arxiv:1912.06463}.'
     - code_id: graph_quantum
       detail: 'Graph quantum codes for \(G=\mathbb{R}\) reduce to analog cluster-state codes.'
   cousins:
     - code_id: ame
       detail: 'Analog cluster states are generically CV AME \cite{arxiv:0901.1488}, and explicit constructions exist for any number of modes \cite{arxiv:2503.15698}.'
     - code_id: 1d_stabilizer
-      detail: 'Analog cluster states defined on a 1D array of modes are called quantum wires \cite{arxiv:0804.4468,arxiv:0811.2799}, not to be confused with the Kitaev quantum wire, a fermion code. Analog cluster states defined on a 1D ladder are sometimes called dual-rail, not to be confused with the dual-rail code.'
+      detail: 'Analog cluster states defined on a 1D array of modes are called quantum wires \cite{arxiv:0811.2799}, not to be confused with the Kitaev quantum wire, a fermion code. Analog cluster states defined on a 1D ladder are sometimes called dual-rail, not to be confused with the dual-rail code.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-11-14'
     - user_id: VictorVAlbert

@@ -11,7 +11,7 @@ name: '\([[7,1,3]]\) bare code'
 introduced: '\cite{arxiv:1702.01155}'
 
 description: |
-  A \([[7,1,3]]\) code that admits fault-tolerant syndrome extraction using only one ancilla per stabilizer generator measurement.
+  A \([[7,1,3]]\) code that admits fault-tolerant syndrome extraction using only one ancilla per stabilizer generator measurement under independent single-qubit Pauli errors and an anisotropic two-qubit error model, but not under standard depolarizing noise \cite{arxiv:1702.01155}.
 
   A stabilizer tableau for the code is given by \cite[ID 108]{preset:qiskit}
   \begin{align}
@@ -32,7 +32,7 @@ features:
   general_gates:
     - 'Logical \(S\) gate via a dynamical automorphism that gauge-fixes through a closed loop of \([[7,1,3]]\) codes, followed by single-qubit Clifford gates and a qubit permutation \cite{arxiv:2606.02542}.'
   decoders:
-    - 'Fault-tolerant syndrome extraction using a single ancilla \cite{arxiv:1702.01155}.'
+    - 'Two additional flag qubits make single-ancilla syndrome extraction fault tolerant against standard depolarizing noise \cite[Sec. IV]{arxiv:1702.01155}.'
 
 relations:
   parents:
@@ -43,6 +43,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-11-18'
     - user_id: VictorVAlbert

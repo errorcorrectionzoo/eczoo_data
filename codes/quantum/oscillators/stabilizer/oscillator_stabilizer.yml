@@ -22,9 +22,10 @@ description: |
   Stabilizer codewords encoding a finite-dimensional codespace admit a discrete infinite stabilizer group and encode quantum information in a lattice.
   Such \hyperref[code:qudits_into_oscillators]{qudit-into-oscillator} stabilizer codes are \hyperref[code:gkp]{GKP} and \hyperref[code:multimodegkp]{multimode GKP} codes.
 
-  Stabilizer codewords encoding a logical oscillator (i.e., CV quantum information) admit either a discrete or a continuous stabilizer group.
-  The former, called oscillator-into-oscillator GKP codes, are obtained from multimode GKP codes by removing stabilizer generators for some of the modes.
-  The latter encode information in hyperplanes and can be defined in terms of the continuous group's Lie algebra, i.e., as the common \(0\)-eigenvalue eigenspace of mutually commuting linear combinations of oscillator position and momentum operators called \textit{nullifiers} \cite{arxiv:0903.3233} or \textit{annihilators}. An \hyperref[code:oscillators_into_oscillators]{oscillator-into-oscillator} stabilizer code encoding \(k\) logical modes into \(n\) physical modes is denoted as \([[n,k,d]]_{\mathbb{R}}\), where \(d\) is the code's distance.
+  Stabilizer codewords encoding a logical oscillator (i.e., CV quantum information) admit a discrete stabilizer group, a continuous stabilizer group, or a group with both discrete and continuous generators.
+  Codes with a discrete group, called oscillator-into-oscillator GKP codes, are obtained from multimode GKP codes by removing stabilizer generators for some of the modes.
+  Codes with a continuous group encode information in hyperplanes and can be defined in terms of the continuous group's Lie algebra, i.e., as the common \(0\)-eigenvalue eigenspace of mutually commuting linear combinations of oscillator position and momentum operators called \textit{nullifiers} \cite{arxiv:0903.3233} or \textit{annihilators}. An \hyperref[code:oscillators_into_oscillators]{oscillator-into-oscillator} stabilizer code encoding \(k\) logical modes into \(n\) physical modes is denoted as \([[n,k,d]]_{\mathbb{R}}\), where \(d\) is the code's distance.
+  Groups with both discrete and continuous generators arise, e.g., by \hyperref[topic:code-switching]{condensing} certain flux-charge composites in the analog surface code, which yields a code encoding a qudit together with a logical oscillator \cite{arxiv:2411.04993}.
 
 
 protection: 'Protective properties can be delineated in terms of the nullifiers or displacements, and the most natural noise model for such codes is displacement noise. If an error operator does not commute with a stabilizer group element, then that error is detectable. Oscillator-into-oscillator stabilizer codes protect against erasures of a subset of modes, while GKP codes protect against sufficiently small displacements in any number of modes.'
@@ -44,6 +45,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

@@ -14,7 +14,7 @@ alternative_names:
   - 'Graph-state code'
   
 description: |
-  A code based on a cluster state (a.k.a. graph state) and often used in measurement-based quantum computation (MBQC) \cite{arxiv:quant-ph/0108118,doi:10.1103/PhysRevLett.86.5188} (a.k.a. one-way quantum processing), which substitutes the temporal dimension necessary for decoding a conventional code with a spatial dimension.
+  A code based on a cluster state (a.k.a. graph state) and often used in measurement-based quantum computation (MBQC) \cite{arxiv:quant-ph/0108118,arxiv:quant-ph/0010033} (a.k.a. one-way quantum processing), which substitutes the temporal dimension necessary for decoding a conventional code with a spatial dimension.
   This is done by encoding the computation into the features of the cluster state's graph.
 
   Cluster states are stabilizer states defined on a graph.
@@ -29,7 +29,7 @@ description: |
   By contrast, MBQC schemes utilize single cluster states.
   An MBQC scheme can be constructed out of any qubit CSS code (via \textit{foliation} \cite{arxiv:1607.02579}; see also Ref. \cite{arxiv:1705.05602}) or qubit stabilizer code \cite{arxiv:1811.11780}.
   In the fault-complex formalism, foliation of a CSS code is expressed as a homological product of the code's chain complex with a repetition-code complex \cite{arxiv:2410.12963}.
-  The original one-way MBQC scheme uses a two-dimensional cluster state \cite{arxiv:quant-ph/0108118,doi:10.1103/PhysRevLett.86.5188}.
+  The original one-way MBQC scheme uses a two-dimensional cluster state \cite{arxiv:quant-ph/0108118,arxiv:quant-ph/0010033}.
   Fault-tolerant MBQC based on topological error correction uses the three-dimensional RBH cluster state on the bcc lattice \cite{arxiv:quant-ph/0510135,arxiv:quant-ph/0610082}.
 
   Since they are stabilizer states, two cluster states are considered local-Clifford equivalent if they can be mapped into each other under a tensor product of arbitrary \hyperref[topic:clifford]{single-qubit Clifford} operations.
@@ -43,7 +43,7 @@ protection: |
   There is no physical error correction, and decoding output is simply used to update the Pauli frame.
 
   There exist necessary and sufficient conditions for a family of cluster states to exhibit \hyperref[topic:tqo]{TQO-1} \cite{arxiv:2112.02502}.
-  \hyperref[topic:quantum-weight-enumerator]{Quantum weight enumerators} of cluster state codes are known as sector weights \cite{arxiv:1905.06928,arxiv:1908.04220,arxiv:2105.12752,arxiv:2207.07665}.
+  \hyperref[topic:quantum-weight-enumerator]{Quantum weight enumerators} of cluster states are known as sector lengths or Shor-Laflamme distributions \cite{arxiv:1905.06928,arxiv:1908.04220,arxiv:2105.12752,arxiv:2207.07665}.
 
   Potential and limits of MBQC using probabilistic gates have been studied \cite{arxiv:quant-ph/0605014}.
   Cluster states can be optimized to be robust against qubit erasure \cite{arxiv:2212.04834}.
@@ -56,7 +56,7 @@ features:
     - 'ZX calculus based encoder representation \cite{arxiv:2304.08363}.'
 
   general_gates:
-    - 'In the original one-way MBQC scheme on a square-lattice cluster state, \(Z\)-basis measurements remove qubits from the resource, \(X\)-basis measurements teleport quantum information along a wire, adaptive equatorial-basis measurements on a five-qubit chain implement arbitrary single-qubit \(SU(2)\) rotations, and a four-qubit pattern implements CNOT. Random measurement outcomes generate Pauli byproduct operators that are tracked classically and can modify later measurement bases \cite{doi:10.1103/PhysRevLett.86.5188}.'
+    - 'In the original one-way MBQC scheme on a square-lattice cluster state, \(Z\)-basis measurements remove qubits from the resource, \(X\)-basis measurements teleport quantum information along a wire, adaptive equatorial-basis measurements on a five-qubit chain implement arbitrary single-qubit \(SU(2)\) rotations, and a four-qubit pattern implements CNOT. Random measurement outcomes generate Pauli byproduct operators that are tracked classically and can modify later measurement bases \cite{arxiv:quant-ph/0010033}.'
     - 'The computation is encoded in pre-determined fashion via topological features of the cluster state''s graph, such as boundaries, defects, or twists. Such features can be created using \(Z\)-type measurements, which effectively cut a qubit off from the cluster state. Non-Clifford gates are performed by inserting \hyperref[topic:clifford]{non-Clifford} states into particular \textit{singular} qubits. More generally, any gate protocol of a qubit stabilizer code yields an MBQC protocol \cite{arxiv:1811.11780}.
       To perform the computation, subsets of qubits are measured, e.g., along one two-dimensional slice of a 3D lattice for each time step.
       This effectively teleports the logical information into the remaining unmeasured portion of the cluster state.
@@ -105,12 +105,13 @@ features:
 # So information is effectively stored near the boundary of the 2D slice. Measuring slice by slice will teleport it to the next slice.
 
 realizations:
-  - 'Polarizations of photons: quantum computation \cite{arxiv:quant-ph/0503126,arxiv:0906.2233} and single-qubit error correction on an 8-qubit cluster state \cite{arxiv:1202.5459}.'
+  - 'Polarizations of photons: quantum computation \cite{arxiv:quant-ph/0503126} and single-qubit error correction on an 8-qubit cluster state \cite{arxiv:1202.5459}.'
+  - 'Polarization and linear momentum of two photons: six-qubit linear cluster state with three qubits per photon \cite{arxiv:0906.2233}.'
 
 notes:
   - 'See Refs. \cite{arxiv:quant-ph/0602096,doi:10.1002/9783527635283} for a review of cluster states and their applications.'
   - 'Cluster states are useful for entanglement purification \cite{arxiv:0705.4165}.'
-  - 'The original one-way MBQC paper also noted that universal computation remains possible on irregular occupied 2D clusters above the percolation threshold, and that finite clusters can be reused by re-entangling successive computation segments \cite{doi:10.1103/PhysRevLett.86.5188}.'
+  - 'The original one-way MBQC paper also noted that universal computation remains possible on irregular occupied 2D clusters above the percolation threshold, and that finite clusters can be reused by re-entangling successive computation segments \cite{arxiv:quant-ph/0010033}.'
   - 'Graph-State Compass (GSC) Python software library for manipulating local Clifford equivalence classes of cluster states \cite{arxiv:1910.03969,doi:10.5281/zenodo.2582616,manual:{S. Morley-Short, GSC Software Package, 2021 \href{https://github.com/sammorley-short/gsc/tree/master}{URL}}}.'
 
 
@@ -120,7 +121,8 @@ relations:
       detail: 'Cluster-state codes are particular qubit stabilizer codes.
         Any qubit stabilizer code is equivalent to a graph quantum code via a single-qubit \hyperref[topic:clifford]{Clifford circuit} \cite{arxiv:quant-ph/0111080} (see also \cite{arxiv:quant-ph/0308151,arxiv:quant-ph/0703112}).
         As a corollary, any qubit stabilizer state is equivalent to a cluster state under a single-qubit \hyperref[topic:clifford]{Clifford circuit} \cite{arxiv:quant-ph/0308151}\cite[Appx. A]{arxiv:1910.00471}.
-        There are algorithms that determine whether two stabilizer states are equivalent that work by checking whether their corresponding cluster states are equivalent \cite{arxiv:1805.05305,arxiv:1805.05306,arxiv:1805.04559}.
+        A cluster state whose graph has no isolated vertices can be obtained from a source cluster state by single-qubit Clifford operations, single-qubit Pauli measurements, and classical communication if and only if its graph is a vertex-minor of the source graph \cite{arxiv:1805.05305,arxiv:1805.05306}.
+        Deciding this is NP-complete in general, but efficient algorithms exist for some graph classes, e.g., source graphs of bounded rank-width with targets of bounded size \cite{arxiv:1805.05305,arxiv:1805.05306,arxiv:1805.04559}.
         Any fault-tolerant scheme based on qubit stabilizer codes can be mapped into a cluster-state based MBQC protocol \cite{arxiv:1811.11780}.'
     - code_id: cws
       detail: 'A type of cluster-state code can be built from a cluster state by applying the CWS construction using a linear binary code, in which codewords are obtained by applying \(Z\)-type operators defined by the code to the cluster state; see, e.g., Ref. \cite{arxiv:2304.08363}. \hyperref[topic:quantum-weight-enumerator]{Pure} CWS codes can be constructed from uniform graphs \cite{arxiv:2405.06142}.'
@@ -143,8 +145,9 @@ relations:
         GHZ states can be used as resource states for MBQC protocols \cite{arxiv:1410.3720,arxiv:1502.07437,arxiv:2109.12280}.
         In the fault-complex formalism, foliation of a CSS code is expressed as a homological product of the code's chain complex with a repetition-code complex \cite{arxiv:2410.12963}.
     - code_id: xp_stabilizer
-      detail: 'XP stabilizer states are in one-to-one correspondence with weighted hypergraph states \cite{arxiv:2203.00103,preset:Webster23}, which generalize both weighted graph states \cite{arxiv:quant-ph/0407075,arxiv:quant-ph/0602096,arxiv:quant-ph/0602230} and hypergraph states \cite{arxiv:1211.5554,arxiv:1404.6492,arxiv:1410.3904}.
-        The latter can also be utilized in MBQC schemes \cite{arxiv:1805.12093,doi:10.1038/s41598-019-49968-3}.'
+      detail: 'Any XP stabilizer state can be represented as a weighted hypergraph state, and any weighted hypergraph state can be represented as an XP stabilizer state, in general after embedding it into a larger Hilbert space \cite{arxiv:2203.00103,preset:Webster23}.
+        Weighted hypergraph states generalize both weighted graph states \cite{arxiv:quant-ph/0407075,arxiv:quant-ph/0602096,arxiv:quant-ph/0602230} and hypergraph states \cite{arxiv:1211.5554,arxiv:1404.6492,arxiv:1410.3904}.
+        The latter can also be utilized in MBQC schemes \cite{arxiv:1805.12093,arxiv:1809.07552}.'
     - code_id: dynamic_gen
       detail: 'MBQC is done using a measurement-based dynamical process.'
     #- code_id: dual_rail
@@ -152,25 +155,23 @@ relations:
     - code_id: spt
       detail: |
         Cluster states defined on various lattices are representatives of SPT phases, and states realizing these phases can be resources for MBQC. 
-        In 1D, cluster states are examples of SPT phases with global symmetries \cite{arxiv:quant-ph/0301052,arxiv:1009.3491,arxiv:1111.7173,arxiv:1201.4877,arxiv:1301.0861} and enable MBQC on a single qubit \cite{arxiv:quant-ph/0108118,doi:10.1103/PhysRevLett.86.5188}. 
-        The square-lattice cluster state, which is the prototypical resource for universal MBQC \cite{arxiv:quant-ph/0108118,doi:10.1103/PhysRevLett.86.5188}, and other 2D cluster states \cite{arxiv:1806.08780,arxiv:1806.04663,arxiv:1907.13279} have SPT order protected by subsystem symmetries \cite{arxiv:1803.02369,arxiv:1803.00095,arxiv:1806.08780}.
-        States like AKLT states and SPT fixed-point states can be efficiently converted into cluster states using local measurements and subsequently used as resources for MBQC \cite{arxiv:1002.1567,arxiv:1009.3491,arxiv:1009.2840,arxiv:1102.5064,arxiv:1310.5100,arxiv:1509.02947}.
+        In 1D, cluster states are examples of SPT phases with global symmetries \cite{arxiv:quant-ph/0301052,arxiv:1111.7173,arxiv:1201.4877,arxiv:1301.0861} and enable MBQC on a single qubit \cite{arxiv:quant-ph/0108118,arxiv:quant-ph/0010033}.
+        The square-lattice cluster state, which is the prototypical resource for universal MBQC \cite{arxiv:quant-ph/0108118,arxiv:quant-ph/0010033}, and other 2D cluster states \cite{arxiv:1806.08780,arxiv:1806.04663,arxiv:1907.13279} have SPT order protected by subsystem symmetries \cite{arxiv:1803.02369,arxiv:1803.00095,arxiv:1806.08780}.
+        States like AKLT states and SPT fixed-point states can be efficiently converted into cluster states using local measurements and subsequently used as resources for MBQC \cite{arxiv:1002.1567,arxiv:1009.2840,arxiv:1102.5064,arxiv:1310.5100,arxiv:1509.02947}.
+        The spin-\(3/2\) AKLT state on the hexagonal lattice is also a universal MBQC resource without conversion into a cluster state \cite{arxiv:1009.3491}.
         In 3D, cluster states belong to SPT phases protected by higher-form symmetries \cite{arxiv:1611.05450} and enable universal fault-tolerant MBQC \cite{arxiv:quant-ph/0703143}.
         A cluster-like state, or a state that is in the same SPT phase as a cluster state, can be prepared in finite time \cite{arxiv:2107.04019}. Cluster states can be created on various lattices \cite{arxiv:1909.11817}.
     - code_id: translationally_invariant_stabilizer
-      detail: |
-        Cluster states defined on various lattices are representatives of SPT phases, and states realizing these phases can be resources for MBQC. 
-        In 1D, cluster states are examples of SPT phases with global symmetries \cite{arxiv:quant-ph/0301052,arxiv:1009.3491,arxiv:1111.7173,arxiv:1201.4877,arxiv:1301.0861} and enable MBQC on a single qubit \cite{arxiv:quant-ph/0108118,doi:10.1103/PhysRevLett.86.5188}. 
-        The square-lattice cluster state, which is the prototypical resource for universal MBQC \cite{arxiv:quant-ph/0108118,doi:10.1103/PhysRevLett.86.5188}, and other 2D cluster states \cite{arxiv:1806.08780,arxiv:1806.04663,arxiv:1907.13279} have SPT order protected by subsystem symmetries \cite{arxiv:1803.02369,arxiv:1803.00095,arxiv:1806.08780}.
-        States like AKLT states and SPT fixed-point states can be efficiently converted into cluster states using local measurements and subsequently used as resources for MBQC \cite{arxiv:1002.1567,arxiv:1009.3491,arxiv:1009.2840,arxiv:1102.5064,arxiv:1310.5100,arxiv:1509.02947}.
-        In 3D, cluster states belong to SPT phases protected by higher-form symmetries \cite{arxiv:1611.05450} and enable universal fault-tolerant MBQC \cite{arxiv:quant-ph/0703143}.
-        A cluster-like state, or a state that is in the same SPT phase as a cluster state, can be prepared in finite time \cite{arxiv:2107.04019}. Cluster states can be created on various lattices \cite{arxiv:1909.11817}.
+      detail: 'Cluster states on regular lattices, such as the square-lattice cluster state used for MBQC, are lattice stabilizer states with translation-invariant vertex generators \(X_j \prod_{k\in N(j)} Z_k\) \cite{arxiv:quant-ph/0004051}.'
     - code_id: t-designs
-      detail: 'Kerdock codes correspond to cluster states, and the corresponding Clifford-group automorphisms of this set form a particular group \cite{doi:10.1112/S0024611597000403} that is a unitary 2-design on \(U(2^n)\) \cite{arxiv:1904.07842}. As such, cluster states form complex projective 2-designs on \(\mathbb{C}P^{2^n-1}\). These are useful in matrix-vector multiplication \cite{arxiv:2105.05879}.'
+      detail: 'Kerdock codes correspond to cluster states, and the corresponding Clifford-group automorphisms of this set form a particular group \cite{doi:10.1112/S0024611597000403} that is a unitary 2-design on \(U(2^n)\) \cite{arxiv:1904.07842}. As such, these cluster states, together with the computational basis states, form \(2^n+1\) mutually unbiased bases \cite[Sec. V]{arxiv:1904.07842} that make up a complex projective 2-design on \(\mathbb{C}P^{2^n-1}\) \cite{arxiv:quant-ph/0502031}.'
     - code_id: complex_projective
-      detail: 'Kerdock codes correspond to cluster states, and the corresponding Clifford-group automorphisms of this set form a particular group \cite{doi:10.1112/S0024611597000403} that is a unitary 2-design on \(U(2^n)\) \cite{arxiv:1904.07842}. As such, cluster states form complex projective 2-designs on \(\mathbb{C}P^{2^n-1}\). These are useful in matrix-vector multiplication \cite{arxiv:2105.05879}.'
+      detail: 'Kerdock codes correspond to cluster states, and the corresponding Clifford-group automorphisms of this set form a particular group \cite{doi:10.1112/S0024611597000403} that is a unitary 2-design on \(U(2^n)\) \cite{arxiv:1904.07842}. As such, these cluster states, together with the computational basis states, form \(2^n+1\) mutually unbiased bases \cite[Sec. V]{arxiv:1904.07842} that make up a complex projective 2-design on \(\mathbb{C}P^{2^n-1}\) \cite{arxiv:quant-ph/0502031}.'
     - code_id: surface
-      detail: 'Foliating the surface code yields a cluster state on the Lieb lattice \cite{arXiv:2211.01376,arXiv:2310.16032}. See also the discussion of the embedding on \cite[pg. 8]{arxiv:quant-ph/9707021}.'
+      detail: 'The cluster state on the Lieb lattice has qubits on the vertices and edges of a square lattice.
+        It is the Higgs-limit ground state of the 2D \(\mathbb{Z}_2\) gauge theory with Ising matter, whose deconfined phase realizes the toric code \cite[Sec. 4.2]{arxiv:2211.01376}\cite[Appx. B.2]{arxiv:2310.16032}.
+        Measuring its vertex qubits in the \(X\) basis yields a toric-code state on the edge qubits, up to a Pauli correction fixed by the outcomes \cite[Sec. 6]{arxiv:2211.01376}.
+        See also the discussion of the embedding on \cite[pg. 8]{arxiv:quant-ph/9707021}.'
     # Kitaev writes about the larger lattice but doesn't call it Lieb lattice
 
 
@@ -180,6 +181,10 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-11-19'
     - user_id: NathanClaudet

@@ -26,7 +26,7 @@ description: |
 
   An additive self-orthogonal code \(C \subseteq \mathbb{F}_4^n\) of size \(2^r\) yields an \([[n,n-r]]\) qubit stabilizer code \cite[Thm. 2]{arxiv:quant-ph/9608006}\cite{arxiv:quant-ph/0005008}.
   When \(C\) is \(\mathbb{F}_4\)-linear of parameters \([n,k]_4\), trace self-orthogonality is equivalent to Hermitian self-orthogonality, so \(|C|=4^k\) and the construction specializes to a Hermitian \([[n,n-2k]]\) qubit stabilizer code.
-  In the standard-form analysis of the linear case, the associated additive code has type \(4^{k}2^{0}\), i.e., the \(k_1=0\) case of Ref. \cite[Sec. 4.4]{arxiv:quant-ph/9709049}; equivalently, the parameters satisfy \(k \equiv n\) mod 2 \cite{arxiv:2501.17447}.
+  In the standard-form analysis of the linear case, the associated additive code has type \(4^{k}2^{0}\), i.e., the \(k_1=0\) case of Ref. \cite[Sec. 4.4]{arxiv:quant-ph/9709049}.
   The stabilizer generator matrix is of the form
   \begin{align}
   H=\begin{pmatrix}H\\
@@ -37,7 +37,7 @@ description: |
 
   Every Hermitian qubit stabilizer code has stabilizer generators with \textit{paired support} \cite[Def. 4]{arxiv:2605.15344}: Pauli operators \(P\) and \(Q\) have paired support if \(P\), \(Q\), and \(P \cdot Q\) all have the same support, and a set of generators has paired support if it can be partitioned into such pairs. The converse does not hold in general.
 
-  All code automorphisms lie in the \hyperref[topic:clifford]{Clifford group} \cite[Corr. 16]{arxiv:quant-ph/9704043}.
+  All code automorphisms lie in the \hyperref[topic:clifford]{Clifford group}, provided that the code has distance at least two and that its stabilizer group contains no elements of weight two \cite[Corrs. 14 and 16]{arxiv:quant-ph/9704043}.
 
 
 protection: |
@@ -46,13 +46,13 @@ protection: |
   d=\min\{\operatorname{wt}(v):v \in C^{\perp}\setminus C\}~,
   \end{align}
   where \(\perp\) denotes duality under the trace inner product \cite[Thm. 2]{arxiv:quant-ph/9608006}\cite{arxiv:quant-ph/0005008}.
-  The distance \(d_C\) of the classical code is the Hermitian code's \hyperref[topic:quantum-weight-enumerator]{pure distance}, and it is equal to the code distance for a \hyperref[topic:degeneracy]{non-degenerate} code \cite{arxiv:2312.06504}.
+  The distance of the dual code \(C^{\perp}\) is the Hermitian code's \hyperref[topic:quantum-weight-enumerator]{pure distance}, and it is equal to the code distance for a \hyperref[topic:degeneracy]{non-degenerate} code \cite{arxiv:2312.06504}.
   There is an equivalence between \hyperref[topic:quantum-weight-enumerator]{pure} \([[n,n-2k]]\) Hermitian qubit codes and certain sets of points in projective space \(PG(k-1,4)\) \cite[Thm. 2.8]{doi:10.2140/iig.2008.6.53}.
 
 
 features:
   transversal_gates:
-    - 'All code automorphisms lie in the \hyperref[topic:clifford]{Clifford group} \cite[Corr. 16]{arxiv:quant-ph/9704043}, so transversal physical gates implement only Clifford logical gates.'
+    - 'Transversal physical gates implement only Clifford logical gates when the code has distance at least two and no weight-two stabilizer elements \cite[Corrs. 14 and 16]{arxiv:quant-ph/9704043}.'
     - 'Transversal \(SH\) and \(HS\) "facet" gates (a.k.a. \(M_3\) gates) which cyclically permute Paulis as \(X \to Y\), \(Y \to Z\), and \(Z \to X\) \cite[Sec. 8.2]{arxiv:quant-ph/9705052}.'
     - 'The three-block transversal gate mapping each physical \(X \to XYZ\) and each \(Z \to ZXY\) implements a logical gate \cite{arxiv:quant-ph/9702029}\cite[Exam. 2]{arxiv:quant-ph/9703048}.'
     - 'A qubit stabilizer code is Hermitian if and only if a transversal \(R\) gate leaves the stabilizer group invariant \cite{arxiv:2501.17447}.'
@@ -76,6 +76,7 @@ relations:
   parents:
     - code_id: qubit_stabilizer
     - code_id: stabilizer_over_gfqsq
+      detail: 'Hermitian Galois-qudit codes over \(\mathbb{F}_{q^2}\) reduce to Hermitian qubit codes over \(\mathbb{F}_4\) for \(q=2\).'
   cousins:
     - code_id: dual
       detail: 'Hermitian qubit codes are constructed from Hermitian self-orthogonal linear codes over \(\mathbb{F}_4\) via the \hyperref[topic:gf4-representation]{\(\mathbb{F}_4\) representation}.'
@@ -99,6 +100,10 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

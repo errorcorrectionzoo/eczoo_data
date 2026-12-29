@@ -11,9 +11,13 @@ name: 'Camara-Ollivier-Tillich code'
 introduced: '\cite{arxiv:quant-ph/0502086}'
 
 description: |
-  A Hermitian qubit QLDPC code whose stabilizer generator matrix is constructed using two nested subgroups of \(\mathbb{F}_4^n\).
+  A Hermitian qubit QLDPC code whose stabilizer generator matrix has nonzero entries \(\omega\) or \(\bar{\omega}\), assigned by one of two group-based constructions \cite{arxiv:quant-ph/0502086}.
+  In the coset construction, qubits and stabilizer generators are associated with cosets of two subgroups \(H\) and \(K\), respectively, of a finite group \(G\).
+  Each nonzero entry, \(\omega\) or \(\bar{\omega}\), of the stabilizer generator matrix records which of two parts of a generating set of \(G\) links the two cosets.
+  Elements of different parts commute, which makes the stabilizer generators commute.
 
-  Examples include a \((4,8)\)-regular 8736-qubit code and a \((4,8)\)-regular 3600-qubit code, both of rate one half.
+  A separate construction yields \((4,8)\)-regular codes from a Cayley graph of a subgroup of \(GL_2(\mathbb{F}_p)\) \cite{arxiv:quant-ph/0502086}.
+  Examples include a \((6,12)\)-regular 3600-qubit code from the coset construction and a \((4,8)\)-regular 8736-qubit code from the Cayley-graph construction, both of rate one half.
 
 features:
   decoders:
@@ -30,6 +34,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

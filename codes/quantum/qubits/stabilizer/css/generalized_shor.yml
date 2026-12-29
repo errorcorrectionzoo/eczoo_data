@@ -36,27 +36,30 @@ features:
 #                   - 'Tier 2(parity encoding): \(\ket{0}^{(n)} = (\ket{+}^{\otimes n}+\ket{-}^{\otimes n})/\sqrt{2} \)  and \(\ket{1}^{(n)} = (\ket{+}^{\otimes n} - \ket{-}^{\otimes n})/\sqrt{2} \)'
 #                   - 'Tier 3(redundant encoding): Finally, any code word is: \ket{\psi}=\alpha\ket{0}^{(n)\ket{0}^{(n)\cdots\ket{0}^{(n)+\beta\ket{1}^{(n)\ket{1}^{(n)\cdots\ket{1}^{(n)}'
 
-realizations:
-  - 'The \([[m^2,1,m]]\) codes for \(m\leq 7\) have been realized in trapped-ion quantum devices \cite{arxiv:2104.01205}.'
-
 notes:
-  - 'Non-deterministic linear-optical encoding \cite{arxiv:quant-ph/0501184} whose success probability \(P_{E}\) is determined by the efficiency \(\eta\) of the photonic encoding circuit. A threshold \(\eta > 0.82 \) exists for the efficiency, above which \(P_{E}\to 1\) as \(m_1\to\infty\) for a particular \(m_2\).'
   - 'Studied in the context of error-corrected quantum repeaters \cite{arxiv:1310.5291}.'
 
 relations:
   parents:
     - code_id: qubit_css
+    - code_id: qubit_concatenated
+      detail: 'Using the concatenation convention of the Zoo, a generalized Shor code concatenates \(k_1\) copies of the bit-flip code of \(C_2\) (inner code) with the phase-flip code of \(C_1\) (outer code).'
   cousins:
     - code_id: hypergraph_product
       detail: |
         A circuit of \(S\) and \(CZ\) gates maps the generalized Shor code of two copies of \(\ker H\), for full-rank \(H\), to the non-CSS HGP variant with symmetric seed matrices \(H_1=H_2=H^{T}H\) \cite[Thm. 1]{arxiv:1202.0928}\cite[Exam. 35]{arxiv:2612.16818}.
         For good classical LDPC codes \(\ker H\), the generalized Shor code needs stabilizer generators of weight or qubit degree of \hyperref[topic:asymptotics]{order} \(\sqrt{n}\), while the variant is QLDPC \cite[Exam. 35]{arxiv:2612.16818}.
+        For full-rank parity-check matrices, the HGP code of two classical codes has the same dimension and minimum distance as their generalized Shor code, but only the HGP construction yields QLDPC families with non-constant minimum distance \cite[Sec. 6]{arxiv:0903.0566}.
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-12-11'
     - user_id: VictorVAlbert

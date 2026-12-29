@@ -10,7 +10,7 @@ logical: reals
 name: '\(D_4\) lattice-shell code'
 
 description: |
-  Spherical code whose codewords are points on the \(D_4\) lattice normalized to lie on the unit sphere.
+  Spherical code whose codewords are the vectors of one or more shells of the \(D_4\) lattice, normalized to lie on the unit sphere.
 
 # The minimal shell of the lattice consists of the 24 permutations of the four vectors \((0,0,\pm 1,\pm 1)\), yielding a \((4,24,1)\) code, which form the vertices of the 24-cell.
 # The next highest shell consists of the 16 vectors \((\pm 1,\pm 1,\pm 1,\pm 1)\) and the 8 permutations of the vectors \((0,0,0,\pm 2)\), yielding an equivalent instance of the \((4,24,1)\) code.
@@ -20,17 +20,19 @@ description: |
 relations:
   parents:
     - code_id: lattice_shell
+    - code_id: spherical_design
+      detail: 'Every nonempty shell of the \(D_4\) lattice is a union of orbits of its automorphism group and thus forms a spherical 5-design \cite{arxiv:2303.09000}. Every union of shells is also a spherical 5-design.'
   cousins:
     - code_id: dfour
-      detail: 'The \(D_4\) lattice-shell code is obtained from a shell of the \(D_4\) lattice.'
-    - code_id: spherical_design
-      detail: '\(D_4\) \(2m\)-shell codes can form spherical designs \cite{arxiv:2303.09000}.'
+      detail: 'The \(D_4\) lattice-shell code is obtained from one or more shells of the \(D_4\) lattice.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

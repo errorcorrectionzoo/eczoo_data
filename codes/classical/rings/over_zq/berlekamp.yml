@@ -20,20 +20,21 @@ description: |
 relations:
   parents:
     - code_id: q-ary_linear_over_zq
-    - code_id: q-ary_linear
-    - code_id: constacyclic
-      detail: 'Berlekamp codes are negacyclic \cite[Ch. 9]{doi:10.1142/9407}.'
-  cousins:
     - code_id: alternant
-      detail: 'Berlekamp codes reduce to narrow-sense alternant codes for \(p=2\) \cite[Ch. 10.6]{doi:10.1017/CBO9780511808968}.'
+      detail: 'Berlekamp codes are alternant codes, since their parity-check rows \(\alpha_j^{2i-1}=\alpha_j(\alpha_j^2)^{i-1}\) have code locators \(\alpha_j^2\) and column multipliers \(\alpha_j\), and they reduce to narrow-sense alternant codes for \(p=2\) \cite[Ch. 10.6]{doi:10.1017/CBO9780511808968}.'
+  cousins:
     - code_id: reed_solomon
       detail: 'Berlekamp codes are obtained by first constructing an RS-like parity-check matrix out of a certain \hyperref[topic:finite-fields]{field extension} of \(\mathbb{F}_p\) and then taking the \hyperref[topic:finite-fields]{subfield} subcode of the corresponding code; see \cite[Ch. 10.6]{doi:10.1017/CBO9780511808968}.'
+    - code_id: constacyclic
+      detail: 'Berlekamp''s original codes, whose code locators are powers of a primitive \(2n\)th root of unity, are negacyclic \cite[Ch. 9]{doi:10.1142/9407}.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

@@ -9,7 +9,7 @@ logical: qubits
 
 # TODO: link doubly even codes to quantum_divisible (and make self-dual doubly-even CSS entry)
 name: '\([[16,4,4]]\) twisted color code'
-introduced: '\cite{arxiv:2008.05051,arxiv:2112.03785}'
+introduced: '\cite{arxiv:2008.05051}'
 
 alternative_names:
   - '\([[16,4,4]]\) symplectic-double code'
@@ -74,8 +74,8 @@ features:
   transversal_gates:
     - |
       SWAP-transversal gates lifted from automorphisms of the seed \([[4,2,2]]\) code, together with the \(ZX\)-duality gates \(\overline{H}_\tau\) and \(\overline{S}_\tau\) inherited from the \hyperref[topic:symplectic-doubling]{symplectic double}, give \(216\) unique logical gates \cite{arxiv:2510.18753}.
-      Only one of the \(20\) \(ZX\)-dualities admits a phase-type gate, and the permissible qubit permutations \(C_2\times S_4\) act non-faithfully with image \(D_6\). Together with all logical controlled-\(Z\) gates, they generate the logical orthogonal subgroup \(\Omega^{+}(8,2)\) \cite{arxiv:2202.06647}.
-      Adjoining a targeted logical \(S\) on a single logical qubit yields all of \(Sp(8,2)\) \cite{arxiv:2510.18753,arxiv:2608.05688}.
+    - 'Each order-two automorphism of the underlying classical code yields a fold-transversal gate made of physical \(S\) gates on fixed qubits and \(CZ\) gates on exchanged pairs \cite[Lemma 6]{arxiv:2510.18753}. These gates generate a group of order \(2^9\) and, together with the \(216\) SWAP-transversal gates, all of \(Sp(8,2)\) \cite[Table 1]{arxiv:2510.18753}\cite{arxiv:2608.05688}.'
+    - 'Permutation gates and fold-transversal gates from the \(ZX\)-dualities of the Tanner graph of a fixed check matrix, together with all logical \(CZ\) gates, generate only the index-272 subgroup \(\Omega^{+}(8,2)\) of \(Sp(8,2)\) \cite[Appx. B.4]{arxiv:2202.06647}. The permissible qubit permutations \(C_2\times S_4\) act non-faithfully with image \(D_6\) \cite[Appx. B.4]{arxiv:2202.06647}.'
 
   general_gates:
     - 'Any logical Clifford circuit on the four logical qubits can be compiled using the SWAP-transversal gateset together with at most a small number of logical phase-gate injections \cite{arxiv:2510.18753}. The injections are performed via state teleportation \cite{arxiv:2510.18753}.'
@@ -116,6 +116,8 @@ relations:
 # Begin Entry Meta Information
 _meta:
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-12-04'
     - user_id: VictorVAlbert

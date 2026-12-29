@@ -8,26 +8,27 @@ physical: galois
 logical: galois
 
 name: 'Quantum AG code'
-introduced: '\cite{arxiv:quant-ph/0107102,arxiv:quant-ph/0107129}'
+introduced: '\cite{arxiv:quant-ph/0006061,arxiv:quant-ph/0107102,arxiv:quant-ph/0107129}'
 
 description: |
-  True Galois-qudit stabilizer code constructed from evaluation AG codes via the Galois-qudit Hermitian construction or the Galois-qudit CSS construction.
+  True Galois-qudit stabilizer code constructed from evaluation AG codes via the Galois-qudit Hermitian construction, the Galois-qudit CSS construction, or a construction from symplectic self-orthogonal AG codes \cite{arxiv:quant-ph/0107129}.
+
 
 
 
 features:
-  rate: 'Quantum AG codes can be asymptotically good \cite{arxiv:quant-ph/0107102,arxiv:quant-ph/0107129}. There exist three such families \cite{arxiv:2408.07764,arxiv:2408.09254,arxiv:2408.10140} that admit a diagonal transversal gate at the third level of the \term{Clifford hierarchy}.'
+  rate: 'Quantum AG codes can be asymptotically good, as can the qubit stabilizer codes obtained from binary expansions of AG codes \cite{arxiv:quant-ph/0006061,arxiv:quant-ph/0107102,arxiv:quant-ph/0107129}. Three asymptotically good families of quantum AG codes \cite{arxiv:2408.07764,arxiv:2408.09254,arxiv:2408.10140} admit a diagonal transversal gate at the third level of the \term{Clifford hierarchy}. Quantum AG codes over \(\mathbb{F}_{q^2}\) from a tower of function fields asymptotically exceed the CSS version of the asymptotic \hyperref[topic:quantum-gv-bound]{quantum GV bound}, \(R = 1-2h_{q^2}(\delta)\), for some relative distances \(\delta\) when \(q\geq 9\) is a power of an odd prime, where \(h_{q^2}\) is the \hyperref[topic:gv-bound]{\(q^2\)-ary entropy function} \cite{doi:10.1007/s11128-006-0047-9}. Their guaranteed rate, \(1-2\delta-2/(q-1)\) \cite{doi:10.1007/s11128-006-0047-9}, also exceeds the asymptotic \hyperref[topic:quantum-gv-bound]{quantum GV bound} for qudit dimension \(q^2\), \(R=1-\delta\log_{q^2}(q^2+1)-h_{q^2}(\delta)\), for some \(\delta\) when \(q\geq 19\) is a power of an odd prime.'
+  # The comparison for q>=19 is a direct calculation from the guaranteed rate.
 
-  magic_scaling_exponent: 'By defining a generalization of triorthogonal matrices to Galois qudits of dimension \(q=2^m\), one can construct an asymptotically good family of quantum AG codes that admits a diagonal transversal gate at the third level of the \term{Clifford hierarchy} and attains a zero magic-state yield parameter, \(\gamma = 0\) \cite{arxiv:2408.07764}. This code can be treated as a qubit code by decomposing each Galois qudit into a Kronecker product of \(m\) qubits; see \cite{doi:10.1109/18.959288}\cite[Sec. 5.3]{arxiv:quant-ph/0501074}\cite{preset:GottesmanBook,arxiv:2408.10140,arxiv:2408.09254,preset:Heinrich21}. Two other asymptotically good families \cite{arxiv:2408.09254,arxiv:2408.10140} admit a transversal \(CCZ\) gate (a different diagonal gate at the third level of the \term{Clifford hierarchy}) and achieve \(\gamma \to 0\) with constant alphabet size.'
+  magic_scaling_exponent: 'By defining a generalization of triorthogonal matrices to Galois qudits of dimension \(q=2^m\), one can construct an asymptotically good family of quantum AG codes that admits a diagonal transversal gate at the third level of the \term{Clifford hierarchy} and attains a zero magic-state yield parameter, \(\gamma = 0\) \cite{arxiv:2408.07764}. This code can be treated as a qubit code by decomposing each Galois qudit into a Kronecker product of \(m\) qubits; see \cite{arxiv:quant-ph/0005008}\cite[Sec. 5.3]{arxiv:quant-ph/0501074}\cite{preset:GottesmanBook,arxiv:2408.10140,arxiv:2408.09254,preset:Heinrich21}. Two other asymptotically good families \cite{arxiv:2408.09254,arxiv:2408.10140} admit a transversal \(CCZ\) gate (a different diagonal gate at the third level of the \term{Clifford hierarchy}) and achieve \(\gamma \to 0\) with constant alphabet size.'
 
-
-  encoders:
-    - 'Encoding defined in Ref. \cite{arxiv:quant-ph/0107129} uses a technique from Ref. \cite{arxiv:quant-ph/0005008} to encode quantum stabilizer codes.'
 
   transversal_gates:
     - 'There exist three asymptotically good code families \cite{arxiv:2408.07764,arxiv:2408.09254,arxiv:2408.10140} that admit a diagonal transversal gate at the third level of the \term{Clifford hierarchy}.'
-    - 'By decomposing each Galois qudit into a Kronecker product of qubits, the family of Ref. \cite{arxiv:2408.10140} yields an explicit asymptotically good qubit CSS code family with parameters \([[N,K=\Theta(N),D=\Theta(N)]]\) on which \(\overline{CCZ}^{\otimes K}\) is realized by a transversal application of physical \(CCZ\) gates on a constant fraction of qubits.'
-    - 'There exists an asymptotically good code family that admits three-Galois-qudit non-Clifford gates for any three logical Galois qudits \cite{arxiv:2502.01864}.'
+    - 'The family of Ref. \cite[Thm. 4.6]{arxiv:2408.10140} yields an explicit asymptotically good qubit CSS code family with parameters \([[N,K=\Theta(N),D=\Theta(N)]]\) on which \(\overline{CCZ}^{\otimes K}\) is realized by a transversal application of physical \(CCZ\) gates on a constant fraction of qubits.
+      The construction decomposes each Galois qudit into qubits, restricts the logical qubits to a subspace via a reverse multiplication-friendly embedding, and concatenates with a constant-size binary code from a multiplication-friendly embedding \cite[Sec. 4]{arxiv:2408.10140}.'
+    - 'There exists an asymptotically good code family over Galois qudits of fixed dimension \(q=2^t\) that admits a logical three-qudit non-Clifford gate on pre-designed, pairwise disjoint triples of logical qudits in a block \cite[Thm. 5.10]{arxiv:2502.01864}.
+      The gate is implemented by a depth-one circuit of physical single-qudit diagonal gates \(U_{q,7}^\beta\) \cite[Thm. 5.10]{arxiv:2502.01864}.'
 
 
 relations:
@@ -36,9 +37,9 @@ relations:
       detail: 'Quantum AG codes can be constructed via the Galois-qudit CSS construction or the Galois-qudit Hermitian construction.'
   cousins:
     - code_id: evaluation
-      detail: 'Quantum AG codes are quantum analogues of evaluation AG codes.'
+      detail: 'Quantum AG codes are constructed from evaluation AG codes via the Galois-qudit Hermitian construction, the Galois-qudit CSS construction, or a construction from symplectic self-orthogonal AG codes \cite{arxiv:quant-ph/0107129}.'
     - code_id: quantum_triorthogonal
-      detail: 'By defining a generalization of triorthogonal matrices to Galois qudits of dimension \(q=2^m\), one can construct an asymptotically good family of quantum AG codes that admits a diagonal transversal gate at the third level of the \term{Clifford hierarchy} and attains a zero magic-state yield parameter, \(\gamma = 0\) \cite{arxiv:2408.07764}. This code can be treated as a qubit code by decomposing each Galois qudit into a Kronecker product of \(m\) qubits; see \cite{doi:10.1109/18.959288}\cite[Sec. 5.3]{arxiv:quant-ph/0501074}\cite{preset:GottesmanBook,arxiv:2408.10140,arxiv:2408.09254,preset:Heinrich21}. Two other asymptotically good families \cite{arxiv:2408.09254,arxiv:2408.10140} admit a transversal \(CCZ\) gate (a different diagonal gate at the third level of the \term{Clifford hierarchy}) and achieve \(\gamma \to 0\) with constant alphabet size.'
+      detail: 'By defining a generalization of triorthogonal matrices to Galois qudits of dimension \(q=2^m\), one can construct an asymptotically good family of quantum AG codes that admits a diagonal transversal gate at the third level of the \term{Clifford hierarchy} and attains a zero magic-state yield parameter, \(\gamma = 0\) \cite{arxiv:2408.07764}. This code can be treated as a qubit code by decomposing each Galois qudit into a Kronecker product of \(m\) qubits; see \cite{arxiv:quant-ph/0005008}\cite[Sec. 5.3]{arxiv:quant-ph/0501074}\cite{preset:GottesmanBook,arxiv:2408.10140,arxiv:2408.09254,preset:Heinrich21}. Two other asymptotically good families \cite{arxiv:2408.09254,arxiv:2408.10140} admit a transversal \(CCZ\) gate (a different diagonal gate at the third level of the \term{Clifford hierarchy}) and achieve \(\gamma \to 0\) with constant alphabet size.'
     - code_id: shimura
       detail: 'The AG codes used in an asymptotically good construction of quantum AG codes with non-Clifford transversal gates \cite{arxiv:2408.09254} are those of the TVZ codes.'
     - code_id: elliptic
@@ -52,6 +53,10 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-11-14'
     - user_id: VictorVAlbert

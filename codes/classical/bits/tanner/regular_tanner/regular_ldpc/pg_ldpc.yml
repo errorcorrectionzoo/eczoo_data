@@ -13,9 +13,9 @@ short_name: 'FG-LDPC'
 introduced: '\cite{doi:10.1109/18.959255}'
 
 description: |
-  LDPC code whose parity-check matrix is the incidence matrix of points and hyperplanes in either a Euclidean or a projective geometry.
+  LDPC code whose parity-check matrix is the incidence matrix of lines and points in either a Euclidean or a projective geometry, or its transpose \cite{doi:10.1109/18.959255}.
   Such codes are called \textit{Euclidean-geometry LDPC (EG-LDPC)} and \textit{projective-geometry LDPC (PG-LDPC)}, respectively.
-  Such constructions have been generalized to incidence matrices of hyperplanes of different dimensions \cite{doi:10.1109/TIT.2004.840867}.
+  Such constructions have been generalized to incidence matrices between flats of two different dimensions \cite{doi:10.1109/TIT.2004.840867}.
 
   A pencil is the set of all flats containing a fixed flat of one lower dimension.
   Replacing that common flat by one auxiliary bit in each check of the pencil sparsifies the Tanner graph \cite[Sec. III]{arxiv:2606.11454}.
@@ -29,12 +29,13 @@ features:
 relations:
   parents:
     - code_id: regular_ldpc
+      detail: 'Every line of a finite geometry contains the same number of points and every point lies on the same number of lines, so FG-LDPC parity-check matrices are regular \cite[Sec. II]{doi:10.1109/18.959255}.'
     - code_id: algebraic_ldpc
   cousins:
     - code_id: qc_ldpc
       detail: 'Many FG-LDPC codes can be put into quasi-cyclic form \cite{doi:10.1109/18.959255,doi:10.1109/TIT.2004.840867}\cite[pg. 286]{doi:10.1016/C2014-0-03412-0}.'
     - code_id: incidence_matrix
-      detail: 'The parity-check matrix of a PG-LDPC code is the incidence matrix of points and hyperplanes in a projective space.'
+      detail: 'The parity-check matrix of a PG-LDPC code is the incidence matrix of lines and points in a projective space, or its transpose \cite[Secs. III.C and III.D]{doi:10.1109/18.959255}.'
     - code_id: generalized_reed_muller
       detail: 'Some EG-LDPC codes are duals of \hyperref[topic:finite-fields]{subfield} subcodes of GRM codes \cite[pg. 448]{doi:10.1017/CBO9780511800467}.'
 
@@ -43,6 +44,10 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-11-18'
     - user_id: VictorVAlbert

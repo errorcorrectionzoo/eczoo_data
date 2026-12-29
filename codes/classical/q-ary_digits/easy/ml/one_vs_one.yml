@@ -8,13 +8,13 @@ physical: q-ary_digits
 logical: q-ary_digits
 
 name: 'One-versus-one (OVO) code'
-introduced: '\cite{doi:10.1109/72.165597,doi:10.1214/aos/1028144844}'
+introduced: '\cite{doi:10.1007/978-3-642-76153-9_5,doi:10.1109/72.165597}'
 
 alternative_names:
   - 'One-against-one (1A1) code'
 
 description: |
-  A length-\(n\) ternary code over \(\{\pm 1,0\}\) whose generator matrix has columns with one \(+1\), one \(-1\), and the rest of the entries zero.
+  A length-\(n\) ternary code over \(\{\pm 1,0\}\) whose generator matrix has one column for each pair of rows, with \(+1\) and \(-1\) in the two rows of that pair and the rest of the entries zero.
 
   See \cite[Tab. 6.3]{doi:10.1142/7238} for an example, whose generator matrix is
   \begin{align}
@@ -28,17 +28,26 @@ description: |
   \right)~.
   \end{align}
 
+features:
+  decoders:
+    - 'Pairwise coupling, which combines the pairwise class-probability estimates into joint class probabilities \cite{doi:10.1214/aos/1028144844}.'
+
 relations:
   parents:
     - code_id: ecoc
       detail: 'One-vs-one codes are often used in multiclass classification because they separate the multiclass task into several two-class tasks \cite{doi:10.1142/7238}.'
     - code_id: q-ary_constant_weight
+      detail: 'Each of the \(K\) classes of a one-vs-one code takes part in \(K-1\) pairwise classifiers, making it a constant-weight code of weight \(K-1\).'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

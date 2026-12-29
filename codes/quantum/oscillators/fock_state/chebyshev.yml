@@ -19,12 +19,14 @@ description: |
   \ket{\overline 1} &= \sum_{k \text{~odd}}^{[0,s]} \tilde{c}_k \Ket{\left\lfloor M\sin^2 \left(k\pi/{2s}\right) \right\rfloor},
   \end{split}
   \end{align}
-  where \(\tilde{c}_k>0\) can be obtained by solving a system of \hyperref[topic:asymptotics]{order} \(O(s^2)\) linear equations, and where \(\lfloor x \rfloor\) is the floor function. The code approaches optimality for sensing the signal Hamiltonian as \(M\) increases.
+  where \(\tilde{c}_k>0\) can be obtained by solving a system of \(s+1\) linear equations for the squares \(\tilde{c}_k^2\) \cite{arxiv:1811.01450}, and where \(\lfloor x \rfloor\) is the floor function. The code approaches optimality for sensing the signal Hamiltonian as \(M\) increases.
 
 protection: 'The \(s\)th-order code corrects errors from the set \(\{I,a,a^{\dagger},{\hat n},{\hat n}^2,\cdots,{\hat n}^{s-1}\}\).'
 
 relations:
   parents:
+    - code_id: fock_state
+      detail: 'For sufficiently large \(M\), Fock states in the supports of the two Chebyshev codewords differ in occupation number by at least three, which allows the code to correct a single photon loss or gain \cite{arxiv:1811.01450}.'
     - code_id: single-mode
     - code_id: metopt
   cousins:
@@ -36,6 +38,10 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-06-08'
     - user_id: VictorVAlbert

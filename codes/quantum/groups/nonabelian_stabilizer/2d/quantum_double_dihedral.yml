@@ -17,20 +17,21 @@ description: |
 
 features:
   transversal_gates:
-    - 'On a triangular patch encoding one logical qubit, a transversal \(T^{1/N}=\mathrm{diag}(1,e^{i\pi/(4N)})\) gate can be implemented when \(G=D_{4N}\) \cite{arxiv:2512.13777,arxiv:2603.05502}.'
+    - 'For \(G=D_m\) with \(m=2^n\), transversal logical left multiplication along the left rough boundary of the group surface code reaches the \(n\)th level of the Clifford hierarchy \cite[Sec. III.A and App. D]{arxiv:2603.05502}. Right multiplication along the right rough boundary also reaches the \(n\)th level, and transversal outer-automorphism gates reach the \((n+1)\)th level \cite[App. D]{arxiv:2603.05502}.'
   general_gates:
+    - 'On a triangular patch encoding one logical qubit, a \(T^{1/N}=\mathrm{diag}(1,e^{i\pi/(4N)})\) gate can be implemented by a constant-depth circuit when \(G=D_{4N}\) \cite[Cor. 1]{arxiv:2512.13777}.'
     - 'Universal topological quantum computation is possible for certain groups such as \(G=D_3=S_3\) \cite{arxiv:quant-ph/0306063,arxiv:0901.1345}.'
     - 'For \(G=S_3\), Ref. \cite{arxiv:1401.7096} gives measurement-assisted universal gate sets; circuit-level fault tolerance can be improved using an anyon interferometer \cite{arxiv:2411.09697}.'
   code_capacity_threshold:
     - 'For \(G=S_3\), the submodel restricted to the \(\Phi\) and \(\Lambda\) anyons has a threshold of about \(7\%\) total error probability per spin \cite{arxiv:1310.3846}.'
-    - 'Behavior under \(X\)-type noise (namely, diffusion of certain anyons) for the \(G=D_4\) case is related to the phase diagram of a disordered net model \cite{arxiv:2409.12948}.'
+    - 'For \(G=D_4\) in its qubit realization as a Type-III \(\mathbb{Z}_2^3\) TQD, Pauli \(X\) noise on one of the three sublattices creates non-Abelian fluxes of quantum dimension two \cite{arxiv:2409.12948}. At the maximal error rate, the spectrum of the decohered state is a random \(O(2)\) loop model, equivalently a disordered \(D_4\)-symmetric four-state clock model \cite[Sec. IV.E]{arxiv:2409.12948}.'
 
   fault_tolerance:
     - 'Universal topological quantum computation is possible for certain groups such as \(G=D_3=S_3\) \cite{arxiv:quant-ph/0306063,arxiv:0901.1345}.'
     - 'For \(G=S_3\), Ref. \cite{arxiv:1401.7096} gives measurement-assisted universal gate sets; circuit-level fault tolerance can be improved using an anyon interferometer \cite{arxiv:2411.09697}.'
 
 realizations:
-  - 'Trapped ions: ground state of the model for \(G = D_3\), encoding of logical qutrits in the anyon fusion space, and a universal anyon-based gate set realized on 54 qubits by Quantinuum \cite{arxiv:2601.20956}.'
+  - 'Trapped ions: ground state of the \(G=D_3\) model on 54 qubits, logical qutrits encoded in the anyon fusion space, and a universal anyon-based gate set on up to 54 qubits, by Quantinuum \cite{arxiv:2601.20956}.'
 
 notes:
   - 'See \cite[Sec. 5.4]{doi:10.1017/CBO9780511792908}\cite{arxiv:2502.14974} for introductions to this code.'
@@ -43,7 +44,7 @@ relations:
     - code_id: tqd_abelian
       detail: 'A Type-III \(\mathbb{Z}_2^3\) Abelian TQD realizes the same topological order as the \(G=D_4\) quantum double model \cite{arxiv:hep-th/9511195,arxiv:1508.03468}.'
     - code_id: spt
-      detail: 'The \(D_4\) quantum double model can be obtained by gauging \cite{arxiv:1202.3120,arxiv:1407.1025,arxiv:1603.04442,arxiv:1603.05182,arxiv:1605.01640,arxiv:1805.01836,arxiv:1806.08679,arXiv:2108.11402,arxiv:2310.16032,arxiv:2410.02213} symmetries of a Type III \(\mathbb{Z}_2^3\) SPT \cite{arxiv:1508.03468,arxiv:2411.04181}.'
+      detail: 'The \(D_4\) quantum double model can be obtained by \hyperref[topic:gauging]{gauging} symmetries of a Type III \(\mathbb{Z}_2^3\) SPT \cite[Sec. II.C]{arxiv:1508.03468}\cite[Table I and Sec. V.B]{arxiv:2411.04181}.'
 
 
 
@@ -51,6 +52,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
     - user_id: VictorVAlbert
       date: '2026-10-12'
     - user_id: VictorVAlbert

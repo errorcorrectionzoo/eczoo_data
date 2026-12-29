@@ -20,7 +20,7 @@ description: |
 
 protection: |
   An error in the integer goes undetected exactly when it changes the integer by a multiple of \(m\).
-  Biresidue codes, which use two residue checkers, locate and correct any single error position \cite{doi:10.1109/T-C.1970.222937}.
+  Biresidue codes, which use two residue checkers with coprime check bases \(2^a-1\) and \(2^b-1\), locate and correct any single error \(\pm 2^j\) in an \(n\)-bit integer when \(n\leq ab\) \cite[Thm. 1]{doi:10.1109/T-C.1970.222937}.
   Residue checks are the only checks that let an adder be verified by a circuit independent of it \cite{doi:10.1147/rd.22.0166}.
 
 realizations:
@@ -36,11 +36,17 @@ relations:
       detail: 'Arithmetic residue codewords are strings of radix-\(q\) digits, labeled by elements of \(\mathbb{Z}_q\), whose last digits store a residue modulo the check base.'
     - code_id: checksum
       detail: 'The checksum of an arithmetic residue code is the residue of an integer modulo a check base.'
+    - code_id: small_distance
+      detail: 'Arithmetic residue codes have distance at most two, since the integers zero and one differ in one integer digit and one residue digit.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-26'
+    - user_id: VictorVAlbert
+      date: '2026-12-16'
     - user_id: VictorVAlbert
       date: '2026-11-11'
