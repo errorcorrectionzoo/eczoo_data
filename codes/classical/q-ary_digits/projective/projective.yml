@@ -45,7 +45,11 @@ relations:
     - code_id: narrow_sense_reed_solomon
       detail: 'Columns of parity-check matrices of doubly extended narrow-sense RS codes consist of points of a normal rational curve \cite[Def. 14.2.6]{preset:HKSprojective}.'
     - code_id: griesmer
-      detail: 'Arcs corresponding to Griesmer codes are called Griesmer arcs \cite[pg. 248]{doi:10.1007/978-1-4613-0283-4_14}. There is a one-to-one correspondence between Griesmer codes and minihypers \cite{doi:10.1016/0378-3758(89)90098-0,manual:{N. Hamada, Characterization of minihypers in a finite projective geometry and its applications to error-correcting codes, Bull. Osaka Women''s University 24 (1987), 1-24}}; see \cite[Sec. 14.2.4]{preset:HKSprojective} \cite{doi:10.1007/978-1-4613-0283-4_13} for more details.'
+      detail: |
+        Arcs corresponding to Griesmer codes are called Griesmer arcs \cite[pg. 248]{doi:10.1007/978-1-4613-0283-4_14}.
+        For \(k \geq 3\) and \(1 \leq d < q^{k-1}\), there is a one-to-one correspondence, up to equivalence, between \([n,k,d]_q\) Griesmer codes and \(\{\theta_{k-1}-n,\theta_{k-2}-n+d;k-1,q\}\)-minihypers, where \(\theta_j = (q^{j+1}-1)/(q-1)\) \cite{doi:10.1016/0378-3758(89)90098-0,manual:{N. Hamada, Characterization of minihypers in a finite projective geometry and its applications to error-correcting codes, Bull. Osaka Women's University 24 (1987), 1-24}}\cite[Thm. 9.1]{doi:10.1007/978-1-4613-0283-4_13}.
+        The minihyper consists of the points of \(PG(k-1,q)\) that are not columns of the code's generator matrix.
+        The correspondence extends to larger \(d\) for minihypers with weighted points \cite[Sec. 14.2.4]{preset:HKSprojective}.
     - code_id: anticode
       detail: 'There is a relation between anticodes and minihypers \cite[pg. 295]{doi:10.1201/9781315371993}.'
     - code_id: finite_grassmann
@@ -63,6 +67,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-28'
     - user_id: VictorVAlbert
       date: '2026-12-16'
     - user_id: VictorVAlbert
