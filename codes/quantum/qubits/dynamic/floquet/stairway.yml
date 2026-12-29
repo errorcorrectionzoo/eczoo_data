@@ -8,52 +8,56 @@ physical: qubits
 logical: qubits
 
 name: 'Stairway code'
-introduced: '\cite{arxiv:2303.08829,arxiv:2603.00228,arxiv:2607.27521}'
+introduced: '\cite{arxiv:2603.00228}'
 
 description: |
-  Floquet code obtained by Floquetifying a qubit Abelian 2BGA code.
-  Its periodic schedule uses only two-qubit \(XX\) and \(ZZ\) measurements and requires no ancilla qubits \cite{arxiv:2603.00228}.
-  Stairway codes generalize the \hyperref[code:floquet_color]{Floquet color code} \cite{arxiv:2303.08829}.
+  Floquet code obtained by writing the syndrome-extraction circuit of a \hyperref[code:qubit_abelian_2bga]{qubit Abelian 2BGA code} as a ZX-calculus network on a spacetime lattice and rotating the time direction of the network.
+  Every edge of the network then becomes part of a qubit worldline, and every node splits into two-qubit \(XX\) or \(ZZ\) measurements between the worldlines meeting there.
+  The resulting measurement schedule is periodic and requires no ancilla qubits \cite{arxiv:2603.00228}.
 
-  The syndrome-extraction circuit of the Abelian 2BGA code is represented as a foliated ZX-calculus network on a \((w-1)\)-dimensional lattice.
-  Rotating the time direction of this network turns its spatial edges into qubit worldlines \cite[Sec. III]{arxiv:2603.00228}.
-  Individual stairway codes are specified by periodicity vectors orthogonal to the new time direction.
-  The examples studied are derived from weight-eight BB codes.
-  The same construction applied to \hyperref[code:multivariate_multicycle]{MM codes} yields Floquet MM codes \cite{arxiv:2607.27521}.
+  If the original code has check weight \(w\), the network fills a \((w-1)\)-dimensional lattice, one of whose axes is the original time direction \cite[Sec. III.B]{arxiv:2603.00228}.
+  The new time direction is \(t=(2,1,\ldots,1)\), so half a step along the original time axis and one step along any spatial axis each take one time step \cite[Sec. III.B]{arxiv:2603.00228}.
+  Worldlines are formed by pairing the incoming edges of each node with its outgoing edges, so there must be equally many of both.
+  This requires \(w\) to be divisible by four when every qubit is in \(w/2\) checks of each type \cite[Sec. III.A]{arxiv:2603.00228}.
+  Individual stairway codes are specified by \(w-2\) periodicity vectors orthogonal to \(t\), which replace those of the original code and determine \(n\), \(k\), and the distance \cite[Secs. III.B and III.C]{arxiv:2603.00228}.
 
 protection: |
-  Examples have embedded parameters \([[192,16,4]]\), \([[192,8,6]]\), and \([[288,14,9\leq d\leq 10]]\) \cite[Table I]{arxiv:2603.00228}.
-  Floquet MM codes include examples with embedded parameters \([[108,6,5]]\), \([[144,6,8]]\), and \([[324,6,10]]\) \cite[Table III]{arxiv:2607.27521}.
+  Stairway codes obtained from codes of check weight eight include a \([[288,14,9\leq d\leq 10]]\) code \cite[Table I]{arxiv:2603.00228}.
+  Here, \(d\) is the \textit{embedded distance}, i.e., the smallest distance over all time steps when each just-measured pair of qubits counts as one effective qubit \cite[Sec. IV.A]{arxiv:2603.00228}.
 
 features:
   decoders:
-    - 'Tesseract decoder \cite{arxiv:2603.00228}.'
-    - 'Telescoping decoder \cite{arxiv:2607.28795}, which gives a lower logical error rate than the Tesseract decoder \cite[Sec. IV B]{arxiv:2603.00228}.'
-    - '\href{https://x.com/ShohamJacoby/status/2131264338115850675}{Guided-frontier decoder}.'
+    - 'Telescoping \cite{arxiv:2607.28795} and Tesseract \cite{arxiv:2503.10988} decoders \cite[Sec. IV.B]{arxiv:2603.00228}.'
   fault_tolerance:
-    - 'The measurement schedule has a period of eight time steps, comprising 16 measurement substeps \cite[Sec. III C]{arxiv:2603.00228}.'
+    - 'For original codes of check weight eight, the measurement schedule has a period of eight time steps, comprising 16 measurement substeps \cite[Sec. III.C]{arxiv:2603.00228}.'
+    - 'The \([[288,14,9\leq d\leq 10]]\) code has \hyperref[topic:effective-distance]{circuit-level distance} at most seven under EM3 noise \cite[Table I]{arxiv:2603.00228}.'
   threshold:
-    - 'EM3 circuit-level noise: \hyperref[topic:pseudo-threshold]{pseudo-thresholds} between \(0.4\%\) and \(0.5\%\) \cite[Table I]{arxiv:2603.00228}.'
-    - 'EM3 circuit-level noise: \hyperref[topic:pseudo-threshold]{pseudo-threshold} of about \(1.2\%\) for Floquet MM codes \cite[Sec. VI B]{arxiv:2607.27521}.'
+    - 'EM3 circuit-level noise: \hyperref[topic:pseudo-threshold]{pseudo-thresholds} between \(0.41\%\) and \(0.52\%\) for original codes of check weight eight under the telescoping decoder \cite[Table I and Sec. IV.B]{arxiv:2603.00228}. Here, the pseudo-threshold is the physical error rate \(p\) at which the logical error rate over \(d\) schedule periods equals \(kp\).'
+
+notes:
+  - 'See Ref. \cite[Tables I and II]{arxiv:2603.00228} for parameters and periodicity vectors of explicit stairway codes.'
+  - 'Scripts and circuits for stairway codes are available in Ref. \cite{doi:10.5281/zenodo.18763633}.'
 
 relations:
   parents:
     - code_id: floquet
-      detail: 'Stairway codes are Floquet codes derived from rotated foliated ZX-calculus networks \cite{arxiv:2603.00228}.'
+      detail: 'Stairway codes are Floquet codes with a periodic schedule of two-qubit \(XX\) and \(ZZ\) measurements, obtained from the syndrome-extraction circuits of qubit Abelian 2BGA codes \cite{arxiv:2603.00228}.'
   cousins:
-    - code_id: abelian_2bga
-      detail: 'Stairway codes are obtained by Floquetifying qubit Abelian 2BGA codes \cite{arxiv:2603.00228}.'
+    - code_id: qubit_abelian_2bga
+      detail: 'Stairway codes are obtained from qubit Abelian 2BGA codes by rotating the time direction of their syndrome-extraction circuits, written as ZX-calculus networks, and splitting the nodes into two-qubit measurements \cite[Sec. III]{arxiv:2603.00228}. The periodicity vectors of the original code are replaced by vectors orthogonal to the new time direction \cite[Sec. III.B]{arxiv:2603.00228}. The check weight \(w\) of the original code must be divisible by four when every qubit is in \(w/2\) checks of each type \cite[Sec. III.A]{arxiv:2603.00228}.'
     - code_id: multivariate_multicycle
-      detail: 'Applying the stairway construction to MM codes with \(t=4\) yields Floquet MM codes \cite{arxiv:2607.27521}.'
+      detail: 'Applying the stairway construction to qubit MM codes yields Floquet MM codes \cite[Sec. IV]{arxiv:2607.27521}. The rows and columns of both check matrices must have even weight, and the incoming and outgoing edges of each node must admit a matching \cite[Sec. IV]{arxiv:2607.27521}. For Floquet versions of three \(t=4\) MM codes, the logical error rates under EM3 circuit-level noise and the Tesseract decoder cross at a physical error rate of about \(1.2\%\) \cite[Sec. VI.B]{arxiv:2607.27521}.'
     - code_id: qcga
-      detail: 'The stairway code examples are obtained by Floquetifying weight-eight BB codes \cite{arxiv:2603.00228}.'
+      detail: 'The stairway codes of Ref. \cite[Table I]{arxiv:2603.00228} are obtained from lattices with the structure of those of BB codes with check weight eight \cite[Sec. VI.E]{arxiv:2603.00228}.'
     - code_id: floquet_color
-      detail: 'Stairway codes generalize the Floquet color code, which is obtained from the \(w=4\) case \cite{arxiv:2303.08829,arxiv:2603.00228}.'
+      detail: 'The stairway construction applied to the toric code, which has check weight four, yields the Floquet color code on the honeycomb tiling \cite[Secs. III.A and VI.A]{arxiv:2603.00228}\cite[Fig. 9]{arxiv:2303.08829}.'
 
 
 # Begin Entry Meta Information
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-29'
     - user_id: ShohamJacoby
       date: '2026-12-17'
