@@ -41,23 +41,25 @@ protection: |
   This is a corrected form of the Cheng-Murray conjecture \cite{arxiv:cs/0509065}.
   An independent proof covers all of these dimensions for \(q>19683\) \cite[Thm. 1.1]{arxiv:2610.29429}.
 
-  RS codes of rate \(R\) that are list decodable beyond the Johnson radius \(1-\sqrt{R}\) exist at low rates \cite{arxiv:1310.1891,arxiv:2011.04453} and at any rate \cite{arxiv:2105.14754}.
-  Over fields of size \(q\geq k/\epsilon^2\), RS codes with random evaluation points and rate \(\Omega(\epsilon/(\log q\log^5(1/\epsilon)))\) (using \hyperref[topic:asymptotics]{asymptotic notation}) are, with constant probability, list decodable up to radius \(1-5\epsilon\) with list size at most \(1/\epsilon\) \cite[Sec. 4.2]{arxiv:1310.1891}.
-  Generic RS codes achieve the list-decoding capacity \(1-R\) \cite{arxiv:2206.05256}, and randomly punctured RS codes achieve it over linear-size fields \cite{arxiv:2304.09445}.
-  Randomly punctured RS codes also achieve list-recovery capacity with constant output list size \cite{arxiv:2502.13877}.
   Full-length RS codes over \(\mathbb{F}_{2^h}\) of any fixed rate \(R\) have received words with \(n^{\Omega(\log n)}\) codewords (using \hyperref[topic:asymptotics]{asymptotic notation}) within relative distance \(1-R-\epsilon_R\) for some \(\epsilon_R>0\) \cite{arxiv:2610.15815}.
 
   For any fixed prime power \(q\), full-length RS codes over \(\mathbb{F}_{q^{4t}}\) of rate \(R=q^{-2}\) or \(R=(1-1/q)^2\) have received words with \(n^{\Omega(\log n)}\) codewords at relative distance \(1-\sqrt{R}+O(n^{-1/4})\) (using \hyperref[topic:asymptotics]{asymptotic notation}) \cite[Thm. 1.1]{arxiv:2611.07607}.
   The Johnson radius is therefore essentially the limit for polynomially bounded lists for these codes \cite[Thm. 1.1]{arxiv:2611.07607}.
   See Ref. \cite{doi:10.1109/TIT.2006.878164} for limits to list decoding RS codes.
 
-  By the \textit{generalized Singleton bound}, linear \(q\)-ary codes of rate \(R\) have relative list-decoding radius at most \(\frac{L}{L+1}(1-R)\) for list size \(L<q\), up to integer rounding \cite[Thm. 1.2]{arxiv:1911.01502}.
-  For fixed \(n\), \(k\), and \(L\), and sufficiently large \(q\), RS codes with generic evaluation points attain this bound for \(L=2,3\) \cite[Thms. 1.6 and 1.9]{arxiv:1911.01502} and for all \(L\) \cite{arxiv:2206.05256}.
-
-  For fixed \(R\) and \(\epsilon\) with \(0<\epsilon<1-R\), let \(L=\lfloor(1-R)/\epsilon\rfloor\) and let \(p\) be a prime with \(p-1>(L+1)n/2\).
-  For sufficiently large \(n\), the RS code over \(\mathbb{F}_p\) of dimension \(\lfloor Rn\rfloor\) evaluated at \(0,1,\ldots,n-1\) is list decodable up to relative radius \(1-R-\epsilon\) with list size at most \(L\) \cite[Thm. 1.1 and Rem. 1.5]{arxiv:2612.20746}.
-
 features:
+  rate: |
+    RS codes of rate \(R\) that are list decodable beyond the Johnson radius \(1-\sqrt{R}\) exist at low rates \cite{arxiv:1310.1891,arxiv:2011.04453} and at any rate \cite{arxiv:2105.14754}.
+    Over fields of size \(q\geq k/\epsilon^2\), RS codes with random evaluation points and rate \(\Omega(\epsilon/(\log q\log^5(1/\epsilon)))\) (using \hyperref[topic:asymptotics]{asymptotic notation}) are, with constant probability, list decodable up to radius \(1-5\epsilon\) with list size at most \(1/\epsilon\) \cite[Sec. 4.2]{arxiv:1310.1891}.
+    Generic RS codes achieve the list-decoding capacity \(1-R\) \cite{arxiv:2206.05256}, and randomly punctured RS codes achieve it over linear-size fields \cite{arxiv:2304.09445}.
+    Randomly punctured RS codes also achieve list-recovery capacity with constant output list size \cite{arxiv:2502.13877}.
+
+    By the \textit{generalized Singleton bound}, linear \(q\)-ary codes of rate \(R\) have relative list-decoding radius at most \(\frac{L}{L+1}(1-R)\) for list size \(L<q\), up to integer rounding \cite[Thm. 1.2]{arxiv:1911.01502}.
+    For fixed \(n\), \(k\), and \(L\), and sufficiently large \(q\), RS codes with generic evaluation points attain this bound for \(L=2,3\) \cite[Thms. 1.6 and 1.9]{arxiv:1911.01502} and for all \(L\) \cite{arxiv:2206.05256}.
+
+    For fixed \(R\) and \(\epsilon\) with \(0<\epsilon<1-R\), let \(L=\lfloor(1-R)/\epsilon\rfloor\) and let \(p\) be a prime with \(p-1>(L+1)n/2\).
+    For sufficiently large \(n\), the RS code over \(\mathbb{F}_p\) of dimension \(\lfloor Rn\rfloor\) evaluated at \(0,1,\ldots,n-1\) is list decodable up to relative radius \(1-R-\epsilon\) with list size at most \(L\) \cite[Thm. 1.1 and Rem. 1.5]{arxiv:2612.20746}.
+
   encoders:
     - 'Bit-serial encoder \cite{doi:10.1109/TIT.1982.1056591}.'
     - 'Straightforward matrix multiplication requires an \hyperref[topic:asymptotics]{order} \(O(n^2)\) operations when \(k=O(n)\). Evaluation at \(n\) roots of unity takes \(O(n\log n)\) operations using the FFT over \(\mathbb{F}_q\), a.k.a. the number-theoretic transform (NTT), when \(n\) divides \(q-1\) and factors into small primes \cite[Sec. I]{arxiv:1503.05761}.'
@@ -111,7 +113,6 @@ notes:
   - 'See corresponding MinT database entry \cite{manual:{R. Schürer and W. Ch. Schmid, “Reed–Solomon Code”, From MinT—the database of optimal net, code, OA, and OOA parameters. Version: 2015-09-03 \href{https://web.archive.org/web/20240228195739/http://mint.sbg.ac.at/desc_CReedSolomon.html}{URL}}}.'
   - 'Popular summary in \href{https://www.quantamagazine.org/how-mathematical-curves-power-cryptography-20220919/}{Quanta Magazine}.'
   - 'Certain structured classical optimization problems can be mapped into decoding and list decoding RS codes via the Decoded Quantum Interferomentry (DQI) algorithm \cite{arxiv:2408.08292,arxiv:2411.12553,arxiv:2510.10967}.'
-
 
 relations:
   parents:
@@ -177,9 +178,6 @@ relations:
       detail: 'An FRS code with no extra grouping (\(m=1\)) is an RS code whose evaluation points are consecutive powers of \(\gamma\).'
     - code_id: random
       detail: 'Over sufficiently large fields, RS codes with independent uniformly random evaluation points and random linear codes have the same threshold rate for list decodability and list recoverability with fixed list sizes \cite[Thm. 3.10]{arxiv:2406.02238}.'
-
-
-
 
 # Begin Entry Meta Information
 _meta:
