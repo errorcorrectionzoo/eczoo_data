@@ -35,6 +35,10 @@ protection: |
   For \(q\geq 3\), these lengths are attained by \hyperref[code:extended_reed_solomon]{doubly extended RS codes} and, in the exceptional cases, by \hyperref[code:hyperoval]{hyperoval codes} and their duals \cite[Ch. 11]{preset:MacSlo}\cite{arxiv:2610.28208}.
   The conjecture has been proven for prime \(q\) \cite{doi:10.4171/JEMS/316}\cite[Thm. 1.7]{arxiv:1511.03623} and for even \(q\) \cite{arxiv:2610.28208}\cite{manual:{P. Kumar, “The MDS conjecture over finite fields of even order”, report and accompanying Lean formalization, Palomar record PALOMAR-2026-10-15-000014, version 1 (2026)}}.
 
+features:
+  decoders:
+    - 'Any \(\mathbb{F}_q\)-linear scheme that repairs one erased symbol of an \([n,k]\) MDS code over \(\mathbb{F}_{q^\ell}\) has a worst-case repair bandwidth of at least \((n-1)\log_q\frac{n-1}{n-k}\) symbols of \(\mathbb{F}_q\) \cite[Thm. 3]{arxiv:1509.04764}.'
+
 realizations:
   - 'Automatic repeat request (ARQ) data transmission protocols \cite[Ch. 7]{doi:10.1109/9780470546345}.'
 
@@ -68,6 +72,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-30'
     - user_id: VictorVAlbert
       date: '2026-12-26'
     - user_id: VictorVAlbert

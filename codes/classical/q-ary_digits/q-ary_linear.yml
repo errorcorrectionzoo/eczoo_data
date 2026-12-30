@@ -32,10 +32,15 @@ protection: |
   This rate is within polylogarithmic factors in \(1/\epsilon\) of the list-decoding capacity when \(q\) is at most polynomial in \(1/\epsilon\) \cite[Sec. 4.3]{arxiv:1310.1891}.
   Random linear codes over large fields are list-recoverable and list-decodable up to near-optimal rates \cite{arxiv:1704.02420}.
 
+  Let \(d\leq n-k+1\), and let \(S_1,\ldots,S_k\) be subsets of the \(n\) coordinates.
+  An \([n,k]_q\) code with distance at least \(d\) and a generator matrix whose \(i\)th row vanishes on \(S_i\) for all \(i\) can exist only if \(|\bigcap_{i\in\Omega}S_i|+|\Omega|\leq n-d+1\) for every nonempty \(\Omega\subseteq\{1,\ldots,k\}\) \cite[Sec. 1.4]{arxiv:1803.02523}.
+  For \(q\geq 2n-d\), this condition is also sufficient \cite[Sec. 1.4]{arxiv:1803.02523}.
+
 
 features:
   rate: 'Sequences of linear \(q\)-ary codes whose coordinate-permutation automorphism groups are doubly transitive achieve the capacity of the \(q\)-ary erasure channel under symbol-MAP decoding \cite{arxiv:1505.05123,arxiv:1601.04689,arxiv:2010.15453}.
-    Here, the lengths increase strictly and the rates converge to some \(r\in(0,1)\) \cite[Thm. 17 and Sec. V.D]{arxiv:1505.05123}\cite[Thm. 20 and Sec. VI.D]{arxiv:1601.04689}.'
+    Here, the lengths increase strictly and the rates converge to some \(r\in(0,1)\) \cite[Thm. 17 and Sec. V.D]{arxiv:1505.05123}\cite[Thm. 20 and Sec. VI.D]{arxiv:1601.04689}.
+    For fixed \(L\) and \(\epsilon\), and \(q>2^{2(L+1)/\epsilon}\), random linear codes of rate at most \(1-\rho(1+1/L)-\epsilon\) are list decodable up to relative radius \(\rho\) with list size \(L\), with probability approaching one as \(n\to\infty\) \cite[Cor. 3.6]{arxiv:2406.02238}.'
   decoders:
     - 'Maximum likelihood (ML) decoding. This algorithm decodes a received word to the most likely sent codeword based on the received word. ML decoding of reduced complexity is possible for virtually all \(q\)-ary linear codes \cite{doi:10.1109/ISIT.1997.613333}.'
     - 'Optimal symbol-by-symbol decoding rule \cite{doi:10.1109/TIT.1976.1055617}.'
@@ -68,6 +73,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-30'
     - user_id: VictorVAlbert
       date: '2026-12-26'
     - user_id: VictorVAlbert
