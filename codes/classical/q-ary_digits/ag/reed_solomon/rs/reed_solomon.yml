@@ -27,11 +27,19 @@ description: |
   The dual of an RS code is a GRS code on the same evaluation points \cite[Ch. 10, Thm. 4]{preset:MacSlo}, which is again an RS code when the evaluation set is all of \(\mathbb{F}_q\).
   Cyclic codes of length \(q-1\) whose zeros are consecutive powers of a primitive element, such as \hyperref[code:narrow_sense_reed_solomon]{narrow-sense RS codes}, form a family closed under duality \cite[Ch. 10, Prob. 1]{preset:MacSlo}.
 
+  For \(1<k<n-1\), the permutation group of an RS code consists of the maps \(x\mapsto ax+b\) that permute its evaluation points \cite[Thm. IV.6]{arxiv:2601.00122}.
+  This is the full affine group when the evaluation set is \(\mathbb{F}_q\) \cite[Thm. IV.6]{arxiv:2601.00122}.
+
 protection: |
   Since each polynomial \(f_{\mu}\) is of degree less than \(k\), it has less than \(k\) roots; this is called the \textit{degree mantra}.
   Therefore, the polynomial can be determined from its values at \(k\) points.
   This means that RS codes can correct erasures on up to \(n-k\) registers.
   The resulting distance, \(d=n-k+1\), saturates the Singleton bound.
+
+  RS codes whose evaluation points all lie in \(\mathbb{F}_q\) (so \(n\leq q\)) have covering radius \(n-k\) \cite{arxiv:1612.05447}.
+  For \(n=q\) and \(3\leq k\leq q-2\), excluding \(k=q-3\) for even \(q\), the words at this distance (\textit{deep holes}) are exactly those whose interpolation polynomial has degree \(k\) \cite[Cor. 1]{arxiv:1612.05447}\cite[Thm. 1]{arxiv:2610.31531}.
+  This is a corrected form of the Cheng-Murray conjecture \cite{arxiv:cs/0509065}.
+  An independent proof covers all of these dimensions for \(q>19683\) \cite[Thm. 1.1]{arxiv:2610.29429}.
 
   RS codes of rate \(R\) that are list decodable beyond the Johnson radius \(1-\sqrt{R}\) exist at low rates \cite{arxiv:1310.1891,arxiv:2011.04453} and at any rate \cite{arxiv:2105.14754}.
   Over fields of size \(q\geq k/\epsilon^2\), RS codes with random evaluation points and rate \(\Omega(\epsilon/(\log q\log^5(1/\epsilon)))\) (using \hyperref[topic:asymptotics]{asymptotic notation}) are, with constant probability, list decodable up to radius \(1-5\epsilon\) with list size at most \(1/\epsilon\) \cite[Sec. 4.2]{arxiv:1310.1891}.
@@ -39,22 +47,43 @@ protection: |
   Randomly punctured RS codes also achieve list-recovery capacity with constant output list size \cite{arxiv:2502.13877}.
   Full-length RS codes over \(\mathbb{F}_{2^h}\) of any fixed rate \(R\) have received words with \(n^{\Omega(\log n)}\) codewords (using \hyperref[topic:asymptotics]{asymptotic notation}) within relative distance \(1-R-\epsilon_R\) for some \(\epsilon_R>0\) \cite{arxiv:2610.15815}.
 
+  For any fixed prime power \(q\), full-length RS codes over \(\mathbb{F}_{q^{4t}}\) of rate \(R=q^{-2}\) or \(R=(1-1/q)^2\) have received words with \(n^{\Omega(\log n)}\) codewords at relative distance \(1-\sqrt{R}+O(n^{-1/4})\) (using \hyperref[topic:asymptotics]{asymptotic notation}) \cite[Thm. 1.1]{arxiv:2611.07607}.
+  The Johnson radius is therefore essentially the limit for polynomially bounded lists for these codes \cite[Thm. 1.1]{arxiv:2611.07607}.
+  See Ref. \cite{doi:10.1109/TIT.2006.878164} for limits to list decoding RS codes.
+
+  By the \textit{generalized Singleton bound}, linear \(q\)-ary codes of rate \(R\) have relative list-decoding radius at most \(\frac{L}{L+1}(1-R)\) for list size \(L<q\), up to integer rounding \cite[Thm. 1.2]{arxiv:1911.01502}.
+  For fixed \(n\), \(k\), and \(L\), and sufficiently large \(q\), RS codes with generic evaluation points attain this bound for \(L=2,3\) \cite[Thms. 1.6 and 1.9]{arxiv:1911.01502} and for all \(L\) \cite{arxiv:2206.05256}.
+
+  For fixed \(R\) and \(\epsilon\) with \(0<\epsilon<1-R\), let \(L=\lfloor(1-R)/\epsilon\rfloor\) and let \(p\) be a prime with \(p-1>(L+1)n/2\).
+  For sufficiently large \(n\), the RS code over \(\mathbb{F}_p\) of dimension \(\lfloor Rn\rfloor\) evaluated at \(0,1,\ldots,n-1\) is list decodable up to relative radius \(1-R-\epsilon\) with list size at most \(L\) \cite[Thm. 1.1 and Rem. 1.5]{arxiv:2612.20746}.
+
 features:
   encoders:
     - 'Bit-serial encoder \cite{doi:10.1109/TIT.1982.1056591}.'
-    - '\([n,k,n-k+1]\) RS code requires an \hyperref[topic:asymptotics]{order} \(O(n^2)\) operations while encoding if a straightforward matrix multiplication is employed and \(k=O(n)\). Using the FFT algorithm, complexity of evaluating a polynomial at \(n\) roots of unity becomes \(O(n\log n)\). The FFT can be generalized to finite fields and rings, which is referred as Number-theoretic Transform (NTT). However, for some values of \(n\), which can not be factorized into small primes or do not have \(n\) roots of unity, the FFT algorithm fails. Independently developed by \cite{doi:10.1109/49.1926,doi:10.1016/0097-3165(89)90020-4} and generalized in Ref. \cite{doi:10.1017/CBO9781139856065}, the additive FFT solves this problem by evaluating the polynomial at \(n-1\) roots of unity when \(n\) is power of 2.'
+    - 'Straightforward matrix multiplication requires an \hyperref[topic:asymptotics]{order} \(O(n^2)\) operations when \(k=O(n)\). Evaluation at \(n\) roots of unity takes \(O(n\log n)\) operations using the FFT over \(\mathbb{F}_q\), a.k.a. the number-theoretic transform (NTT), when \(n\) divides \(q-1\) and factors into small primes \cite[Sec. I]{arxiv:1503.05761}.'
+    - 'Additive FFT, which evaluates the polynomial on an additive subgroup of a field of characteristic two \cite{doi:10.1109/49.1926,doi:10.1016/0097-3165(89)90020-4,doi:10.1017/CBO9781139856065}.'
+    - 'Additive-FFT-type systematic encoder for RS codes of length \(n=2^r\) over \(\mathbb{F}_{2^r}\), with \(k\) a power of two, taking \(O(n\log k)\) field operations (using \hyperref[topic:asymptotics]{asymptotic notation}) \cite{arxiv:1404.3458}.'
 
   decoders:
     - 'Maximum-likelihood decoding of RS codes with general evaluation sets is \(NP\)-hard \cite{arxiv:cs/0405005}.'
-    - 'Although using iFFT has its counterpart iNNT for finite fields, the decoding is usually standard polynomial interpolation in \(k=O(n\log^2 n)\). However, in erasure decoding, encoded values are only erased in \(r\) points, which is a specific case of polynomial interpolation and can be done in \(O(n\log n)\) by computing product of the received polynomial and an erasure locator polynomial and using long division to find an original polynomial. The long division step can be omitted to increase speed further by only dividing the derivative of the product polynomial, and derivative of erasure locator polynomial evaluated at erasure locations.'
+    - 'Deciding whether a received word is within distance \(n-k-\lfloor n^{\alpha}\rfloor\) of an RS code is \(NP\)-complete for every fixed rational \(0<\alpha<1/2\) when the evaluation set is part of the input \cite[Thm. 1.1]{arxiv:2609.29120}. Bounded-distance decoding of certain low-rate full-length RS codes at radii between the Johnson radius and the minimum distance is at least as hard as discrete logarithms \cite{arxiv:math/0405082}.'
     - 'Original decoder, which interpolates a message from each set of \(k\) received values and outputs the message obtained most often \cite{doi:10.1137/0108018}.'
     - 'Berlekamp-Massey decoder with runtime of \hyperref[topic:asymptotics]{order} \(O(n^2)\) \cite{doi:10.1109/TIT.1969.1054260,preset:Berlekamp}.'
     - 'Gorenstein-Peterson-Zierler decoder \cite{doi:10.1109/TIT.1960.1057586,doi:10.1137/0109020} with runtime of \hyperref[topic:asymptotics]{order} \(O(n^4)\) when the number of correctable errors is a fixed fraction of \(n\) \cite[pg. 463]{doi:10.1109/TIT.1960.1057586} (see exposition in Ref. \cite{preset:Blahut}).'
     - 'Berlekamp-Welch decoder with runtime of \hyperref[topic:asymptotics]{order} \(O(n^3)\) \cite{manual:{E. R. Berlekamp and L. Welch, “Error Correction of Algebraic Block Codes”, U.S. Patent 4,633,470 (1986)}} (see exposition in Ref. \cite{doi:10.1016/0020-0190(92)90195-2}), assuming that \(t \geq (n+k)/2\).'
-    - 'Modified extended Euclidean algorithm for the key equation, with a fixed number of iterations and no degree computations, also for errors-and-erasures decoding \cite{arxiv:0906.3778}.'
-    - 'Gao decoder using extended Euclidean algorithm \cite{doi:10.1007/978-1-4757-3789-9_5}.'
+    - 'Extended-Euclidean decoders, including the Gao decoder \cite{doi:10.1007/978-1-4757-3789-9_5} and a modified version for the key equation with no degree computations, also for errors-and-erasures decoding \cite{arxiv:0906.3778}.'
+    - 'FFT-based decoders with \(O(n\log(n-k)+(n-k)\log^2(n-k))\) field operations for RS codes over \(\mathbb{F}_{2^m}\) with \(n=2^m\), rate at least \(1/2\), and \(n-k\) a power of two (using \hyperref[topic:asymptotics]{asymptotic notation}) \cite[Sec. VII]{arxiv:1503.05761}.'
     - 'Decoder using Fermat-number transforms and continued fractions for RS codes over \(\mathbb{F}_q\) with \(q\) a Fermat prime \cite{doi:10.1109/TIT.1978.1055816}.'
-    - 'List decoders try to find a low-degree bivariate polynomial \(Q(x,y)\) such that evaluation of \(Q\) at \((\alpha_i,y_i)\) is zero. By choosing proper degrees, it can be shown such polynomial exists by drawing an analogy between evaluation of \(Q(\alpha_i,y_i)\) and solving a homogeneous linear equation (interpolation). Once this is done, one lists roots of \(y\) that agree at \(\geq t\) points. The Sudan list-decoding algorithm corrects up to \(1-\sqrt{2R}\) fraction of errors \hyperref[topic:asymptotics]{asymptotically} in \(n\) \cite{doi:10.1006/JCOM.1997.0439}. A modified key equation allows correction of more than \(\left\lfloor (n-k)/2 \right\rfloor\) errors \cite{doi:10.1109/18.817522}. The Guruswami-Sudan algorithm improved the Sudan algorithm to the Johnson radius \(1-\sqrt{R}\) \cite{doi:10.1109/SFCS.1998.743426}, which lies below the list-decoding capacity \(1-R\). See Ref. \cite{doi:10.1109/TIT.2006.878164} for limits to list decoding RS codes. RS codes of any constant rate over prime fields of polynomial size can be list decoded up to capacity in deterministic polynomial time for every evaluation set \cite{arxiv:2609.08005,arxiv:2609.05870}. The Koetter-Vardy modification of the Guruswami-Sudan algorithm is used for soft-decision decoding \cite{doi:10.1109/TIT.2003.819332} (see also Ref. \cite{doi:10.1109/26.79287}). Subcodes of RS codes whose evaluation points lie in a \hyperref[topic:finite-fields]{subfield} can be list decoded up to the capacity \(1-R\) \cite{doi:10.1145/2488608.2488715}. Explicit such subcodes, built from permuted products of two RS codes, can be efficiently list decoded up to capacity with constant list size \cite{arxiv:2401.15034}. List decoding of RS codes is known as noisy polynomial interpolation in cryptography \cite{doi:10.1145/301250.301312}.'
+    - 'Erasure decoder over binary extension fields using \(O(n\log n)\) field operations for \(n=2^m\) \cite{arxiv:1404.3458}.'
+    - 'For \(1\leq m<\ell\), one erased symbol of a \([q^\ell,q^\ell-q^m]\) RS code over \(\mathbb{F}_{q^\ell}\) can be repaired by downloading \((q^\ell-1)(\ell-m)\) symbols of \(\mathbb{F}_q\), the minimum among \(\mathbb{F}_q\)-linear schemes \cite[Thm. 4]{arxiv:1701.04120}\cite[Thm. 1]{arxiv:2007.15253}. This scheme generalizes an earlier one based on trace polynomials \cite{arxiv:1701.04120}, which for \(m=\ell-1\) downloads one \(\mathbb{F}_q\)-symbol from each of the other coordinates \cite[Thm. 1]{arxiv:1509.04764}.'
+    - 'For certain structured evaluation sets whose size \(n\) has only constant-size prime factors, bursts of length less than \(n(1-R-\epsilon)\) can be uniquely decoded, with a small probability of miscorrection, in time \(O_{\epsilon}(n\log n)\) (using \hyperref[topic:asymptotics]{asymptotic notation}) \cite[Main Thm. 2]{arxiv:2503.05062}.'
+    - 'Power decoder, which decodes RS codes of rate below about \(1/3\) beyond half the minimum distance, up to essentially the Sudan radius \cite{arxiv:cs/0702130}. It fails for some error patterns \cite{arxiv:1505.02111}, as does a version with multiplicities whose decoding radius approaches the Johnson radius as its parameters grow \cite[Cor. 4.2]{arxiv:1505.02111}.'
+    - 'The Sudan list-decoding algorithm corrects up to \(1-\sqrt{2R}\) fraction of errors \hyperref[topic:asymptotics]{asymptotically} in \(n\) \cite{doi:10.1006/JCOM.1997.0439}, and its interpolation step can be performed by solving an extended key equation \cite{doi:10.1109/18.817522}. The Guruswami-Sudan algorithm improved the Sudan algorithm to the Johnson radius \(1-\sqrt{R}\) \cite{doi:10.1109/SFCS.1998.743426}, which lies below the list-decoding capacity \(1-R\), and can be made deterministic with runtime polynomial in \(n\) and \(\log q\) \cite[Thm. 1.1]{arxiv:2511.05176}.'
+    - 'RS codes of any constant rate over prime fields of polynomial size can be list decoded up to capacity in deterministic polynomial time for every evaluation set \cite{arxiv:2609.08005,arxiv:2609.05870}.'
+    - 'Subcodes of RS codes whose evaluation points lie in a \hyperref[topic:finite-fields]{subfield} can be list decoded up to the capacity \(1-R\) \cite{doi:10.1145/2488608.2488715}. Explicit such subcodes, built from permuted products of two RS codes, can be efficiently list decoded up to capacity with constant list size \cite{arxiv:2401.15034}.'
+    - 'Re-encoding transformation, which reduces the time and space complexity of the interpolation step of Guruswami-Sudan and Koetter-Vardy decoding by a stated factor of at least \(n^2/(n-k)^2\) \cite{arxiv:1005.5734}.'
+    - 'The Koetter-Vardy modification of the Guruswami-Sudan algorithm is used for soft-decision decoding \cite{doi:10.1109/TIT.2003.819332} (see also Ref. \cite{doi:10.1109/26.79287}). The adaptive belief-propagation soft-decision decoder \cite[Sec. II]{arxiv:cs/0506073} can be used to enhance the soft input to Koetter-Vardy decoding \cite[Sec. VI]{arxiv:cs/0509097}.'
+    - 'One-pass Chase decoder using \(O(n)\) field operations for each additionally flipped symbol (using \hyperref[topic:asymptotics]{asymptotic notation}) \cite{arxiv:2008.01796}.'
     - 'List-recovery-based insertion-deletion decoder, which uniquely decodes \(t\) insertions and deletions in polynomial time when the code corrects them and \(t\leq n-\sqrt{(1+\epsilon)kn(2t+1)}\) for some \(\epsilon>0\) \cite[Cor. 2.3]{arxiv:2505.02452}. Koetter-Vardy decoder adapted to the Davey-MacKay insertion-deletion channel \cite[Sec. IV]{arxiv:2505.02452}.'
     - 'The ubiquity of RS codes has yielded off-the-shelf VLSI integrated-circuit decoding hardware \cite{doi:10.1109/92.953498} (see also \cite[Chs. 5 and 10]{doi:10.1109/9780470546345}).'
 
@@ -65,7 +94,7 @@ features:
 realizations:
   - 'RS Product Code (RSPC) was used in DVDs \cite[Ch. 4]{doi:10.1109/9780470546345}.'
   - 'DSL technologies and their variants against impluse noise \cite{doi:10.1109/ICC.2012.6364040}.'
-  - 'Cryptographic primitives based on the hardness of decoding RS codes for more than \(1-\sqrt{k/n}+\epsilon\) errors. This is equivalent to the polynomial reconstruction problem \cite{doi:10.1007/3-540-45465-9_21}.'
+  - 'Cryptographic primitives based on the hardness of decoding RS codes for more than \(1-\sqrt{k/n}+\epsilon\) errors. This is equivalent to the polynomial reconstruction problem \cite{doi:10.1007/3-540-45465-9_21}, and a related problem used in cryptography is noisy polynomial interpolation \cite{doi:10.1145/301250.301312}.'
   - 'RS codes as outer codes concatenated with convolutional codes are used indirectly in space exploration programs such as Voyager and Galileo. RS codes were part of a telemetry channel coding standard issued by the Consultative Committee for Space Data Systems \cite[Ch. 3]{doi:10.1109/9780470546345}.'
   - 'Automatic repeat request (ARQ) data transmission protocols \cite[Ch. 7]{doi:10.1109/9780470546345}.'
   - 'Slow-frequency-hop spread-spectrum transmission \cite[Chs. 8-9]{doi:10.1109/9780470546345}.'
@@ -109,8 +138,24 @@ relations:
       detail: 'Extending an RS code by one evaluation point, often interpreted as the point at infinity, yields an extended RS code.'
     - code_id: dna
       detail: 'RS codes have been used for DNA storage \cite{doi:10.1002/anie.201411378}.'
+    - code_id: insertion_deletion
+      detail: |
+        For \(2k-1\leq n\), there exist \([n,k]\) RS codes over fields of size \(n^{O(k)}\) (using \hyperref[topic:asymptotics]{asymptotic notation}) that correct \(n-2k+1\) insertions and deletions, saturating the half-Singleton bound for linear codes \cite[Thm. 1.8]{arxiv:2107.05699}.
+        RS codes with random distinct evaluation points correct at least \((1-\epsilon)n-2k+1\) such errors with high probability over fields of size linear in \(n\) for fixed \(\epsilon\in(0,1)\) \cite[Thm. 4]{arxiv:2407.07299}.
+        For \(n\geq 6\), every \([n,2]_q\) linear code attaining the half-Singleton bound is an RS code and requires \(q\geq\binom{n}{3}+2\) \cite[Thm. 9, Cor. 8]{arxiv:2611.21275}.
+        For every prime power \(r\), explicit \([r+1,2]\) RS codes over \(\mathbb{F}_{r^3}\) attain the bound for every ordering of their evaluation points \cite[Thm. 25]{arxiv:2611.21275}.
+        In general, the number of insertions and deletions corrected by an RS code depends on the ordering of its evaluation points \cite{arxiv:2501.11371}.
     - code_id: mds
-      detail: 'For prime \(q\) and \(k\neq (q+1)/2\), every \([q+1,k,q-k+2]_q\) MDS code is a doubly extended RS code, while non-equivalent maximal-length MDS codes exist for non-prime \(q\) \cite[Sec. 3.3.2]{preset:HKSclass}\cite{doi:10.4171/JEMS/316}\cite[Thm. 1.13]{arxiv:1511.03623}\cite[Ch. 11]{doi:10.1017/CBO9780511808968}.'
+      detail: |
+        For prime \(q\) and \(k\neq (q+1)/2\), every \([q+1,k,q-k+2]_q\) MDS code is a doubly extended RS code, while non-equivalent maximal-length MDS codes exist for non-prime \(q\) \cite[Sec. 3.3.2]{preset:HKSclass}\cite{doi:10.4171/JEMS/316}\cite[Thm. 1.13]{arxiv:1511.03623}\cite[Ch. 11]{doi:10.1017/CBO9780511808968}.
+        Let \(S_1,\ldots,S_k\) be subsets of the \(n\) coordinates.
+        By the \textit{GM-MDS theorem}, for \(q\geq n+k-1\) there is an \([n,k]_q\) RS code with a generator matrix whose \(i\)th row vanishes on \(S_i\) for all \(i\) if and only if \(|\bigcap_{i\in\Omega}S_i|\leq k-|\Omega|\) for every nonempty \(\Omega\subseteq\{1,\ldots,k\}\) \cite[Thm. 2]{arxiv:1803.03752}.
+        The theorem was conjectured for general MDS codes \cite{arxiv:1401.3807} and proved using RS codes \cite{arxiv:1803.03752}, with an independent proof in Ref. \cite{arxiv:1803.02523}.
+    - code_id: msr
+      detail: |
+        For \(k<d<n\) and \(s=d-k+1\), let an \([n,k]\) RS code over \(\mathbb{F}_{q^\ell}\) with \(\ell=s\prod_{i=1}^{n}p_i\) have evaluation points of distinct prime degrees \(p_i\equiv 1\) modulo \(s\) over \(\mathbb{F}_q\).
+        Such RS codes meet the cut-set bound for repairing any single symbol from any \(d\) others, and are therefore MSR codes \cite[Thm. 4]{arxiv:1706.00112}\cite[Thm. 7]{arxiv:1805.01883}.
+        Over prime fields \(\mathbb{F}_p\), any linear repair scheme for RS codes is equivalent to the trivial one that downloads \(k\) entire symbols \cite{arxiv:2104.01652}.
     - code_id: q-ary_bch
       detail: |
         An RS code can be represented as a union of cosets, with each coset being an interleaver of several binary BCH codes \cite{doi:10.1109/26.79287}.
@@ -130,6 +175,8 @@ relations:
       detail: 'Univariate multiplicity codes of order \(s=1\) are RS codes whose evaluation points exhaust \(\mathbb{F}_q\).'
     - code_id: folded_reed_solomon
       detail: 'An FRS code with no extra grouping (\(m=1\)) is an RS code whose evaluation points are consecutive powers of \(\gamma\).'
+    - code_id: random
+      detail: 'Over sufficiently large fields, RS codes with independent uniformly random evaluation points and random linear codes have the same threshold rate for list decodability and list recoverability with fixed list sizes \cite[Thm. 3.10]{arxiv:2406.02238}.'
 
 
 
@@ -138,6 +185,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2026-12-30'
     - user_id: VictorVAlbert
       date: '2026-12-28'
     - user_id: VictorVAlbert
