@@ -26,6 +26,8 @@ description: |
 features:
   encoders:
     - 'The evaluation encoder is not systematic, and \(\mu_m=-c(\alpha^{-m})\) recovers the message from the codeword polynomial \(c(x)=\sum_{i=0}^{n-1}f_\mu(\alpha^i)x^i\) \cite[Ch. 10, Sec. 7]{preset:MacSlo}.'
+  decoders:
+    - 'Fourier-transform decoder \cite[pg. 226]{doi:10.1017/CBO9780511800467}, which applies the Berlekamp algorithm to the \(n-k\) highest coefficients of the interpolation polynomial of the received word \cite[Sec. III]{doi:10.1109/TIT.1971.1054724}. It outputs the message without computing error locations or error values.'
 
 relations:
   parents:
@@ -46,6 +48,8 @@ relations:
 _meta:
   # Change log - most recent first
   changelog:
+    - user_id: VictorVAlbert
+      date: '2027-01-01'
     - user_id: jeffareid
       date: '2026-12-29'
     - user_id: VictorVAlbert
